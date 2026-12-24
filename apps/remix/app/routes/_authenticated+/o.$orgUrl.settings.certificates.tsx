@@ -1,6 +1,7 @@
 import { useCurrentOrganisation } from '@bchatsign/lib/client-only/providers/organisation';
 import { canExecuteOrganisationAction } from '@bchatsign/lib/utils/organisations';
 import { trpc } from '@bchatsign/trpc/react';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
 import { useLingui } from '@lingui/react/macro';
 import { Loader } from 'lucide-react';
@@ -100,46 +101,46 @@ export default function OrganisationSettingsCertificatesPage() {
       </section>
 
       {canManageSigningCertificate && (
-        <section className="mt-10 border-t pt-8">
-          <div className="mb-6">
-            <h3 className="font-semibold text-lg">{t`Sealing certificate`}</h3>
-            <p className="text-muted-foreground text-sm">
-              {t`Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation.`}
-            </p>
-          </div>
-
-          {isLoadingSigningCertificate || !signingCertificateData ? (
-            <div className="flex items-center justify-center rounded-lg py-16">
-              <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
-            </div>
-          ) : (
-            <SigningCertificateManager
-              scope="organisation"
-              scopeLabel={organisation.name}
-              data={signingCertificateData}
-              onUpload={async (input) =>
-                await uploadSigningCertificate({
-                  organisationId: organisation.id,
-                  data: input,
-                })
-              }
-              onDelete={async () => {
-                await deleteSigningCertificate({
-                  organisationId: organisation.id,
-                  data: { confirm: true },
-                });
-              }}
-              onTest={async () =>
-                await testSigningCertificate({
-                  organisationId: organisation.id,
-                })
-              }
-              onRefresh={async () => {
-                await refetchSigningCertificate();
-              }}
-            />
-          )}
-        </section>
+        <div className="mt-3">
+          <CollapsibleCard
+            title={t`Sealing certificate`}
+            description={t`Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation.`}
+            storageKey="bchatsign-org-sealing-cert-open"
+            testId="org-sealing-cert-card"
+          >
+            {isLoadingSigningCertificate || !signingCertificateData ? (
+              <div className="flex items-center justify-center rounded-lg py-12">
+                <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
+              </div>
+            ) : (
+              <SigningCertificateManager
+                scope="organisation"
+                scopeLabel={organisation.name}
+                data={signingCertificateData}
+                onUpload={async (input) =>
+                  await uploadSigningCertificate({
+                    organisationId: organisation.id,
+                    data: input,
+                  })
+                }
+                onDelete={async () => {
+                  await deleteSigningCertificate({
+                    organisationId: organisation.id,
+                    data: { confirm: true },
+                  });
+                }}
+                onTest={async () =>
+                  await testSigningCertificate({
+                    organisationId: organisation.id,
+                  })
+                }
+                onRefresh={async () => {
+                  await refetchSigningCertificate();
+                }}
+              />
+            )}
+          </CollapsibleCard>
+        </div>
       )}
     </div>
   );

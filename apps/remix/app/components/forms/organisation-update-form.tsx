@@ -5,6 +5,7 @@ import { AppError, AppErrorCode } from '@bchatsign/lib/errors/app-error';
 import { trpc } from '@bchatsign/trpc/react';
 import { ZUpdateOrganisationRequestSchema } from '@bchatsign/trpc/server/organisation-router/update-organisation.types';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { Input } from '@bchatsign/ui/primitives/input';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -94,48 +95,50 @@ export const OrganisationUpdateForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onFormSubmit)}>
-        <fieldset className="flex h-full flex-col" disabled={form.formState.isSubmitting}>
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>
-                  <Trans>Organisation Name</Trans>
-                </FormLabel>
-                <FormControl>
-                  <Input className="bg-background" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <fieldset className="flex h-full flex-col gap-3" disabled={form.formState.isSubmitting}>
+          <FormGrid cols={2}>
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel required>
+                    <Trans>Organisation Name</Trans>
+                  </FormLabel>
+                  <FormControl>
+                    <Input className="bg-background" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            control={form.control}
-            name="url"
-            render={({ field }) => (
-              <FormItem className="mt-4">
-                <FormLabel required>
-                  <Trans>Organisation URL</Trans>
-                </FormLabel>
-                <FormControl>
-                  <Input className="bg-background" {...field} />
-                </FormControl>
-                {!form.formState.errors.url && (
-                  <span className="font-normal text-foreground/50 text-xs">
-                    {field.value ? (
-                      `${NEXT_PUBLIC_WEBAPP_URL()}/o/${field.value}`
-                    ) : (
-                      <Trans>A unique URL to identify your organisation</Trans>
-                    )}
-                  </span>
-                )}
+            <FormField
+              control={form.control}
+              name="url"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel required>
+                    <Trans>Organisation URL</Trans>
+                  </FormLabel>
+                  <FormControl>
+                    <Input className="bg-background" {...field} />
+                  </FormControl>
+                  {!form.formState.errors.url && (
+                    <span className="font-normal text-foreground/50 text-xs">
+                      {field.value ? (
+                        `${NEXT_PUBLIC_WEBAPP_URL()}/o/${field.value}`
+                      ) : (
+                        <Trans>A unique URL to identify your organisation</Trans>
+                      )}
+                    </span>
+                  )}
 
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </FormGrid>
 
           <FormStickySaveBar
             isDirty={form.formState.isDirty}

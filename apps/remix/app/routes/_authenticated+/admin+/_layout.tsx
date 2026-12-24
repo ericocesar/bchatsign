@@ -3,20 +3,21 @@ import { LicenseClient } from '@bchatsign/lib/server-only/license/license-client
 import { isAdmin } from '@bchatsign/lib/utils/is-admin';
 import { cn } from '@bchatsign/ui/lib/utils';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { PageToolbar, PageWorkspace } from '@bchatsign/ui/primitives/page-workspace';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import {
   AlertTriangleIcon,
-  BarChart3,
+  BarChart3Icon,
   Building2Icon,
-  FileStack,
+  FileStackIcon,
   LineChartIcon,
   MailIcon,
-  Settings,
+  SettingsIcon,
   ShieldCheckIcon,
-  Trophy,
-  Users,
-  Wallet2,
+  TrophyIcon,
+  UsersIcon,
+  Wallet2Icon,
 } from 'lucide-react';
 import { Link, Outlet, redirect, useLocation } from 'react-router';
 
@@ -45,173 +46,63 @@ export async function loader({ request }: Route.LoaderArgs) {
   };
 }
 
+const ADMIN_NAV_ITEMS = [
+  { to: '/admin/stats', label: <Trans>Stats</Trans>, icon: BarChart3Icon },
+  { to: '/admin/organisations', label: <Trans>Organisations</Trans>, icon: Building2Icon },
+  { to: '/admin/claims', label: <Trans>Claims</Trans>, icon: Wallet2Icon },
+  { to: '/admin/users', label: <Trans>Users</Trans>, icon: UsersIcon },
+  { to: '/admin/documents', label: <Trans>Documents</Trans>, icon: FileStackIcon },
+  { to: '/admin/unsealed-documents', label: <Trans>Unsealed Documents</Trans>, icon: AlertTriangleIcon },
+  { to: '/admin/email-transports', label: <Trans>Email Transports</Trans>, icon: MailIcon },
+  { to: '/admin/email-domains', label: <Trans>Email Domains</Trans>, icon: MailIcon },
+  { to: '/admin/organisation-insights', label: <Trans>Organisation Insights</Trans>, icon: TrophyIcon },
+  { to: '/admin/organisation-stats', label: <Trans>Organisation Stats</Trans>, icon: LineChartIcon },
+  { to: '/admin/signing-certificate', label: <Trans>Signing Certificate</Trans>, icon: ShieldCheckIcon },
+  { to: '/admin/site-settings', label: <Trans>Site Settings</Trans>, icon: SettingsIcon },
+];
+
 export default function AdminLayout({ loaderData }: Route.ComponentProps) {
   const { license } = loaderData;
   const { pathname } = useLocation();
 
   return (
-    <div className="mx-auto w-full max-w-screen-xl px-4 md:px-8">
+    <PageWorkspace>
       <AdminLicenseStatusBanner license={license} />
 
-      <h1 className="font-semibold text-4xl">
-        <Trans>Admin Panel</Trans>
-      </h1>
+      <PageToolbar leading={<ShieldCheckIcon className="h-4 w-4 text-primary" />} title={<Trans>Admin Panel</Trans>} />
 
-      <div className="mt-4 grid grid-cols-12 gap-x-8 md:mt-8">
-        <div
-          className={cn(
-            'col-span-12 flex gap-x-2.5 gap-y-2 overflow-hidden overflow-x-auto md:col-span-3 md:flex md:flex-col',
-          )}
-        >
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/stats') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/stats">
-              <BarChart3 className="mr-2 h-5 w-5" />
-              <Trans>Stats</Trans>
-            </Link>
-          </Button>
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <aside className="hover-scrollbar flex w-full shrink-0 gap-1 overflow-x-auto border-border/70 border-b bg-card/50 p-2 md:w-56 md:flex-col md:overflow-y-auto md:border-r md:border-b-0">
+          {ADMIN_NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname?.startsWith(item.to);
 
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/organisations') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/organisations">
-              <Building2Icon className="mr-2 h-5 w-5" />
-              <Trans>Organisations</Trans>
-            </Link>
-          </Button>
+            return (
+              <Button
+                key={item.to}
+                variant="ghost"
+                size="sm"
+                className={cn(
+                  'h-8 shrink-0 justify-start gap-2 px-2.5 text-[13px] md:w-full',
+                  isActive
+                    ? 'bg-[hsl(var(--brand-soft))] font-semibold text-[hsl(var(--primary))] hover:bg-[hsl(var(--brand-soft))] hover:text-[hsl(var(--primary))]'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+                asChild
+              >
+                <Link to={item.to}>
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={isActive ? 2 : 1.75} />
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              </Button>
+            );
+          })}
+        </aside>
 
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/claims') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/claims">
-              <Wallet2 className="mr-2 h-5 w-5" />
-              <Trans>Claims</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/users') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/users">
-              <Users className="mr-2 h-5 w-5" />
-              <Trans>Users</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/documents') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/documents">
-              <FileStack className="mr-2 h-5 w-5" />
-              <Trans>Documents</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn(
-              'justify-start md:w-full',
-              pathname?.startsWith('/admin/unsealed-documents') && 'bg-secondary',
-            )}
-            asChild
-          >
-            <Link to="/admin/unsealed-documents">
-              <AlertTriangleIcon className="mr-2 h-5 w-5" />
-              <Trans>Unsealed Documents</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/email-transports') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/email-transports">
-              <MailIcon className="mr-2 h-5 w-5" />
-              <Trans>Email Transports</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/email-domains') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/email-domains">
-              <MailIcon className="mr-2 h-5 w-5" />
-              <Trans>Email Domains</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn(
-              'justify-start md:w-full',
-              pathname?.startsWith('/admin/organisation-insights') && 'bg-secondary',
-            )}
-            asChild
-          >
-            <Link to="/admin/organisation-insights">
-              <Trophy className="mr-2 h-5 w-5" />
-              <Trans>Organisation Insights</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn(
-              'justify-start md:w-full',
-              pathname?.startsWith('/admin/organisation-stats') && 'bg-secondary',
-            )}
-            asChild
-          >
-            <Link to="/admin/organisation-stats">
-              <LineChartIcon className="mr-2 h-5 w-5" />
-              <Trans>Organisation Stats</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn(
-              'justify-start md:w-full',
-              pathname?.startsWith('/admin/signing-certificate') && 'bg-secondary',
-            )}
-            asChild
-          >
-            <Link to="/admin/signing-certificate">
-              <ShieldCheckIcon className="mr-2 h-5 w-5" />
-              <Trans>Signing Certificate</Trans>
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            className={cn('justify-start md:w-full', pathname?.startsWith('/admin/site-settings') && 'bg-secondary')}
-            asChild
-          >
-            <Link to="/admin/site-settings">
-              <Settings className="mr-2 h-5 w-5" />
-              <Trans>Site Settings</Trans>
-            </Link>
-          </Button>
-        </div>
-
-        <div className="col-span-12 mt-12 md:col-span-9 md:mt-0">
+        <div className="hover-scrollbar min-h-0 flex-1 overflow-y-auto p-3 md:p-4">
           <Outlet />
         </div>
       </div>
-    </div>
+    </PageWorkspace>
   );
 }

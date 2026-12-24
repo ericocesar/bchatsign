@@ -5,16 +5,10 @@ import {
 } from '@bchatsign/lib/server-only/site-settings/schemas/banner';
 import { trpc as trpcReact } from '@bchatsign/trpc/react';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { ColorPicker } from '@bchatsign/ui/primitives/color-picker';
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@bchatsign/ui/primitives/form/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip, FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { Switch } from '@bchatsign/ui/primitives/switch';
 import { Textarea } from '@bchatsign/ui/primitives/textarea';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
@@ -88,98 +82,94 @@ export const AdminSiteBannerSection = ({ banner }: AdminSiteBannerSectionProps) 
   };
 
   return (
-    <div>
-      <h2 className="font-semibold">
-        <Trans>Site Banner</Trans>
-      </h2>
-      <p className="mt-2 text-muted-foreground text-sm">
+    <CollapsibleCard
+      title={<Trans>Site Banner</Trans>}
+      description={
         <Trans>
           The site banner is a message that is shown at the top of the site. It can be used to display important
           information to your users.
         </Trans>
-      </p>
-
+      }
+      collapsedSummary={enabled ? _(msg`Enabled`) : _(msg`Disabled`)}
+      storageKey="bchatsign-admin-site-banner-open"
+      testId="admin-site-banner-card"
+    >
       <Form {...form}>
-        <form className="mt-4 flex flex-col rounded-md" onSubmit={form.handleSubmit(onBannerUpdate)}>
-          <div className="mt-4 flex flex-col gap-4 md:flex-row">
+        <form className="flex flex-col gap-3" onSubmit={form.handleSubmit(onBannerUpdate)}>
+          <FormGrid cols={3} className="items-end">
             <FormField
               control={form.control}
               name="enabled"
               render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormLabel>
+                <FormItem className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-background/60 px-3 py-2">
+                  <FormLabel className="mb-0">
                     <Trans>Enabled</Trans>
                   </FormLabel>
 
                   <FormControl>
-                    <div>
-                      <Switch checked={field.value} onCheckedChange={field.onChange} />
-                    </div>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                 </FormItem>
               )}
             />
 
-            <fieldset className="flex flex-col gap-4 md:flex-row" disabled={!enabled} aria-disabled={!enabled}>
-              <FormField
-                control={form.control}
-                name="data.bgColor"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      <Trans>Background Color</Trans>
-                    </FormLabel>
+            <FormField
+              control={form.control}
+              name="data.bgColor"
+              render={({ field }) => (
+                <FormItem className="space-y-1">
+                  <FormLabel>
+                    <Trans>Background Color</Trans>
+                  </FormLabel>
 
-                    <FormControl>
-                      <div>
-                        <ColorPicker {...field} nonce={nonce} />
-                      </div>
-                    </FormControl>
+                  <FormControl>
+                    <div className={!enabled ? 'pointer-events-none opacity-60' : undefined}>
+                      <ColorPicker {...field} nonce={nonce} />
+                    </div>
+                  </FormControl>
 
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-              <FormField
-                control={form.control}
-                name="data.textColor"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      <Trans>Text Color</Trans>
-                    </FormLabel>
+            <FormField
+              control={form.control}
+              name="data.textColor"
+              render={({ field }) => (
+                <FormItem className="space-y-1">
+                  <FormLabel>
+                    <Trans>Text Color</Trans>
+                  </FormLabel>
 
-                    <FormControl>
-                      <div>
-                        <ColorPicker {...field} nonce={nonce} />
-                      </div>
-                    </FormControl>
+                  <FormControl>
+                    <div className={!enabled ? 'pointer-events-none opacity-60' : undefined}>
+                      <ColorPicker {...field} nonce={nonce} />
+                    </div>
+                  </FormControl>
 
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </fieldset>
-          </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </FormGrid>
 
           <fieldset disabled={!enabled} aria-disabled={!enabled}>
             <FormField
               control={form.control}
               name="data.content"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="space-y-1.5">
                   <FormLabel>
-                    <Trans>Content</Trans>
+                    <FieldLabelWithTooltip
+                      label={<Trans>Content</Trans>}
+                      tooltip={<Trans>The content to show in the banner, HTML is allowed</Trans>}
+                    />
                   </FormLabel>
 
                   <FormControl>
-                    <Textarea className="h-32 resize-none" {...field} />
+                    <Textarea className="h-28 resize-y" {...field} />
                   </FormControl>
-
-                  <FormDescription>
-                    <Trans>The content to show in the banner, HTML is allowed</Trans>
-                  </FormDescription>
 
                   <FormMessage />
                 </FormItem>
@@ -187,11 +177,11 @@ export const AdminSiteBannerSection = ({ banner }: AdminSiteBannerSectionProps) 
             />
           </fieldset>
 
-          <Button type="submit" loading={isUpdateSiteSettingLoading} className="mt-4 justify-end self-end">
+          <Button type="submit" size="sm" loading={isUpdateSiteSettingLoading} className="self-end">
             <Trans>Update Banner</Trans>
           </Button>
         </form>
       </Form>
-    </div>
+    </CollapsibleCard>
   );
 };

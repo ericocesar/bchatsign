@@ -1,6 +1,7 @@
 import { getSiteSettings } from '@bchatsign/lib/server-only/site-settings/get-site-settings';
 import { SITE_SETTINGS_BANNER_ID } from '@bchatsign/lib/server-only/site-settings/schemas/banner';
 import { SITE_SETTINGS_EMAIL_BLOCKLIST_ID } from '@bchatsign/lib/server-only/site-settings/schemas/email-blocklist';
+import { FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 
@@ -24,14 +25,14 @@ export default function AdminSiteSettingsPage({ loaderData }: Route.ComponentPro
   const { _ } = useLingui();
 
   return (
-    <div>
+    <div className="space-y-3">
       <SettingsHeader title={_(msg`Site Settings`)} subtitle={_(msg`Manage your site settings here`)} />
 
-      <div className="mt-8 space-y-12">
+      <FormGrid cols={2} className="items-start">
         <AdminSiteBannerSection banner={banner} />
 
         <AdminEmailBlocklistSection emailBlocklist={emailBlocklist} />
-      </div>
+      </FormGrid>
     </div>
   );
 }

@@ -8,6 +8,8 @@ import {
 } from '@bchatsign/lib/server-only/admin/get-users-stats';
 import { LicenseClient } from '@bchatsign/lib/server-only/license/license-client';
 import { getSignerConversionMonthly } from '@bchatsign/lib/server-only/user/get-signer-conversion';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -82,55 +84,67 @@ export default function AdminStatsPage({ loaderData }: Route.ComponentProps) {
   } = loaderData;
 
   return (
-    <div>
-      <h2 className="font-semibold text-4xl">
-        <Trans>Instance Stats</Trans>
-      </h2>
+    <div className="space-y-3">
+      <CollapsibleCard
+        title={<Trans>Instance Stats</Trans>}
+        badge={`v${version}`}
+        collapsedSummary={`${usersCount} users • ${docStats.ALL} docs`}
+        storageKey="bchatsign-admin-instance-stats-open"
+        testId="admin-instance-stats-card"
+      >
+        <div className="space-y-3">
+          <FormGrid cols={4}>
+            <CardMetric icon={Users} title={_(msg`Total Users`)} value={usersCount} />
+            <CardMetric icon={File} title={_(msg`Total Documents`)} value={docStats.ALL} />
+            <CardMetric
+              icon={UserPlus}
+              title={_(msg`Active Subscriptions`)}
+              value={organisationsWithSubscriptionsCount}
+            />
+            <CardMetric icon={FileCog} title={_(msg`App Version`)} value={`v${version}`} />
+          </FormGrid>
 
-      <div className="mt-8 grid flex-1 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <CardMetric icon={Users} title={_(msg`Total Users`)} value={usersCount} />
-        <CardMetric icon={File} title={_(msg`Total Documents`)} value={docStats.ALL} />
-        <CardMetric icon={UserPlus} title={_(msg`Active Subscriptions`)} value={organisationsWithSubscriptionsCount} />
+          <AdminLicenseCard licenseData={licenseData} />
+        </div>
+      </CollapsibleCard>
 
-        <CardMetric icon={FileCog} title={_(msg`App Version`)} value={`v${version}`} />
-      </div>
-
-      <div className="mt-4 mb-8">
-        <AdminLicenseCard licenseData={licenseData} />
-      </div>
-
-      <div className="mt-16 gap-8">
-        <div>
-          <h3 className="font-semibold text-3xl">
-            <Trans>Document metrics</Trans>
-          </h3>
-
-          <div className="mt-4 mb-8 grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
+      <FormGrid cols={2} className="items-start">
+        <CollapsibleCard
+          title={<Trans>Document metrics</Trans>}
+          collapsedSummary={`${docStats.DRAFT} / ${docStats.PENDING} / ${docStats.COMPLETED}`}
+          storageKey="bchatsign-admin-doc-metrics-open"
+          testId="admin-doc-metrics-card"
+        >
+          <FormGrid cols={2}>
             <CardMetric icon={FileEdit} title={_(msg`Drafted Documents`)} value={docStats.DRAFT} />
             <CardMetric icon={FileClock} title={_(msg`Pending Documents`)} value={docStats.PENDING} />
             <CardMetric icon={FileCheck} title={_(msg`Completed Documents`)} value={docStats.COMPLETED} />
-          </div>
-        </div>
+          </FormGrid>
+        </CollapsibleCard>
 
-        <div>
-          <h3 className="font-semibold text-3xl">
-            <Trans>Recipients metrics</Trans>
-          </h3>
-
-          <div className="mt-4 mb-8 grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
+        <CollapsibleCard
+          title={<Trans>Recipients metrics</Trans>}
+          collapsedSummary={`${recipientStats.TOTAL_RECIPIENTS} total • ${recipientStats.SIGNED} signed`}
+          storageKey="bchatsign-admin-recipient-metrics-open"
+          testId="admin-recipient-metrics-card"
+        >
+          <FormGrid cols={2}>
             <CardMetric icon={UserSquare2} title={_(msg`Total Recipients`)} value={recipientStats.TOTAL_RECIPIENTS} />
             <CardMetric icon={Mail} title={_(msg`Documents Received`)} value={recipientStats.SENT} />
             <CardMetric icon={MailOpen} title={_(msg`Documents Viewed`)} value={recipientStats.OPENED} />
             <CardMetric icon={PenTool} title={_(msg`Signatures Collected`)} value={recipientStats.SIGNED} />
-          </div>
-        </div>
-      </div>
+          </FormGrid>
+        </CollapsibleCard>
+      </FormGrid>
 
-      <div className="mt-16">
-        <h3 className="font-semibold text-3xl">
-          <Trans>Charts</Trans>
-        </h3>
-        <div className="mt-5 grid grid-cols-2 gap-8">
+      <CollapsibleCard
+        title={<Trans>Charts</Trans>}
+        defaultOpen={false}
+        collapsedSummary={_(msg`MAU & Signer conversion`)}
+        storageKey="bchatsign-admin-charts-open"
+        testId="admin-charts-card"
+      >
+        <FormGrid cols={2}>
           <MonthlyActiveUsersChart title={_(msg`MAU (signed in)`)} data={monthlyActiveUsers} />
 
           <AdminStatsUsersWithDocumentsChart
@@ -150,8 +164,8 @@ export default function AdminStatsPage({ loaderData }: Route.ComponentProps) {
             data={signerConversionMonthly}
             cummulative
           />
-        </div>
-      </div>
+        </FormGrid>
+      </CollapsibleCard>
     </div>
   );
 }

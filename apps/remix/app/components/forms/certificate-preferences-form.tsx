@@ -1,4 +1,6 @@
-import { Form, FormControl, FormDescription, FormField } from '@bchatsign/ui/primitives/form/form';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { Form, FormControl, FormField } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip, FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@bchatsign/ui/primitives/select';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans } from '@lingui/react/macro';
@@ -37,8 +39,6 @@ export const CertificatePreferencesForm = ({ settings, canInherit, onFormSubmit 
     try {
       await onFormSubmit(data);
     } catch {
-      // The page handler surfaces its own error toast. Keep the form dirty so
-      // the save bar stays visible and the user can retry.
       return;
     }
 
@@ -48,114 +48,128 @@ export const CertificatePreferencesForm = ({ settings, canInherit, onFormSubmit 
   return (
     <Form {...form}>
       <form onSubmit={handleFormSubmit}>
-        <fieldset className="flex h-full flex-col gap-y-6" disabled={form.formState.isSubmitting}>
-          <FormField
-            control={form.control}
-            name="includeSigningCertificate"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Include the Signing Certificate in the Document</Trans>}
-                testId="include-signing-certificate"
-              >
-                <FormControl>
-                  <Select
-                    {...field}
-                    value={field.value === null ? '-1' : field.value.toString()}
-                    onValueChange={(value) =>
-                      field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+        <fieldset className="flex h-full flex-col gap-3" disabled={form.formState.isSubmitting}>
+          <CollapsibleCard
+            title={<Trans>Certificate &amp; Audit Preferences</Trans>}
+            storageKey={canInherit ? 'bchatsign-team-cert-pref-open' : 'bchatsign-org-cert-pref-open'}
+            testId="certificate-preferences-card"
+          >
+            <FormGrid cols={2}>
+              <FormField
+                control={form.control}
+                name="includeSigningCertificate"
+                render={({ field }) => (
+                  <InheritableField
+                    className="flex-1"
+                    canInherit={canInherit}
+                    isInherited={field.value === null}
+                    label={
+                      <FieldLabelWithTooltip
+                        label={<Trans>Include the Signing Certificate in the Document</Trans>}
+                        tooltip={
+                          <Trans>
+                            Controls whether the signing certificate will be included in the document when it is
+                            downloaded. The signing certificate can still be downloaded from the logs page separately.
+                          </Trans>
+                        }
+                      />
                     }
+                    testId="include-signing-certificate"
                   >
-                    <SelectTrigger
-                      className="bg-background text-muted-foreground"
-                      data-testid="include-signing-certificate-trigger"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
+                    <FormControl>
+                      <Select
+                        {...field}
+                        value={field.value === null ? '-1' : field.value.toString()}
+                        onValueChange={(value) =>
+                          field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+                        }
+                      >
+                        <SelectTrigger
+                          className="bg-background text-muted-foreground"
+                          data-testid="include-signing-certificate-trigger"
+                        >
+                          <SelectValue />
+                        </SelectTrigger>
 
-                    <SelectContent>
-                      <SelectItem value="true">
-                        <Trans>Yes</Trans>
-                      </SelectItem>
+                        <SelectContent>
+                          <SelectItem value="true">
+                            <Trans>Yes</Trans>
+                          </SelectItem>
 
-                      <SelectItem value="false">
-                        <Trans>No</Trans>
-                      </SelectItem>
+                          <SelectItem value="false">
+                            <Trans>No</Trans>
+                          </SelectItem>
 
-                      {canInherit && (
-                        <SelectItem value={'-1'}>
-                          <Trans>Inherit from organisation</Trans>
-                        </SelectItem>
-                      )}
-                    </SelectContent>
-                  </Select>
-                </FormControl>
+                          {canInherit && (
+                            <SelectItem value={'-1'}>
+                              <Trans>Inherit from organisation</Trans>
+                            </SelectItem>
+                          )}
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                  </InheritableField>
+                )}
+              />
 
-                <FormDescription>
-                  <Trans>
-                    Controls whether the signing certificate will be included in the document when it is downloaded. The
-                    signing certificate can still be downloaded from the logs page separately.
-                  </Trans>
-                </FormDescription>
-              </InheritableField>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="includeAuditLog"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Include the Audit Logs in the Document</Trans>}
-                testId="include-audit-log"
-              >
-                <FormControl>
-                  <Select
-                    {...field}
-                    value={field.value === null ? '-1' : field.value.toString()}
-                    onValueChange={(value) =>
-                      field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+              <FormField
+                control={form.control}
+                name="includeAuditLog"
+                render={({ field }) => (
+                  <InheritableField
+                    className="flex-1"
+                    canInherit={canInherit}
+                    isInherited={field.value === null}
+                    label={
+                      <FieldLabelWithTooltip
+                        label={<Trans>Include the Audit Logs in the Document</Trans>}
+                        tooltip={
+                          <Trans>
+                            Controls whether the audit logs will be included in the document when it is downloaded. The
+                            audit logs can still be downloaded from the logs page separately.
+                          </Trans>
+                        }
+                      />
                     }
+                    testId="include-audit-log"
                   >
-                    <SelectTrigger
-                      className="bg-background text-muted-foreground"
-                      data-testid="include-audit-log-trigger"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
+                    <FormControl>
+                      <Select
+                        {...field}
+                        value={field.value === null ? '-1' : field.value.toString()}
+                        onValueChange={(value) =>
+                          field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+                        }
+                      >
+                        <SelectTrigger
+                          className="bg-background text-muted-foreground"
+                          data-testid="include-audit-log-trigger"
+                        >
+                          <SelectValue />
+                        </SelectTrigger>
 
-                    <SelectContent>
-                      <SelectItem value="true">
-                        <Trans>Yes</Trans>
-                      </SelectItem>
+                        <SelectContent>
+                          <SelectItem value="true">
+                            <Trans>Yes</Trans>
+                          </SelectItem>
 
-                      <SelectItem value="false">
-                        <Trans>No</Trans>
-                      </SelectItem>
+                          <SelectItem value="false">
+                            <Trans>No</Trans>
+                          </SelectItem>
 
-                      {canInherit && (
-                        <SelectItem value={'-1'}>
-                          <Trans>Inherit from organisation</Trans>
-                        </SelectItem>
-                      )}
-                    </SelectContent>
-                  </Select>
-                </FormControl>
-
-                <FormDescription>
-                  <Trans>
-                    Controls whether the audit logs will be included in the document when it is downloaded. The audit
-                    logs can still be downloaded from the logs page separately.
-                  </Trans>
-                </FormDescription>
-              </InheritableField>
-            )}
-          />
+                          {canInherit && (
+                            <SelectItem value={'-1'}>
+                              <Trans>Inherit from organisation</Trans>
+                            </SelectItem>
+                          )}
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                  </InheritableField>
+                )}
+              />
+            </FormGrid>
+          </CollapsibleCard>
 
           <FormStickySaveBar
             isDirty={form.formState.isDirty}

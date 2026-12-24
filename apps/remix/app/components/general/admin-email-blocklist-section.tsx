@@ -4,15 +4,9 @@ import {
 } from '@bchatsign/lib/server-only/site-settings/schemas/email-blocklist';
 import { trpc as trpcReact } from '@bchatsign/trpc/react';
 import { Button } from '@bchatsign/ui/primitives/button';
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@bchatsign/ui/primitives/form/form';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip } from '@bchatsign/ui/primitives/form/form-grid';
 import { Switch } from '@bchatsign/ui/primitives/switch';
 import { Textarea } from '@bchatsign/ui/primitives/textarea';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
@@ -106,54 +100,52 @@ export const AdminEmailBlocklistSection = ({ emailBlocklist }: AdminEmailBlockli
   };
 
   return (
-    <div>
-      <h2 className="font-semibold">
-        <Trans>Email Blocklist</Trans>
-      </h2>
-      <p className="mt-2 text-muted-foreground text-sm">
+    <CollapsibleCard
+      title={<Trans>Email Blocklist</Trans>}
+      description={
         <Trans>
           Block signups from additional email domains on top of the bundled disposable email list. Subdomains are
           matched automatically (e.g. blocking "bad.com" also blocks "foo.bad.com").
         </Trans>
-      </p>
-
+      }
+      collapsedSummary={enabled ? _(msg`Enabled`) : _(msg`Disabled`)}
+      storageKey="bchatsign-admin-email-blocklist-open"
+      testId="admin-email-blocklist-card"
+    >
       <Form {...form}>
-        <form className="mt-4 flex flex-col rounded-md" onSubmit={form.handleSubmit(onBlocklistUpdate)}>
+        <form className="flex flex-col gap-3" onSubmit={form.handleSubmit(onBlocklistUpdate)}>
           <FormField
             control={form.control}
             name="enabled"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>
+              <FormItem className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-background/60 px-3 py-2">
+                <FormLabel className="mb-0">
                   <Trans>Enabled</Trans>
                 </FormLabel>
 
                 <FormControl>
-                  <div>
-                    <Switch checked={field.value} onCheckedChange={field.onChange} />
-                  </div>
+                  <Switch checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
               </FormItem>
             )}
           />
 
-          <fieldset className="mt-4" disabled={!enabled} aria-disabled={!enabled}>
+          <fieldset disabled={!enabled} aria-disabled={!enabled}>
             <FormField
               control={form.control}
               name="domains"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="space-y-1.5">
                   <FormLabel>
-                    <Trans>Blocked Domains</Trans>
+                    <FieldLabelWithTooltip
+                      label={<Trans>Blocked Domains</Trans>}
+                      tooltip={<Trans>Comma-separated list of email domains to block from signing up.</Trans>}
+                    />
                   </FormLabel>
 
                   <FormControl>
-                    <Textarea className="h-32 resize-none" placeholder="bad.com, spam.net, throwaway.io" {...field} />
+                    <Textarea className="h-28 resize-y" placeholder="bad.com, spam.net, throwaway.io" {...field} />
                   </FormControl>
-
-                  <FormDescription>
-                    <Trans>Comma-separated list of email domains to block from signing up.</Trans>
-                  </FormDescription>
 
                   <FormMessage />
                 </FormItem>
@@ -161,11 +153,11 @@ export const AdminEmailBlocklistSection = ({ emailBlocklist }: AdminEmailBlockli
             />
           </fieldset>
 
-          <Button type="submit" loading={isUpdateSiteSettingLoading} className="mt-4 justify-end self-end">
+          <Button type="submit" size="sm" loading={isUpdateSiteSettingLoading} className="self-end">
             <Trans>Update Blocklist</Trans>
           </Button>
         </form>
       </Form>
-    </div>
+    </CollapsibleCard>
   );
 };

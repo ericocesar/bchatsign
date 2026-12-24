@@ -1,9 +1,10 @@
 import { trpc } from '@bchatsign/trpc/react';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { useLingui } from '@lingui/react/macro';
 import { LoaderIcon } from 'lucide-react';
 
-import { SettingsHeader } from '~/components/general/settings-header';
 import { AnalyticsQueryError } from '~/components/general/analytics/analytics-query-error';
+import { SettingsHeader } from '~/components/general/settings-header';
 import { SigningCertificateManager } from '~/components/general/signing-certificate-manager';
 
 export default function AdminSigningCertificatePage() {
@@ -16,17 +17,21 @@ export default function AdminSigningCertificatePage() {
   const { mutateAsync: testCertificate } = trpc.admin.signingCertificate.test.useMutation();
 
   return (
-    <div>
+    <div className="space-y-3">
       <SettingsHeader
         title={t`Signing Certificate`}
         subtitle={t`Manage the global digital certificate used to seal completed PDF documents.`}
       />
 
-      <div className="mt-8">
+      <CollapsibleCard
+        title={t`Global Digital Certificate`}
+        storageKey="bchatsign-admin-signing-cert-open"
+        testId="admin-signing-cert-card"
+      >
         {isError ? (
           <AnalyticsQueryError onRetry={refetch} />
         ) : isLoading || !data ? (
-          <div className="flex items-center justify-center rounded-lg py-24">
+          <div className="flex items-center justify-center rounded-lg py-16">
             <LoaderIcon className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : (
@@ -44,7 +49,7 @@ export default function AdminSigningCertificatePage() {
             }}
           />
         )}
-      </div>
+      </CollapsibleCard>
     </div>
   );
 }

@@ -14,7 +14,9 @@ import { ZUpdateOrganisationAuthenticationPortalRequestSchema } from '@bchatsign
 import { CopyTextButton } from '@bchatsign/ui/components/common/copy-text-button';
 import { Alert, AlertDescription } from '@bchatsign/ui/primitives/alert';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip, FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { Input } from '@bchatsign/ui/primitives/input';
 import { Label } from '@bchatsign/ui/primitives/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@bchatsign/ui/primitives/select';
@@ -200,248 +202,254 @@ const SSOProviderForm = ({ authenticationPortal }: SSOProviderFormProps) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
-        <fieldset disabled={form.formState.isSubmitting} className="space-y-6">
-          <div className="space-y-2">
-            <Label>
-              <Trans>Organisation authentication portal URL</Trans>
-            </Label>
-
-            <div className="relative">
-              <Input className="pr-12" disabled value={formatOrganisationLoginUrl(organisation.url)} />
-              <div className="absolute top-0 right-2 bottom-0 flex items-center justify-center">
-                <CopyTextButton
-                  value={formatOrganisationLoginUrl(organisation.url)}
-                  onCopySuccess={() => toast({ title: t`Copied to clipboard` })}
-                />
-              </div>
-            </div>
-
-            <p className="text-muted-foreground text-xs">
-              <Trans>This is the URL which users will use to sign in to your organisation.</Trans>
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <Label>
-              <Trans>Redirect URI</Trans>
-            </Label>
-
-            <div className="relative">
-              <Input className="pr-12" disabled value={formatOrganisationCallbackUrl(organisation.url)} />
-              <div className="absolute top-0 right-2 bottom-0 flex items-center justify-center">
-                <CopyTextButton
-                  value={formatOrganisationCallbackUrl(organisation.url)}
-                  onCopySuccess={() => toast({ title: t`Copied to clipboard` })}
-                />
-              </div>
-            </div>
-
-            <p className="text-muted-foreground text-xs">
-              <Trans>Add this URL to your provider's allowed redirect URIs</Trans>
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <Label>
-              <Trans>Required scopes</Trans>
-            </Label>
-
-            <Input className="pr-12" disabled value={`openid profile email`} />
-
-            <p className="text-muted-foreground text-xs">
-              <Trans>This is the required scopes you must set in your provider's settings</Trans>
-            </p>
-          </div>
-
-          <FormField
-            control={form.control}
-            name="wellKnownUrl"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required={isSsoEnabled}>
-                  <Trans>Issuer URL</Trans>
-                </FormLabel>
-                <FormControl>
-                  <Input placeholder={'https://your-provider.com/.well-known/openid-configuration'} {...field} />
-                </FormControl>
-
-                {!form.formState.errors.wellKnownUrl && (
-                  <p className="text-muted-foreground text-xs">
-                    <Trans>The OpenID discovery endpoint URL for your provider</Trans>
-                  </p>
-                )}
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control}
-              name="clientId"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel required={isSsoEnabled}>
-                    <Trans>Client ID</Trans>
-                  </FormLabel>
-                  <FormControl>
-                    <Input id="client-id" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="clientSecret"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel required={isSsoEnabled}>
-                    <Trans>Client Secret</Trans>
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      id="client-secret"
-                      type="password"
-                      {...field}
-                      value={field.value ?? ''}
-                      placeholder="**********************"
+        <fieldset disabled={form.formState.isSubmitting} className="space-y-3">
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            <CollapsibleCard
+              title={<Trans>Portal Endpoints &amp; Scopes</Trans>}
+              storageKey="bchatsign-org-sso-endpoints-open"
+              testId="sso-endpoints-card"
+            >
+              <FormGrid cols={1}>
+                <div className="space-y-1.5">
+                  <Label>
+                    <FieldLabelWithTooltip
+                      label={<Trans>Organisation authentication portal URL</Trans>}
+                      tooltip={<Trans>This is the URL which users will use to sign in to your organisation.</Trans>}
                     />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                  </Label>
+
+                  <div className="relative">
+                    <Input
+                      className="pr-12 font-mono text-xs"
+                      disabled
+                      value={formatOrganisationLoginUrl(organisation.url)}
+                    />
+                    <div className="absolute top-0 right-2 bottom-0 flex items-center justify-center">
+                      <CopyTextButton
+                        value={formatOrganisationLoginUrl(organisation.url)}
+                        onCopySuccess={() => toast({ title: t`Copied to clipboard` })}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    <FieldLabelWithTooltip
+                      label={<Trans>Redirect URI</Trans>}
+                      tooltip={<Trans>Add this URL to your provider's allowed redirect URIs</Trans>}
+                    />
+                  </Label>
+
+                  <div className="relative">
+                    <Input
+                      className="pr-12 font-mono text-xs"
+                      disabled
+                      value={formatOrganisationCallbackUrl(organisation.url)}
+                    />
+                    <div className="absolute top-0 right-2 bottom-0 flex items-center justify-center">
+                      <CopyTextButton
+                        value={formatOrganisationCallbackUrl(organisation.url)}
+                        onCopySuccess={() => toast({ title: t`Copied to clipboard` })}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    <FieldLabelWithTooltip
+                      label={<Trans>Required scopes</Trans>}
+                      tooltip={<Trans>This is the required scopes you must set in your provider's settings</Trans>}
+                    />
+                  </Label>
+
+                  <Input className="font-mono text-xs" disabled value={`openid profile email`} />
+                </div>
+              </FormGrid>
+            </CollapsibleCard>
+
+            <CollapsibleCard
+              title={<Trans>OpenID Provider Credentials</Trans>}
+              storageKey="bchatsign-org-sso-credentials-open"
+              testId="sso-credentials-card"
+            >
+              <FormGrid cols={2}>
+                <FormField
+                  control={form.control}
+                  name="wellKnownUrl"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <FormLabel required={isSsoEnabled}>
+                        <FieldLabelWithTooltip
+                          label={<Trans>Issuer URL</Trans>}
+                          tooltip={<Trans>The OpenID discovery endpoint URL for your provider</Trans>}
+                        />
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder={'https://your-provider.com/.well-known/openid-configuration'} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="clientId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={isSsoEnabled}>
+                        <Trans>Client ID</Trans>
+                      </FormLabel>
+                      <FormControl>
+                        <Input id="client-id" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="clientSecret"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={isSsoEnabled}>
+                        <Trans>Client Secret</Trans>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          id="client-secret"
+                          type="password"
+                          {...field}
+                          value={field.value ?? ''}
+                          placeholder="**********************"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="defaultOrganisationRole"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        <Trans>Default Organisation Role for New Users</Trans>
+                      </FormLabel>
+                      <FormControl>
+                        <Select value={field.value} onValueChange={field.onChange}>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t`Select default role`} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ORGANISATION_MEMBER_ROLE_HIERARCHY[OrganisationMemberRole.MANAGER].map((role) => (
+                              <SelectItem key={role} value={role}>
+                                {t(ORGANISATION_MEMBER_ROLE_MAP[role])}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="allowedDomains"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        <FieldLabelWithTooltip
+                          label={<Trans>Allowed Email Domains</Trans>}
+                          tooltip={<Trans>Space-separated list of domains. Leave empty to allow all domains.</Trans>}
+                        />
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea
+                          {...field}
+                          placeholder={t`your-domain.com another-domain.com`}
+                          className="min-h-[38px] resize-y"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </FormGrid>
+            </CollapsibleCard>
           </div>
 
-          <FormField
-            control={form.control}
-            name="defaultOrganisationRole"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>
-                  <Trans>Default Organisation Role for New Users</Trans>
-                </FormLabel>
-                <FormControl>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger>
-                      <SelectValue placeholder={t`Select default role`} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {ORGANISATION_MEMBER_ROLE_HIERARCHY[OrganisationMemberRole.MANAGER].map((role) => (
-                        <SelectItem key={role} value={role}>
-                          {t(ORGANISATION_MEMBER_ROLE_MAP[role])}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="allowedDomains"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>
-                  <Trans>Allowed Email Domains</Trans>
-                </FormLabel>
-                <FormControl>
-                  <Textarea {...field} placeholder={t`your-domain.com another-domain.com`} className="min-h-[80px]" />
-                </FormControl>
-
-                {!form.formState.errors.allowedDomains && (
-                  <p className="text-muted-foreground text-xs">
-                    <Trans>Space-separated list of domains. Leave empty to allow all domains.</Trans>
-                  </p>
+          <CollapsibleCard
+            title={<Trans>SSO Status &amp; Behaviour</Trans>}
+            collapsedSummary={isSsoEnabled ? t`Enabled` : t`Disabled`}
+            storageKey="bchatsign-org-sso-status-open"
+            testId="sso-status-card"
+          >
+            <FormGrid cols={2}>
+              <FormField
+                control={form.control}
+                name="allowPersonalOrganisations"
+                render={({ field }) => (
+                  <FormItem className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-background/60 px-3 py-2.5">
+                    <div className="space-y-0.5">
+                      <FormLabel>
+                        <Trans>Allow Personal Organisations</Trans>
+                      </FormLabel>
+                      <p className="text-muted-foreground text-xs">
+                        <Trans>
+                          When enabled, users signing in via SSO for the first time will also receive their own personal
+                          organisation.
+                        </Trans>
+                      </p>
+                    </div>
+                    <FormControl>
+                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
                 )}
+              />
 
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+              <FormField
+                control={form.control}
+                name="enabled"
+                render={({ field }) => (
+                  <FormItem className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-background/60 px-3 py-2.5">
+                    <div className="space-y-0.5">
+                      <FormLabel>
+                        <Trans>Enable SSO portal</Trans>
+                      </FormLabel>
+                      <p className="text-muted-foreground text-xs">
+                        <Trans>Whether to enable the SSO portal for your organisation</Trans>
+                      </p>
+                    </div>
+                    <FormControl>
+                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </FormGrid>
 
-          {/* Todo: This is just dummy toggle, we need to decide what this does first. */}
-          {/* <FormField
-            control={form.control}
-            name="autoProvisionUsers"
-            render={({ field }) => (
-              <FormItem className="flex items-center justify-between rounded-lg border px-4 py-3">
-                <div className="space-y-0.5">
-                  <FormLabel>
-                    <Trans>Auto-provision Users</Trans>
-                  </FormLabel>
-                  <p className="text-muted-foreground text-sm">
-                    <Trans>Automatically create accounts for new users on first login</Trans>
-                  </p>
-                </div>
-                <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          /> */}
-
-          <FormField
-            control={form.control}
-            name="allowPersonalOrganisations"
-            render={({ field }) => (
-              <FormItem className="flex items-center justify-between rounded-lg border px-4 py-3">
-                <div className="space-y-0.5">
-                  <FormLabel>
-                    <Trans>Allow Personal Organisations</Trans>
-                  </FormLabel>
-                  <p className="text-muted-foreground text-sm">
-                    <Trans>
-                      When enabled, users signing in via SSO for the first time will also receive their own personal
-                      organisation.
-                    </Trans>
-                  </p>
-                </div>
-                <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="enabled"
-            render={({ field }) => (
-              <FormItem className="flex items-center justify-between rounded-lg border px-4 py-3">
-                <div className="space-y-0.5">
-                  <FormLabel>
-                    <Trans>Enable SSO portal</Trans>
-                  </FormLabel>
-                  <p className="text-muted-foreground text-sm">
-                    <Trans>Whether to enable the SSO portal for your organisation</Trans>
-                  </p>
-                </div>
-                <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <Alert variant="warning">
-            <AlertDescription>
-              <Trans>
-                Please note that anyone who signs in through your portal will be added to your organisation as a member.
-              </Trans>
-            </AlertDescription>
-          </Alert>
+            <Alert variant="warning" className="mt-3">
+              <AlertDescription className="text-xs">
+                <Trans>
+                  Please note that anyone who signs in through your portal will be added to your organisation as a
+                  member.
+                </Trans>
+              </AlertDescription>
+            </Alert>
+          </CollapsibleCard>
 
           <div className="flex justify-end gap-2">
-            <Button loading={form.formState.isSubmitting} type="submit">
+            <Button loading={form.formState.isSubmitting} type="submit" size="sm">
               <Trans>Update</Trans>
             </Button>
           </div>

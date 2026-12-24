@@ -1,5 +1,7 @@
 import { DOCUMENT_VISIBILITY } from '@bchatsign/lib/constants/document-visibility';
 import { type TDocumentEmailSettings, ZDocumentEmailSettingsSchema } from '@bchatsign/lib/types/document-email';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
@@ -97,103 +99,111 @@ export const AdminGlobalSettingsSection = ({
   const parsedEmailSettings = ZDocumentEmailSettingsSchema.safeParse(settings.emailDocumentSettings);
 
   return (
-    <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-      <DetailsCard label={<Trans>Document visibility</Trans>}>
-        <DetailsValue>
-          {visibilityValue(settings.documentVisibility, inheritedSettings?.documentVisibility)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Document language</Trans>}>
-        <DetailsValue>{textValue(settings.documentLanguage, inheritedSettings?.documentLanguage)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Document timezone</Trans>}>
-        <DetailsValue>{textValue(settings.documentTimezone, inheritedSettings?.documentTimezone)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Date format</Trans>}>
-        <DetailsValue>{textValue(settings.documentDateFormat, inheritedSettings?.documentDateFormat)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Include sender details</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.includeSenderDetails, inheritedSettings?.includeSenderDetails)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Include signing certificate</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.includeSigningCertificate, inheritedSettings?.includeSigningCertificate)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Include audit log</Trans>}>
-        <DetailsValue>{booleanValue(settings.includeAuditLog, inheritedSettings?.includeAuditLog)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Delegate document ownership</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.delegateDocumentOwnership, inheritedSettings?.delegateDocumentOwnership)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Typed signature</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.typedSignatureEnabled, inheritedSettings?.typedSignatureEnabled)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Upload signature</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.uploadSignatureEnabled, inheritedSettings?.uploadSignatureEnabled)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Draw signature</Trans>}>
-        <DetailsValue>
-          {booleanValue(settings.drawSignatureEnabled, inheritedSettings?.drawSignatureEnabled)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Branding</Trans>}>
-        <DetailsValue>{booleanValue(settings.brandingEnabled, inheritedSettings?.brandingEnabled)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Branding logo</Trans>}>
-        <DetailsValue>{textValue(settings.brandingLogo, inheritedSettings?.brandingLogo)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Branding URL</Trans>}>
-        <DetailsValue>{textValue(settings.brandingUrl, inheritedSettings?.brandingUrl)}</DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Branding company details</Trans>}>
-        <DetailsValue>
-          {textValue(settings.brandingCompanyDetails, inheritedSettings?.brandingCompanyDetails)}
-        </DetailsValue>
-      </DetailsCard>
-
-      <DetailsCard label={<Trans>Email reply-to</Trans>}>
-        <DetailsValue>{textValue(settings.emailReplyTo, inheritedSettings?.emailReplyTo)}</DetailsValue>
-      </DetailsCard>
-
-      {isTeam && parsedEmailSettings.success && (
-        <DetailsCard label={<Trans>Email document settings</Trans>}>
-          <div className="mt-1 space-y-1 pr-3 pb-2 text-xs">
-            {emailSettingsKeys.map((key) => (
-              <div key={key} className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">{_(EMAIL_SETTINGS_LABELS[key])}</span>
-                <span>{parsedEmailSettings.data[key] ? <Trans>On</Trans> : <Trans>Off</Trans>}</span>
-              </div>
-            ))}
-          </div>
+    <CollapsibleCard
+      title={<Trans>Global settings</Trans>}
+      defaultOpen={false}
+      collapsedSummary={isTeam ? _(msg`Team overrides & inheritance`) : _(msg`Organisation defaults`)}
+      storageKey={isTeam ? 'bchatsign-admin-team-settings-open' : 'bchatsign-admin-org-settings-open'}
+      testId="admin-global-settings-card"
+    >
+      <FormGrid cols={3} className="text-sm">
+        <DetailsCard label={<Trans>Document visibility</Trans>}>
+          <DetailsValue>
+            {visibilityValue(settings.documentVisibility, inheritedSettings?.documentVisibility)}
+          </DetailsValue>
         </DetailsCard>
-      )}
 
-      <DetailsCard label={<Trans>AI features</Trans>}>
-        <DetailsValue>{booleanValue(settings.aiFeaturesEnabled, inheritedSettings?.aiFeaturesEnabled)}</DetailsValue>
-      </DetailsCard>
-    </div>
+        <DetailsCard label={<Trans>Document language</Trans>}>
+          <DetailsValue>{textValue(settings.documentLanguage, inheritedSettings?.documentLanguage)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Document timezone</Trans>}>
+          <DetailsValue>{textValue(settings.documentTimezone, inheritedSettings?.documentTimezone)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Date format</Trans>}>
+          <DetailsValue>{textValue(settings.documentDateFormat, inheritedSettings?.documentDateFormat)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Include sender details</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.includeSenderDetails, inheritedSettings?.includeSenderDetails)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Include signing certificate</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.includeSigningCertificate, inheritedSettings?.includeSigningCertificate)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Include audit log</Trans>}>
+          <DetailsValue>{booleanValue(settings.includeAuditLog, inheritedSettings?.includeAuditLog)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Delegate document ownership</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.delegateDocumentOwnership, inheritedSettings?.delegateDocumentOwnership)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Typed signature</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.typedSignatureEnabled, inheritedSettings?.typedSignatureEnabled)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Upload signature</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.uploadSignatureEnabled, inheritedSettings?.uploadSignatureEnabled)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Draw signature</Trans>}>
+          <DetailsValue>
+            {booleanValue(settings.drawSignatureEnabled, inheritedSettings?.drawSignatureEnabled)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Branding</Trans>}>
+          <DetailsValue>{booleanValue(settings.brandingEnabled, inheritedSettings?.brandingEnabled)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Branding logo</Trans>}>
+          <DetailsValue>{textValue(settings.brandingLogo, inheritedSettings?.brandingLogo)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Branding URL</Trans>}>
+          <DetailsValue>{textValue(settings.brandingUrl, inheritedSettings?.brandingUrl)}</DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Branding company details</Trans>}>
+          <DetailsValue>
+            {textValue(settings.brandingCompanyDetails, inheritedSettings?.brandingCompanyDetails)}
+          </DetailsValue>
+        </DetailsCard>
+
+        <DetailsCard label={<Trans>Email reply-to</Trans>}>
+          <DetailsValue>{textValue(settings.emailReplyTo, inheritedSettings?.emailReplyTo)}</DetailsValue>
+        </DetailsCard>
+
+        {isTeam && parsedEmailSettings.success && (
+          <DetailsCard label={<Trans>Email document settings</Trans>}>
+            <div className="mt-1 space-y-1 pr-3 pb-2 text-xs">
+              {emailSettingsKeys.map((key) => (
+                <div key={key} className="flex items-center justify-between gap-2">
+                  <span className="text-muted-foreground">{_(EMAIL_SETTINGS_LABELS[key])}</span>
+                  <span>{parsedEmailSettings.data[key] ? <Trans>On</Trans> : <Trans>Off</Trans>}</span>
+                </div>
+              ))}
+            </div>
+          </DetailsCard>
+        )}
+
+        <DetailsCard label={<Trans>AI features</Trans>}>
+          <DetailsValue>{booleanValue(settings.aiFeaturesEnabled, inheritedSettings?.aiFeaturesEnabled)}</DetailsValue>
+        </DetailsCard>
+      </FormGrid>
+    </CollapsibleCard>
   );
 };
