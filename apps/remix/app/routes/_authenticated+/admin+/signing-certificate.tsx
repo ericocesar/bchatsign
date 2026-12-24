@@ -3,12 +3,13 @@ import { useLingui } from '@lingui/react/macro';
 import { LoaderIcon } from 'lucide-react';
 
 import { SettingsHeader } from '~/components/general/settings-header';
+import { AnalyticsQueryError } from '~/components/general/analytics/analytics-query-error';
 import { SigningCertificateManager } from '~/components/general/signing-certificate-manager';
 
 export default function AdminSigningCertificatePage() {
   const { t } = useLingui();
 
-  const { data, isLoading, refetch } = trpc.admin.signingCertificate.get.useQuery();
+  const { data, isLoading, isError, refetch } = trpc.admin.signingCertificate.get.useQuery();
 
   const { mutateAsync: uploadCertificate } = trpc.admin.signingCertificate.upload.useMutation();
   const { mutateAsync: deleteCertificate } = trpc.admin.signingCertificate.delete.useMutation();
@@ -22,7 +23,9 @@ export default function AdminSigningCertificatePage() {
       />
 
       <div className="mt-8">
-        {isLoading || !data ? (
+        {isError ? (
+          <AnalyticsQueryError onRetry={refetch} />
+        ) : isLoading || !data ? (
           <div className="flex items-center justify-center rounded-lg py-24">
             <LoaderIcon className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
