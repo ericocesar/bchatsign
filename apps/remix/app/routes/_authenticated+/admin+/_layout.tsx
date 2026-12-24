@@ -13,6 +13,7 @@ import {
   LineChartIcon,
   MailIcon,
   Settings,
+  ShieldCheckIcon,
   Trophy,
   Users,
   Wallet2,
@@ -178,6 +179,20 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
             <Link to="/admin/organisation-stats">
               <LineChartIcon className="mr-2 h-5 w-5" />
               <Trans>Organisation Stats</Trans>
+            </Link>
+          </Button>
+
+          <Button
+            variant="ghost"
+            className={cn(
+              'justify-start md:w-full',
+              pathname?.startsWith('/admin/signing-certificate') && 'bg-secondary',
+            )}
+            asChild
+          >
+            <Link to="/admin/signing-certificate">
+              <ShieldCheckIcon className="mr-2 h-5 w-5" />
+              <Trans>Signing Certificate</Trans>
             </Link>
           </Button>
 

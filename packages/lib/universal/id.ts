@@ -34,7 +34,8 @@ type DatabaseIdPrefix =
   | 'member_invite'
   | 'group_member'
   | 'team_group'
-  | 'team_setting';
+  | 'team_setting'
+  | 'signing_cert';
 
 /**
  * Security note: some of these IDs (e.g. `data`) deliberately double as access

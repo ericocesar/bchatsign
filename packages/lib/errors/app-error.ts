@@ -99,6 +99,13 @@ export enum AppErrorCode {
    * response schema mismatch. Carries the TSP's HTTP status in `statusCode`
    * and the TSP's `error` / `error_description` in the message when available.
    */
+  SIGNING_CERTIFICATE_UI_DISABLED = 'SIGNING_CERTIFICATE_UI_DISABLED',
+  INVALID_CERTIFICATE_FORMAT = 'INVALID_CERTIFICATE_FORMAT',
+  INVALID_CERTIFICATE_PASSPHRASE = 'INVALID_CERTIFICATE_PASSPHRASE',
+  CERTIFICATE_EXPIRED = 'CERTIFICATE_EXPIRED',
+  CERTIFICATE_NOT_YET_VALID = 'CERTIFICATE_NOT_YET_VALID',
+  CERTIFICATE_KEY_MISMATCH = 'CERTIFICATE_KEY_MISMATCH',
+  CERTIFICATE_TOO_LARGE = 'CERTIFICATE_TOO_LARGE',
   CSC_REQUEST_FAILED = 'CSC_REQUEST_FAILED',
 }
 
@@ -145,6 +152,13 @@ export const genericErrorCodeToTrpcErrorCodeMap: Record<string, { code: string; 
   // perspective; 500 keeps the caller surface conservative. The TSP's actual
   // HTTP status rides along in AppError.statusCode for the few callers that
   // need to discriminate (e.g. 401 → re-auth, 429 → backoff).
+  [AppErrorCode.SIGNING_CERTIFICATE_UI_DISABLED]: { code: 'FORBIDDEN', status: 403 },
+  [AppErrorCode.INVALID_CERTIFICATE_FORMAT]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.INVALID_CERTIFICATE_PASSPHRASE]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.CERTIFICATE_EXPIRED]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.CERTIFICATE_NOT_YET_VALID]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.CERTIFICATE_KEY_MISMATCH]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.CERTIFICATE_TOO_LARGE]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.CSC_REQUEST_FAILED]: { code: 'INTERNAL_SERVER_ERROR', status: 500 },
 };
 

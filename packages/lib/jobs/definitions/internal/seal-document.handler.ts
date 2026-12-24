@@ -28,6 +28,7 @@ import { nanoid } from 'nanoid';
 import { renderSVG } from 'uqr';
 import { NEXT_PUBLIC_WEBAPP_URL } from '../../../constants/app';
 import { AppError, AppErrorCode } from '../../../errors/app-error';
+import { resolveLocalSigningCredentials } from '../../../server-only/cert/signing-certificate-service';
 import { loadContentImages } from '../../../server-only/data-content/load-content-images';
 import type { CertificateOverlayCommand } from '../../../server-only/pdf/certificate-summary-overlay';
 import {
@@ -70,6 +71,11 @@ export const run = async ({ payload, io }: { payload: TSealDocumentJobDefinition
           select: {
             name: true,
             email: true,
+          },
+        },
+        team: {
+          select: {
+            organisationId: true,
           },
         },
         documentMeta: true,
@@ -299,6 +305,7 @@ export const run = async ({ payload, io }: { payload: TSealDocumentJobDefinition
           certificatePosition: envelope.certificatePosition,
           qrToken: envelope.qrToken,
         },
+        organisationId: envelope.team.organisationId,
         envelopeItem,
         envelopeItemFields,
         envelopeItemContents,
@@ -448,6 +455,7 @@ type DecorateAndSignPdfOptions = {
     | 'certificatePosition'
     | 'qrToken'
   >;
+  organisationId: string;
   envelopeItem: EnvelopeItem & { documentData: DocumentData };
   envelopeItemFields: Field[];
   envelopeItemContents: EnvelopeContent[];
@@ -484,6 +492,7 @@ type DecoratedDocumentData = {
  */
 const decorateAndSignPdf = async ({
   envelope,
+  organisationId,
   envelopeItem,
   envelopeItemFields,
   envelopeItemContents,
@@ -648,7 +657,8 @@ const decorateAndSignPdf = async ({
 
   pdfDoc = await PDF.load(await pdfDoc.save({ useXRefStream: true }));
 
-  const signedPdf = await signPdf({ pdf: pdfDoc });
+  const localCredentials = await resolveLocalSigningCredentials(organisationId);
+  const signedPdf = await signPdf({ pdf: pdfDoc, localCredentials });
   const pdfBytes = signedPdf.bytes;
   const sealedPdfSha256 = crypto.createHash('sha256').update(pdfBytes).digest('hex');
   const sealedAt = new Date();

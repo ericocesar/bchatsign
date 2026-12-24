@@ -28,6 +28,19 @@ if (loggingFilePath) {
 
 export const logger = pino({
   level: 'info',
+  redact: {
+    paths: [
+      '*.passphrase',
+      '*.p12Base64',
+      '*.certificateData',
+      '*.currentPassword',
+      '*.password',
+      'passphrase',
+      'p12Base64',
+      'certificateData',
+    ],
+    censor: '[REDACTED]',
+  },
   transport:
     transports.length > 0
       ? {

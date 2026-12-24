@@ -1,4 +1,5 @@
 import { useCurrentOrganisation } from '@bchatsign/lib/client-only/providers/organisation';
+import { canExecuteOrganisationAction } from '@bchatsign/lib/utils/organisations';
 import { trpc } from '@bchatsign/trpc/react';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
 import { useLingui } from '@lingui/react/macro';
@@ -9,6 +10,7 @@ import {
   type TCertificatePreferencesFormSchema,
 } from '~/components/forms/certificate-preferences-form';
 import { SettingsHeader } from '~/components/general/settings-header';
+import { SigningCertificateManager } from '~/components/general/signing-certificate-manager';
 
 export default function OrganisationSettingsCertificatesPage() {
   const organisation = useCurrentOrganisation();
@@ -16,11 +18,32 @@ export default function OrganisationSettingsCertificatesPage() {
   const { t } = useLingui();
   const { toast } = useToast();
 
+  const canManageSigningCertificate = canExecuteOrganisationAction(
+    'MANAGE_SIGNING_CERTIFICATE',
+    organisation.currentOrganisationRole,
+  );
+
   const { data: organisationWithSettings, isLoading: isLoadingOrganisation } = trpc.organisation.get.useQuery({
     organisationReference: organisation.url,
   });
 
+  const {
+    data: signingCertificateData,
+    isLoading: isLoadingSigningCertificate,
+    refetch: refetchSigningCertificate,
+  } = trpc.organisation.signingCertificate.get.useQuery(
+    {
+      organisationId: organisation.id,
+    },
+    {
+      enabled: canManageSigningCertificate,
+    },
+  );
+
   const { mutateAsync: updateOrganisationSettings } = trpc.organisation.settings.update.useMutation();
+  const { mutateAsync: uploadSigningCertificate } = trpc.organisation.signingCertificate.upload.useMutation();
+  const { mutateAsync: deleteSigningCertificate } = trpc.organisation.signingCertificate.delete.useMutation();
+  const { mutateAsync: testSigningCertificate } = trpc.organisation.signingCertificate.test.useMutation();
 
   const onCertificatePreferencesFormSubmit = async (data: TCertificatePreferencesFormSchema) => {
     try {
@@ -75,6 +98,49 @@ export default function OrganisationSettingsCertificatesPage() {
           onFormSubmit={onCertificatePreferencesFormSubmit}
         />
       </section>
+
+      {canManageSigningCertificate && (
+        <section className="mt-10 border-t pt-8">
+          <div className="mb-6">
+            <h3 className="font-semibold text-lg">{t`Sealing certificate`}</h3>
+            <p className="text-muted-foreground text-sm">
+              {t`Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation.`}
+            </p>
+          </div>
+
+          {isLoadingSigningCertificate || !signingCertificateData ? (
+            <div className="flex items-center justify-center rounded-lg py-16">
+              <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
+            </div>
+          ) : (
+            <SigningCertificateManager
+              scope="organisation"
+              scopeLabel={organisation.name}
+              data={signingCertificateData}
+              onUpload={async (input) =>
+                await uploadSigningCertificate({
+                  organisationId: organisation.id,
+                  data: input,
+                })
+              }
+              onDelete={async () => {
+                await deleteSigningCertificate({
+                  organisationId: organisation.id,
+                  data: { confirm: true },
+                });
+              }}
+              onTest={async () =>
+                await testSigningCertificate({
+                  organisationId: organisation.id,
+                })
+              }
+              onRefresh={async () => {
+                await refetchSigningCertificate();
+              }}
+            />
+          )}
+        </section>
+      )}
     </div>
   );
 }

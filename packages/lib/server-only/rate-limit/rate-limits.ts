@@ -156,3 +156,9 @@ export const envelopeContentRateLimit = createRateLimit({
   max: 20,
   window: '1m',
 });
+
+export const signingCertificateRateLimit = createRateLimit({
+  action: 'admin.signing-certificate',
+  max: 10,
+  window: '15m',
+});

@@ -9,11 +9,10 @@ printf "🔐 Checking certificate configuration...\n"
 CERT_PATH="${NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH:-/opt/bchatsign/cert.p12}"
 
 if [ -f "$CERT_PATH" ] && [ -r "$CERT_PATH" ]; then
-    printf "✅ Certificate file found and readable - document signing is ready!\n"
+    printf "✅ Fallback certificate file found and readable (database certificates uploaded via UI take precedence)\n"
 else
-    printf "⚠️ Certificate not found or not readable\n"
-    printf "💡 Tip: Bchatsign will still start, but document signing will be unavailable\n"
-    printf "🔧 Check: http://localhost:3000/api/certificate-status for detailed status\n"
+    printf "ℹ️ No local fallback certificate file mounted — using database certificate (Admin/Organisation UI) if configured\n"
+    printf "🔧 Check: http://localhost:3000/api/certificate-status for runtime status\n"
 fi
 
 printf "\n📚 Useful Links:\n"

@@ -48,12 +48,47 @@ export type CreateLocalSignerOptions = {
    * @default true
    */
   buildChain?: boolean;
+  /**
+   * Optional raw PKCS#12 bytes loaded from encrypted database storage.
+   * When omitted, falls back to env/file configuration.
+   */
+  p12?: Uint8Array;
+  /**
+   * Passphrase paired with `p12` when supplied explicitly.
+   */
+  passphrase?: string;
 };
 
-export const createLocalSigner = async ({ buildChain = true }: CreateLocalSignerOptions = {}) => {
-  const p12 = loadP12();
+export const createLocalSignerFromBytes = async (
+  p12: Uint8Array,
+  passphrase: string,
+  { buildChain = true }: { buildChain?: boolean } = {},
+) => {
+  return await P12Signer.create(p12, passphrase, {
+    buildChain,
+  });
+};
 
-  return await P12Signer.create(p12, env('NEXT_PRIVATE_SIGNING_PASSPHRASE') || '', {
+export const hasLocalEnvCertificate = (): boolean => {
+  if (env('NEXT_PRIVATE_SIGNING_LOCAL_FILE_CONTENTS')) {
+    return true;
+  }
+
+  const filePath = env('NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH') || getDefaultLocalFilePath();
+
+  try {
+    const stats = fs.statSync(filePath);
+    return stats.isFile() && stats.size > 0;
+  } catch {
+    return false;
+  }
+};
+
+export const createLocalSigner = async ({ buildChain = true, p12, passphrase }: CreateLocalSignerOptions = {}) => {
+  const bytes = p12 ?? loadP12();
+  const resolvedPassphrase = p12 ? (passphrase ?? '') : env('NEXT_PRIVATE_SIGNING_PASSPHRASE') || '';
+
+  return await createLocalSignerFromBytes(bytes, resolvedPassphrase, {
     buildChain,
   });
 };

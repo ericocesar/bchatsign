@@ -24,6 +24,10 @@ import { getOrganisationSessionRoute } from './get-organisation-session';
 import { getOrganisationsRoute } from './get-organisations';
 import { leaveOrganisationRoute } from './leave-organisation';
 import { resendOrganisationMemberInviteRoute } from './resend-organisation-member-invite';
+import { deleteOrganisationSigningCertificateRoute } from './signing-certificate/delete-signing-certificate';
+import { getOrganisationSigningCertificateRoute } from './signing-certificate/get-signing-certificate';
+import { testOrganisationSigningCertificateRoute } from './signing-certificate/test-signing-certificate';
+import { uploadOrganisationSigningCertificateRoute } from './signing-certificate/upload-signing-certificate';
 import { updateOrganisationRoute } from './update-organisation';
 import { updateOrganisationBrandingLogoRoute } from './update-organisation-branding-logo';
 import { updateOrganisationGroupRoute } from './update-organisation-group';
@@ -69,6 +73,12 @@ export const organisationRouter = router({
   settings: {
     update: updateOrganisationSettingsRoute,
     updateBrandingLogo: updateOrganisationBrandingLogoRoute,
+  },
+  signingCertificate: {
+    get: getOrganisationSigningCertificateRoute,
+    upload: uploadOrganisationSigningCertificateRoute,
+    test: testOrganisationSigningCertificateRoute,
+    delete: deleteOrganisationSigningCertificateRoute,
   },
   internal: {
     getOrganisationSession: getOrganisationSessionRoute,

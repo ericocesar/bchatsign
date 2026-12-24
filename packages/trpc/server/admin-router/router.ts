@@ -38,6 +38,10 @@ import { resealDocumentRoute } from './reseal-document';
 import { resetOrganisationMonthlyStatRoute } from './reset-organisation-monthly-stat';
 import { resetTwoFactorRoute } from './reset-two-factor-authentication';
 import { resyncLicenseRoute } from './resync-license';
+import { deleteAdminSigningCertificateRoute } from './signing-certificate/delete-signing-certificate';
+import { getAdminSigningCertificateRoute } from './signing-certificate/get-signing-certificate';
+import { testAdminSigningCertificateRoute } from './signing-certificate/test-signing-certificate';
+import { uploadAdminSigningCertificateRoute } from './signing-certificate/upload-signing-certificate';
 import { swapOrganisationSubscriptionRoute } from './swap-organisation-subscription';
 import { syncOrganisationSubscriptionRoute } from './sync-organisation-subscription';
 import { updateAdminOrganisationRoute } from './update-admin-organisation';
@@ -114,6 +118,12 @@ export const adminRouter = router({
     update: updateEmailTransportRoute,
     delete: deleteEmailTransportRoute,
     sendTest: sendTestEmailTransportRoute,
+  },
+  signingCertificate: {
+    get: getAdminSigningCertificateRoute,
+    upload: uploadAdminSigningCertificateRoute,
+    test: testAdminSigningCertificateRoute,
+    delete: deleteAdminSigningCertificateRoute,
   },
   team: {
     get: getAdminTeamRoute,

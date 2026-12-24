@@ -69,10 +69,12 @@ model User {
   verificationTokens VerificationToken[]
   apiTokens          ApiToken[]
   securityAuditLogs  UserSecurityAuditLog[]
-  webhooks           Webhook[]
-  siteSettings       SiteSettings[]
-  passkeys           Passkey[]
-  avatarImage        AvatarImage?           @relation(fields: [avatarImageId], references: [id], onDelete: SetNull)
+  webhooks                    Webhook[]
+  siteSettings                SiteSettings[]
+  passkeys                    Passkey[]
+  uploadedSigningCertificates SigningCertificate[] @relation("SigningCertificateUploadedBy")
+  deactivatedSigningCertificates SigningCertificate[] @relation("SigningCertificateDeactivatedBy")
+  avatarImage                 AvatarImage?         @relation(fields: [avatarImageId], references: [id], onDelete: SetNull)
 
   @@index([email])
 }
@@ -105,6 +107,8 @@ enum UserSecurityAuditLogType {
   SIGN_IN_FAIL
   SIGN_IN_2FA_FAIL
   SIGN_IN_PASSKEY_FAIL
+  SIGNING_CERTIFICATE_UPLOADED
+  SIGNING_CERTIFICATE_REMOVED
 }
 
 model UserSecurityAuditLog {
@@ -975,6 +979,8 @@ model Organisation {
 
   embedSignatures EmbedSignature[]
 
+  signingCertificates SigningCertificate[]
+
   avatarImage AvatarImage? @relation(fields: [avatarImageId], references: [id], onDelete: SetNull)
 
   ownerUserId Int
@@ -1251,6 +1257,54 @@ model SiteSettings {
   lastModifiedByUserId Int?
   lastModifiedAt       DateTime @default(now())
   lastModifiedByUser   User?    @relation(fields: [lastModifiedByUserId], references: [id], onDelete: SetNull)
+}
+
+enum SigningCertificateChainStatus {
+  COMPLETE
+  INCOMPLETE
+  NOT_PROVIDED
+  UNKNOWN
+}
+
+model SigningCertificate {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Null means global instance certificate; non-null means organisation override.
+  // At most one active record globally and one per organisation (enforced by partial unique indexes).
+  organisationId String?
+  organisation   Organisation? @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  isActive      Boolean   @default(false)
+  activatedAt   DateTime?
+  deactivatedAt DateTime?
+
+  label             String?
+  fileName          String
+  subject           String
+  issuer            String
+  serialNumber      String
+  fingerprintSha256 String
+  validFrom         DateTime
+  validTo           DateTime
+  chainStatus       SigningCertificateChainStatus @default(UNKNOWN)
+  chainLength       Int                           @default(0)
+
+  // Cleared (null) when deactivated or removed so retired private keys are not retained.
+  encryptedP12        Bytes? /// @zod.custom.use(z.instanceof(Uint8Array))
+  encryptedPassphrase Bytes? /// @zod.custom.use(z.instanceof(Uint8Array))
+  encryptionVersion   Int    @default(1)
+
+  uploadedByUserId Int?
+  uploadedByUser   User? @relation("SigningCertificateUploadedBy", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
+
+  deactivatedByUserId Int?
+  deactivatedByUser   User? @relation("SigningCertificateDeactivatedBy", fields: [deactivatedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([organisationId, isActive])
+  @@index([isActive])
+  @@index([createdAt])
 }
 
 enum BackgroundJobStatus {
