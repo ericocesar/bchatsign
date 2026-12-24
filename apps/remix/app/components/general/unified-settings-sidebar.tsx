@@ -1,10 +1,12 @@
+import { useSession } from '@bchatsign/lib/client-only/providers/session';
+import { isAdmin } from '@bchatsign/lib/utils/is-admin';
 import type { SettingsNavGroups, SettingsNavItem, SettingsNavScope } from '@bchatsign/lib/utils/settings-nav';
 import { cn } from '@bchatsign/ui/lib/utils';
 import { Button } from '@bchatsign/ui/primitives/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@bchatsign/ui/primitives/collapsible';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
-import { ChevronRightIcon } from 'lucide-react';
+import { ChevronRightIcon, ShieldCheckIcon, SlidersHorizontalIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
@@ -19,6 +21,9 @@ export type UnifiedSettingsSidebarProps = {
 };
 
 export const UnifiedSettingsSidebar = ({ groups, currentOrgUrl, currentTeamUrl }: UnifiedSettingsSidebarProps) => {
+  const { user } = useSession();
+  const isUserAdmin = isAdmin(user);
+
   return (
     <aside className="flex w-full flex-col" data-testid="unified-settings-sidebar">
       {currentOrgUrl && (
@@ -64,6 +69,32 @@ export const UnifiedSettingsSidebar = ({ groups, currentOrgUrl, currentTeamUrl }
           scope={groups.account.scope}
         />
       </div>
+
+      {isUserAdmin && (
+        <div className="border-t p-4" data-testid="unified-settings-admin-section">
+          <div className="mb-2 font-semibold text-muted-foreground text-xs uppercase tracking-widest">
+            <Trans>Admin Panel</Trans>
+          </div>
+          <nav className="flex flex-col gap-1">
+            <NavLink to="/admin" className="group block" data-testid="unified-settings-nav-admin-panel">
+              <Button variant="ghost" size="sm" className="h-8 w-full justify-start font-normal text-muted-foreground">
+                <SlidersHorizontalIcon className="mr-2 h-4 w-4" />
+                <Trans>Admin panel</Trans>
+              </Button>
+            </NavLink>
+            <NavLink
+              to="/admin/signing-certificate"
+              className="group block"
+              data-testid="unified-settings-nav-admin-signing-certificate"
+            >
+              <Button variant="ghost" size="sm" className="h-8 w-full justify-start font-normal text-muted-foreground">
+                <ShieldCheckIcon className="mr-2 h-4 w-4" />
+                <Trans>Signing Certificate</Trans>
+              </Button>
+            </NavLink>
+          </nav>
+        </div>
+      )}
     </aside>
   );
 };
