@@ -20,3 +20,20 @@
 #
 # Remove this once tailwindcss 4 removes the micromatch/chokidar dependency.
 CVE-2026-93687
+
+# CVE-2026-145164 / CVE-2026-145165 — domutils < 4.1.0: memory exhaustion /
+# quadratic complexity when processing untrusted HTML DOM trees.
+#
+# No compatible 3.x fix exists: domutils@4.1.0 requires htmlparser2@12
+# (domhandler@6 / domelementtype@3), whereas the latest published
+# html-to-text@10.0.1 still pins htmlparser2@^10.1.0 (and resend@4.8.0's
+# @react-email/render@1.1.2 pulls html-to-text@9.0.5 -> htmlparser2@8.0.2).
+#
+# Not exploitable here:
+#  - domutils is only reachable through packages/email -> @react-email/render
+#    -> html-to-text, which parses server-rendered React Email templates
+#    rather than arbitrary user-supplied HTML.
+#
+# Remove these once html-to-text upgrades to htmlparser2 >= 12 / domutils >= 4.1.0.
+CVE-2026-145164
+CVE-2026-145165

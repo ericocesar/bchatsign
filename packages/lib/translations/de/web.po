@@ -359,6 +359,11 @@ msgstr "{0}"
 msgid "{0} — Equipes"
 msgstr ""
 
+#. placeholder {0}: displayedCertificate.chainLength
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "{0} cert(s)"
+msgstr ""
+
 #. placeholder {0}: team.name
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 msgid "{0} direct signing templates"
@@ -1406,6 +1411,15 @@ msgstr "Aktion"
 msgid "Actions"
 msgstr "Aktionen"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Activated"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Activated at"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
@@ -1430,6 +1444,14 @@ msgstr "Aktive Sitzungen"
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Active Sessions"
 msgstr "Aktive Sitzungen"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Active signing certificate has EXPIRED"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Active signing certificate is not yet valid"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Active Subscriptions"
@@ -1705,9 +1727,11 @@ msgid "Admin Actions"
 msgstr "Admin-Aktionen"
 
 #: apps/remix/app/components/general/org-menu-switcher.tsx
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
 msgid "Admin panel"
 msgstr "Admin-Panel"
 
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 msgid "Admin Panel"
 msgstr "Admin-Panel"
@@ -1801,6 +1825,10 @@ msgstr "Alle eingefügten Unterschriften werden annulliert"
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "All items must be of the same type."
 msgstr "Alle Elemente müssen vom selben Typ sein."
+
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
+msgid "all organisations (global default)"
+msgstr ""
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -2554,6 +2582,10 @@ msgstr "Avatar"
 msgid "Avatar Updated"
 msgstr "Avatar aktualisiert"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Avoid uploading a private signing certificate over plain HTTP. Serve this application over HTTPS before uploading production credentials."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Awaiting email confirmation"
 msgstr "Warte auf E-Mail-Bestätigung"
@@ -2899,6 +2931,8 @@ msgstr "Person nicht gefunden?"
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-delete-dialog.tsx
@@ -3029,6 +3063,31 @@ msgstr "Zentrum"
 msgid "Certificado"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate chain"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate file (.p12 / .pfx)"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate file exceeds the 256 KB limit."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate history"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate management disabled by environment"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate passphrase"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.certificates.tsx
 msgid "Certificate preferences updated"
@@ -3039,6 +3098,12 @@ msgstr ""
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "Certificates"
+msgstr ""
+
+#. placeholder {0}: testResult.chainStatus
+#. placeholder {1}: testResult.chainLength
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Chain status: {0} ({1} cert(s))"
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
@@ -3287,6 +3352,7 @@ msgstr "Vergleichen Sie alle Pläne und Funktionen im Detail"
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Complete"
 msgstr "Abschließen"
 
@@ -5469,6 +5535,10 @@ msgstr "Z. B. 0"
 msgid "E.g. 100"
 msgstr "Z. B. 100"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "e.g. e-CNPJ A1 2026-2027"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "e.g. Removed at the sender's request"
 msgstr ""
@@ -5891,6 +5961,10 @@ msgstr "Das Aktivieren des Kontos führt dazu, dass der Benutzer das Konto wiede
 msgid "Enclosed Documents"
 msgstr "Beigefügte Dokumente"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Encrypted PKCS#12 certificate used to seal completed documents across the instance (unless an organisation configures its own)."
+msgstr ""
+
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Endpoint (optional)"
 msgstr "Endpoint (optional)"
@@ -5929,6 +6003,10 @@ msgstr "Neuen Titel eingeben"
 
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Enter a window, e.g. 5m"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Enter certificate password"
 msgstr ""
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
@@ -6266,6 +6344,7 @@ msgstr "Ablauf"
 
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 msgid "Expired"
@@ -6295,11 +6374,30 @@ msgstr ""
 msgid "Expires in {0}"
 msgstr "Läuft ab in {0}"
 
+#. placeholder {0}: certificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Expires in {0} day(s)"
+msgstr ""
+
+#. placeholder {0}: i18n.date(displayedCertificate.validTo, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Expires on {0}. Renew and upload a new certificate before it expires to avoid interrupting document sealing."
+msgstr ""
+
+#. placeholder {0}: data.transport
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "External ({0})"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: packages/ui/primitives/document-flow/add-settings.tsx
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "External ID"
 msgstr "Externe ID"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "External signing transport active"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Extracting contact details"
@@ -6527,6 +6625,10 @@ msgstr "Felder"
 msgid "Fields updated"
 msgstr "Felder aktualisiert"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "File"
+msgstr ""
+
 #: packages/ui/lib/handle-dropzone-rejection.tsx
 msgid "File is larger than {APP_DOCUMENT_UPLOAD_SIZE_LIMIT}MB"
 msgstr "Datei ist größer als {APP_DOCUMENT_UPLOAD_SIZE_LIMIT}MB"
@@ -6570,6 +6672,10 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 msgid "Filter by status"
 msgstr "Nach Status filtern"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Fingerprint (SHA-256)"
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Focus ring colour."
@@ -6776,9 +6882,17 @@ msgstr ""
 msgid "Global"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Global (Database)"
+msgstr ""
+
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "Global recipient action authentication"
 msgstr "Globale Empfängerauthentifizierung"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Global sealing certificate"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -7102,6 +7216,18 @@ msgstr "Ich bin verpflichtet, eine Kopie dieses Dokuments zu erhalten"
 msgid "I am the owner of this document"
 msgstr "Ich bin der Besitzer dieses Dokuments"
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "I confirm that I want to permanently remove the active certificate and its encrypted key."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "I confirm that this certificate will immediately be used to seal newly completed documents."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "I confirm that this certificate will immediately replace the active one for newly sealed documents."
+msgstr ""
+
 #: packages/ui/components/document/document-share-button.tsx
 msgid "I just sent a document in style with @bchatsign. Check it out!"
 msgstr ""
@@ -7274,6 +7400,18 @@ msgstr "Signaturzertifikat in das Dokument einfügen"
 msgid "Includes:"
 msgstr "Enthält:"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Incomplete"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Incomplete certificate chain"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Incorrect certificate passphrase. Check the password and try again."
+msgstr ""
+
 #: apps/remix/app/components/general/document/document-page-view-information.tsx
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 msgid "Information"
@@ -7311,6 +7449,14 @@ msgstr "Organisationsmitglieder erben"
 msgid "Inherited"
 msgstr "Vererbt"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Inherited global (Database)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Inherited server fallback"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Inherited subscription claim"
@@ -7334,6 +7480,10 @@ msgstr "Initialen sind erforderlich"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Initials Settings"
 msgstr "Einstellungen für Initialen"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Insecure connection detected"
+msgstr ""
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Inserted"
@@ -7482,6 +7632,10 @@ msgstr "IP-Adresse"
 msgid "Irreversible actions for this organisation"
 msgstr "Irreversible Aktionen für diese Organisation"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Issuer"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Issuer URL"
 msgstr "Herausgeber-URL"
@@ -7557,6 +7711,7 @@ msgstr "Koreanisch"
 #: apps/remix/app/components/forms/editor/editor-field-text-form.tsx
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -7564,6 +7719,10 @@ msgstr "Koreanisch"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Label"
 msgstr "Beschriftung"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Label (optional)"
+msgstr ""
 
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -7982,6 +8141,10 @@ msgstr "Verwalten Sie die benutzerdefinierten Gruppen von Mitgliedern für Ihre 
 msgid "Manage the direct link signing for this template"
 msgstr "Die direkte Linkunterzeichnung für diese Vorlage verwalten"
 
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
+msgid "Manage the global digital certificate used to seal completed PDF documents."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.groups.tsx
 msgid "Manage the groups assigned to this team."
 msgstr "Verwalten Sie die Gruppen, die diesem Team zugewiesen sind."
@@ -8100,6 +8263,10 @@ msgstr "Maximale Anzahl an Empfängern pro Dokument. 0 = Unbegrenzt"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Maximum number of uploaded files per envelope allowed"
 msgstr "Maximale Anzahl hochgeladener Dateien pro Umschlag erlaubt"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Maximum size: 256 KB. Expired certificates are rejected automatically."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
@@ -8386,6 +8553,10 @@ msgstr "Niemals"
 msgid "Never expires"
 msgstr "Läuft nie ab"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Never returned to the browser or written to logs."
+msgstr ""
+
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgid "New"
 msgstr ""
@@ -8431,6 +8602,10 @@ msgstr "Nächste Empfänger-E-Mail"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Next Recipient Name"
 msgstr "Nächster Empfängername"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "NEXT_PRIVATE_DISABLE_UI_SIGNING_CERTIFICATE is enabled on this server. Uploads and removals via the UI are disabled."
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
@@ -8656,6 +8831,10 @@ msgstr "Keine Ergebnisse gefunden."
 msgid "No signature field found"
 msgstr "Kein Unterschriftsfeld gefunden"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "No signing certificate configured"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "No signing credentials available"
 msgstr "Keine Signatur-Anmeldedaten verfügbar"
@@ -8732,6 +8911,14 @@ msgstr "Keine (überschreibt globale Einstellungen)"
 msgid "Not available"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not bundled"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not configured"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.edit.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
@@ -8749,6 +8936,10 @@ msgstr "Nicht festgelegt"
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Not supported"
 msgstr "Nicht unterstützt"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not yet valid"
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "Nothing cancelled"
@@ -8956,6 +9147,14 @@ msgstr "Option 1"
 msgid "Option value cannot be empty"
 msgstr "Optionswert darf nicht leer sein"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
+msgid "Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Optionally upload a dedicated .p12/.pfx certificate for documents in this organisation. When not set, documents inherit the global instance certificate."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
 msgstr "Optionen"
@@ -8993,6 +9192,10 @@ msgstr "Organisation"
 #: packages/lib/server-only/organisation/delete-organisation-email.ts
 msgid "Organisation \"{organisationName}\" has been deleted"
 msgstr "Organisation \"{organisationName}\" wurde gelöscht"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Organisation (Database)"
+msgstr ""
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Admin"
@@ -9088,6 +9291,10 @@ msgstr "Organisationsrolle"
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "Organisation Role"
 msgstr "Organisationsrolle"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Organisation sealing certificate"
+msgstr ""
 
 #: apps/remix/app/components/general/settings-scope-breadcrumb.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar.tsx
@@ -9671,6 +9878,10 @@ msgstr "Bitte überprüfen Sie das Dokument, bevor Sie es genehmigen."
 msgid "Please review the document before signing."
 msgstr "Bitte überprüfen Sie das Dokument vor der Unterzeichnung."
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Please select a .p12 or .pfx certificate file."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Please select a PDF file"
 msgstr "Bitte wählen Sie eine PDF-Datei aus"
@@ -9876,6 +10087,10 @@ msgstr "Anbieter wurde erfolgreich aktualisiert"
 #: packages/ui/components/template/template-type-select.tsx
 msgid "Public"
 msgstr "Öffentlich"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Public metadata audit log. Encrypted private keys are cleared when a certificate is replaced or removed."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
@@ -10357,6 +10572,10 @@ msgstr "Erinnerung: Bitte {recipientActionVerb} dein Dokument"
 msgid "Reminders"
 msgstr "Erinnerungen"
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removal failed"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
@@ -10382,6 +10601,11 @@ msgstr "Erinnerungen"
 #: packages/ui/primitives/document-flow/field-item.tsx
 msgid "Remove"
 msgstr "Entfernen"
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Remove certificate"
+msgstr ""
 
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
@@ -10424,6 +10648,10 @@ msgstr "Empfänger entfernen"
 msgid "Remove Recipient"
 msgstr ""
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Remove signing certificate"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-email-delete-dialog.tsx
 msgid "Remove team email"
 msgstr "Team-E-Mail entfernen"
@@ -10436,6 +10664,22 @@ msgstr "Teammitglied entfernen"
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 msgid "Remove Team Member"
 msgstr "Teammitglied entfernen"
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this global certificate clears its encrypted private key from the database. No fallback file is configured, so document sealing will be unavailable until a new certificate is uploaded."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this global certificate clears its encrypted private key from the database. Sealing will fall back to the server file or environment variable."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this organisation certificate clears its encrypted private key from the database. New documents will automatically fall back to the global instance certificate."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this organisation certificate clears its encrypted private key from the database. No global fallback certificate is configured, so document sealing will fail until another certificate is set."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
@@ -10457,6 +10701,10 @@ msgstr "Vorlage umbenennen"
 msgid "Repeat Password"
 msgstr "Passwort wiederholen"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Replace certificate"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 msgid "Replace failed"
 msgstr "Ersetzen fehlgeschlagen"
@@ -10469,6 +10717,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
 msgid "Replace PDF"
 msgstr "PDF ersetzen"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Replace signing certificate"
+msgstr ""
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "Reply to email"
@@ -10668,6 +10920,10 @@ msgstr "Eingeschränkter Zugriff"
 msgid "Retention of Documents"
 msgstr "Aufbewahrung von Dokumenten"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Retired"
+msgstr ""
+
 #: apps/remix/app/components/tables/admin-document-jobs-table.tsx
 msgid "Retried"
 msgstr "Erneut versucht"
@@ -10821,6 +11077,10 @@ msgstr "Versiegelungsauftrag ausgelöst"
 
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
 msgid "Sealed at"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
+msgid "Sealing certificate"
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
@@ -10986,6 +11246,10 @@ msgstr ""
 #: packages/ui/primitives/document-flow/types.ts
 msgid "Select"
 msgstr "Auswählen"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Select a .p12 or .pfx certificate file."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 msgid "Select a destination for this folder."
@@ -11201,6 +11465,12 @@ msgstr "Ausgewählter Empfänger"
 msgid "Selected templates will be permanently deleted"
 msgstr "Ausgewählte Vorlagen werden dauerhaft gelöscht"
 
+#. placeholder {0}: selectedFile.name
+#. placeholder {1}: Math.ceil(selectedFile.size / 1024)
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Selected: {0} ({1} KB)"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "Selector"
 msgstr "Selektor"
@@ -11336,6 +11606,14 @@ msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Separate branding per team"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Serial number"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Server file / Env"
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
@@ -11706,6 +11984,11 @@ msgctxt "Signed document (adjective)"
 msgid "Signed"
 msgstr "Signiert"
 
+#. placeholder {0}: result.durationMs
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signed a test PDF in {0} ms."
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Signed in"
 msgstr ""
@@ -11742,13 +12025,33 @@ msgstr "Unterzeichnung"
 msgid "Signing algorithm is not supported"
 msgstr "Der Signaturalgorithmus wird nicht unterstützt"
 
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 msgid "Signing Certificate"
 msgstr "Unterzeichnungszertifikat"
 
+#. placeholder {0}: displayedCertificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate expires soon ({0} day(s) remaining)"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "Signing certificate is invalid"
 msgstr "Das Signaturzertifikat ist ungültig"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate removed"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate saved"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate saved with warnings"
+msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
@@ -12071,6 +12374,7 @@ msgstr ""
 msgid "Stats"
 msgstr "Statistiken"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 #: apps/remix/app/components/tables/admin-document-jobs-table.tsx
@@ -12135,8 +12439,13 @@ msgid "Style"
 msgstr ""
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Subject"
 msgstr "Betreff"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Subject / Label"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
@@ -12661,6 +12970,31 @@ msgstr "Test-E-Mail gesendet."
 msgid "Test failed."
 msgstr "Test fehlgeschlagen."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signature completed with errors"
+msgstr ""
+
+#. placeholder {0}: testResult.durationMs
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signature succeeded ({0} ms)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing failed"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing reported issues"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing succeeded"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 msgid "Test Webhook"
 msgstr "Test-Webhook"
@@ -12765,6 +13099,15 @@ msgstr "Die Authentifizierungsmethoden, die erforderlich sind, damit Empfänger 
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "The authentication methods required for recipients to view the document."
 msgstr "Die Authentifizierungsmethoden, die erforderlich sind, damit Empfänger das Dokument anzeigen können."
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The certificate chain could not be completed via AIA. Sealing still works, but external validators may report an incomplete chain until the intermediate CAs are bundled into the .p12/.pfx file."
+msgstr ""
+
+#. placeholder {0}: i18n.date(displayedCertificate.validTo, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The certificate expired on {0}. Document sealing will fail until a valid certificate is uploaded."
+msgstr ""
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
@@ -12930,6 +13273,10 @@ msgstr "Die gesuchte E-Mail-Domäne wurde möglicherweise entfernt, umbenannt od
 msgid "The email or password provided is incorrect."
 msgstr "Die angegebene E-Mail-Adresse oder das Passwort ist falsch."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The encrypted private key has been cleared from the database."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "The events that will trigger a webhook to be sent to your URL."
@@ -13056,6 +13403,10 @@ msgstr "Der Teil vor dem @-Symbol (z. B. \"support\" für support@{0})"
 msgid "The preselected values will be ignored unless they meet the validation criteria."
 msgstr "Die vordefinierten Werte werden ignoriert, es sei denn, sie erfüllen die Validierungskriterien."
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "The primary certificate does not match the private key (inverted chain order). Re-export the .p12/.pfx with the signing certificate first."
+msgstr ""
+
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "The profile link has been copied to your clipboard"
 msgstr "Der Profil-Link wurde in die Zwischenablage kopiert"
@@ -13103,6 +13454,10 @@ msgstr "Der Empfänger muss das Dokument unterschreiben, damit es abgeschlossen 
 #: packages/ui/components/recipient/recipient-role-select.tsx
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "Der Empfänger muss das Dokument anzeigen, damit es abgeschlossen werden kann."
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "The selected file is empty."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "The SES identity has been deleted and recreated with the same keys. DNS records remain unchanged."
@@ -13332,6 +13687,19 @@ msgstr "Diese Aktion ist umkehrbar, jedoch bitte seien Sie vorsichtig, da das Ko
 msgid "This can take a minute or two depending on the size of your document."
 msgstr "Je nach Größe Ihres Dokuments kann dies ein bis zwei Minuten dauern."
 
+#. placeholder {0}: i18n.date(displayedCertificate.validFrom, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "This certificate becomes valid on {0}. Check the certificate dates or server clock."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "This certificate has already expired and cannot be uploaded."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "This certificate is not yet valid. Check the start date or server clock."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "This claim is locked and cannot be deleted."
 msgstr "Dieser Anspruch ist gesperrt und kann nicht gelöscht werden."
@@ -13554,6 +13922,11 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "This image is larger than {APP_CONTENT_IMAGE_UPLOAD_SIZE_LIMIT} MB."
+msgstr ""
+
+#. placeholder {0}: data.transport
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "This instance is configured to use the \"{0}\" signing transport. Local .p12/.pfx certificate uploads are disabled."
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -13919,6 +14292,10 @@ msgstr "Das Token ist abgelaufen. Bitte versuchen Sie es erneut."
 msgid "Token Not Found"
 msgstr "Token nicht gefunden"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Too many recipients"
 msgstr "Zu viele Empfänger"
@@ -14086,6 +14463,10 @@ msgstr "Oh oh! Es sieht so aus, als fehlt Ihnen ein Token"
 msgid "Unable to change the language at this time. Please try again later."
 msgstr "Zurzeit kann die Sprache nicht geändert werden. Bitte versuchen Sie es später noch einmal."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Unable to copy fingerprint"
+msgstr ""
+
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Unable to copy recovery code"
 msgstr "Kann Code zur Wiederherstellung nicht kopieren"
@@ -14139,6 +14520,10 @@ msgstr "Derzeit ist es nicht möglich, die E-Mail-Verifizierung zu entfernen. Bi
 msgid "Unable to remove team email at this time. Please try again."
 msgstr "Das Team-E-Mail kann zurzeit nicht entfernt werden. Bitte versuchen Sie es erneut."
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Unable to remove the signing certificate right now."
+msgstr ""
+
 #: apps/remix/app/components/tables/organisation-member-invites-table.tsx
 msgid "Unable to resend invitation. Please try again."
 msgstr "Einladung kann nicht erneut gesendet werden. Bitte versuchen Sie es erneut."
@@ -14156,6 +14541,10 @@ msgstr "Passwort kann nicht zurückgesetzt werden"
 msgid "Unable to setup two-factor authentication"
 msgstr "Zwei-Faktor-Authentifizierung kann nicht eingerichtet werden"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Unable to sign a test PDF with the active certificate."
+msgstr ""
+
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 msgid "Unable to sign document"
@@ -14172,6 +14561,10 @@ msgstr "Der Signaturvorgang kann nicht gestartet werden"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Unable to upload image"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Unable to validate or save this certificate. Verify the file format and try again."
 msgstr ""
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-2fa.tsx
@@ -14204,6 +14597,7 @@ msgstr "Rückgängig"
 msgid "Ungroup"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
@@ -14467,6 +14861,14 @@ msgstr "Laden Sie ein benutzerdefiniertes Dokument hoch, um es anstelle des Stan
 msgid "Upload a custom document to use its file name."
 msgstr ""
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload a PKCS#12 (.p12 or .pfx) certificate for {scopeLabel}. The file and passphrase are encrypted before storage and validated with a test PDF signature before activation."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Upload a valid .p12 or .pfx certificate to enable cryptographic PDF sealing."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Upload and Process"
 msgstr "Hochladen und verarbeiten"
@@ -14474,6 +14876,10 @@ msgstr "Hochladen und verarbeiten"
 #: apps/remix/app/components/forms/avatar-image.tsx
 msgid "Upload Avatar"
 msgstr "Avatar hochladen"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload certificate"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Upload CSV"
@@ -14520,6 +14926,10 @@ msgstr "Unterschrift hochladen"
 msgid "Upload Signature"
 msgstr "Signatur hochladen"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload signing certificate"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope/envelope-drop-zone-wrapper.tsx
 #: packages/ui/primitives/document-upload-button.tsx
 msgid "Upload Template"
@@ -14534,6 +14944,8 @@ msgid "Upload your brand logo (max 5MB, JPG, PNG, or WebP)"
 msgstr "Laden Sie Ihr Markenlogo hoch (max. 5MB, JPG, PNG oder WebP)"
 
 #: apps/remix/app/components/general/document/document-page-view-information.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 msgid "Uploaded by"
 msgstr "Hochgeladen von"
@@ -14557,6 +14969,10 @@ msgstr "Hochladen"
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "Uploading Image"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Uploading signing certificates via the UI is disabled in this environment."
 msgstr ""
 
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
@@ -14671,8 +15087,30 @@ msgstr "Benutzername"
 msgid "Users"
 msgstr "Benutzer"
 
+#. placeholder {0}: certificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid ({0} days left)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid from"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid until"
+msgstr ""
+
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
 msgid "VALIDAR/ITI official report"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Validate & replace"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Validate & save"
 msgstr ""
 
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
@@ -14687,6 +15125,7 @@ msgid "Validation"
 msgstr "Validierung"
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
 msgid "Validation failed"
 msgstr "Validierung fehlgeschlagen"
 
@@ -14714,6 +15153,10 @@ msgstr "Bestätigungs-E-Mail gesendet"
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "Verification email sent successfully."
 msgstr "Bestätigungs-E-Mail erfolgreich gesendet."
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Verified and activated immediately for new documents."
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Verify & Complete"

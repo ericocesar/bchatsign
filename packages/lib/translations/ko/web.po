@@ -359,6 +359,11 @@ msgstr "{0}"
 msgid "{0} — Equipes"
 msgstr ""
 
+#. placeholder {0}: displayedCertificate.chainLength
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "{0} cert(s)"
+msgstr ""
+
 #. placeholder {0}: team.name
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 msgid "{0} direct signing templates"
@@ -1406,6 +1411,15 @@ msgstr "동작"
 msgid "Actions"
 msgstr "동작"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Activated"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Activated at"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
@@ -1430,6 +1444,14 @@ msgstr "활성 세션"
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Active Sessions"
 msgstr "활성 세션"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Active signing certificate has EXPIRED"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Active signing certificate is not yet valid"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Active Subscriptions"
@@ -1705,9 +1727,11 @@ msgid "Admin Actions"
 msgstr "관리자 작업"
 
 #: apps/remix/app/components/general/org-menu-switcher.tsx
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
 msgid "Admin panel"
 msgstr "관리자 패널"
 
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 msgid "Admin Panel"
 msgstr "관리자 패널"
@@ -1801,6 +1825,10 @@ msgstr "삽입된 모든 서명이 무효화됩니다"
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "All items must be of the same type."
 msgstr "모든 항목은 동일한 유형이어야 합니다."
+
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
+msgid "all organisations (global default)"
+msgstr ""
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -2554,6 +2582,10 @@ msgstr "아바타"
 msgid "Avatar Updated"
 msgstr "아바타가 업데이트되었습니다"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Avoid uploading a private signing certificate over plain HTTP. Serve this application over HTTPS before uploading production credentials."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Awaiting email confirmation"
 msgstr "이메일 확인 대기 중"
@@ -2899,6 +2931,8 @@ msgstr "누군가를 찾을 수 없나요?"
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-delete-dialog.tsx
@@ -3029,6 +3063,31 @@ msgstr "가운데"
 msgid "Certificado"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate chain"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate file (.p12 / .pfx)"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate file exceeds the 256 KB limit."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate history"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Certificate management disabled by environment"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Certificate passphrase"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.certificates.tsx
 msgid "Certificate preferences updated"
@@ -3039,6 +3098,12 @@ msgstr ""
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "Certificates"
+msgstr ""
+
+#. placeholder {0}: testResult.chainStatus
+#. placeholder {1}: testResult.chainLength
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Chain status: {0} ({1} cert(s))"
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
@@ -3287,6 +3352,7 @@ msgstr "모든 요금제와 기능을 자세히 비교합니다."
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Complete"
 msgstr "완료"
 
@@ -5469,6 +5535,10 @@ msgstr "예: 0"
 msgid "E.g. 100"
 msgstr "예: 100"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "e.g. e-CNPJ A1 2026-2027"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "e.g. Removed at the sender's request"
 msgstr ""
@@ -5891,6 +5961,10 @@ msgstr "계정을 활성화하면 사용자가 다시 계정을 사용할 수 �
 msgid "Enclosed Documents"
 msgstr "동봉된 문서들"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Encrypted PKCS#12 certificate used to seal completed documents across the instance (unless an organisation configures its own)."
+msgstr ""
+
 #: apps/remix/app/components/forms/email-transport-form.tsx
 msgid "Endpoint (optional)"
 msgstr "엔드포인트(선택 사항)"
@@ -5929,6 +6003,10 @@ msgstr "새 제목을 입력하세요."
 
 #: apps/remix/app/components/general/rate-limit-array-input.tsx
 msgid "Enter a window, e.g. 5m"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Enter certificate password"
 msgstr ""
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
@@ -6266,6 +6344,7 @@ msgstr "만료"
 
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 msgid "Expired"
@@ -6295,11 +6374,30 @@ msgstr ""
 msgid "Expires in {0}"
 msgstr "{0} 후 만료"
 
+#. placeholder {0}: certificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Expires in {0} day(s)"
+msgstr ""
+
+#. placeholder {0}: i18n.date(displayedCertificate.validTo, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Expires on {0}. Renew and upload a new certificate before it expires to avoid interrupting document sealing."
+msgstr ""
+
+#. placeholder {0}: data.transport
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "External ({0})"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: packages/ui/primitives/document-flow/add-settings.tsx
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "External ID"
 msgstr "외부 ID"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "External signing transport active"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Extracting contact details"
@@ -6527,6 +6625,10 @@ msgstr "필드"
 msgid "Fields updated"
 msgstr "필드가 업데이트되었습니다."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "File"
+msgstr ""
+
 #: packages/ui/lib/handle-dropzone-rejection.tsx
 msgid "File is larger than {APP_DOCUMENT_UPLOAD_SIZE_LIMIT}MB"
 msgstr "파일 크기가 {APP_DOCUMENT_UPLOAD_SIZE_LIMIT}MB보다 큽니다"
@@ -6570,6 +6672,10 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 msgid "Filter by status"
 msgstr "상태로 필터링"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Fingerprint (SHA-256)"
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Focus ring colour."
@@ -6776,9 +6882,17 @@ msgstr ""
 msgid "Global"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Global (Database)"
+msgstr ""
+
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "Global recipient action authentication"
 msgstr "전역 수신자 액션 인증"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Global sealing certificate"
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -7102,6 +7216,18 @@ msgstr "저는 이 문서의 사본을 받아야 합니다."
 msgid "I am the owner of this document"
 msgstr "이 문서의 소유자입니다"
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "I confirm that I want to permanently remove the active certificate and its encrypted key."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "I confirm that this certificate will immediately be used to seal newly completed documents."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "I confirm that this certificate will immediately replace the active one for newly sealed documents."
+msgstr ""
+
 #: packages/ui/components/document/document-share-button.tsx
 msgid "I just sent a document in style with @bchatsign. Check it out!"
 msgstr ""
@@ -7274,6 +7400,18 @@ msgstr "문서에 서명 인증서 포함"
 msgid "Includes:"
 msgstr "포함 사항:"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Incomplete"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Incomplete certificate chain"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Incorrect certificate passphrase. Check the password and try again."
+msgstr ""
+
 #: apps/remix/app/components/general/document/document-page-view-information.tsx
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 msgid "Information"
@@ -7311,6 +7449,14 @@ msgstr "조직 구성원 상속"
 msgid "Inherited"
 msgstr "상속됨"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Inherited global (Database)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Inherited server fallback"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Inherited subscription claim"
@@ -7334,6 +7480,10 @@ msgstr "이니셜은 필수 항목입니다"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Initials Settings"
 msgstr "이니셜 설정"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Insecure connection detected"
+msgstr ""
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Inserted"
@@ -7482,6 +7632,10 @@ msgstr "IP 주소"
 msgid "Irreversible actions for this organisation"
 msgstr "이 조직에 대한 되돌릴 수 없는 작업"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Issuer"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Issuer URL"
 msgstr "발급자 URL"
@@ -7557,6 +7711,7 @@ msgstr "한국어"
 #: apps/remix/app/components/forms/editor/editor-field-text-form.tsx
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -7564,6 +7719,10 @@ msgstr "한국어"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Label"
 msgstr "레이블"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Label (optional)"
+msgstr ""
 
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -7982,6 +8141,10 @@ msgstr "조직의 사용자 정의 그룹을 관리합니다."
 msgid "Manage the direct link signing for this template"
 msgstr "이 템플릿의 직접 링크 서명을 관리합니다"
 
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
+msgid "Manage the global digital certificate used to seal completed PDF documents."
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.groups.tsx
 msgid "Manage the groups assigned to this team."
 msgstr "이 팀에 할당된 그룹을 관리합니다."
@@ -8100,6 +8263,10 @@ msgstr "문서당 허용되는 최대 수신자 수입니다. 0 = 무제한"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Maximum number of uploaded files per envelope allowed"
 msgstr "봉투당 허용되는 최대 업로드 파일 수"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Maximum size: 256 KB. Expired certificates are rejected automatically."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
@@ -8386,6 +8553,10 @@ msgstr "없음"
 msgid "Never expires"
 msgstr "만료되지 않음"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Never returned to the browser or written to logs."
+msgstr ""
+
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgid "New"
 msgstr ""
@@ -8431,6 +8602,10 @@ msgstr "다음 수신자 이메일"
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Next Recipient Name"
 msgstr "다음 수신자 이름"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "NEXT_PRIVATE_DISABLE_UI_SIGNING_CERTIFICATE is enabled on this server. Uploads and removals via the UI are disabled."
+msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
@@ -8656,6 +8831,10 @@ msgstr "결과가 없습니다."
 msgid "No signature field found"
 msgstr "서명 필드를 찾을 수 없습니다."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "No signing certificate configured"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "No signing credentials available"
 msgstr "사용 가능한 서명 자격 증명이 없습니다."
@@ -8732,6 +8911,14 @@ msgstr "없음(전역 설정 무시)"
 msgid "Not available"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not bundled"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not configured"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.edit.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
@@ -8749,6 +8936,10 @@ msgstr "설정되지 않음"
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Not supported"
 msgstr "지원되지 않습니다"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Not yet valid"
+msgstr ""
 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "Nothing cancelled"
@@ -8956,6 +9147,14 @@ msgstr "옵션 1"
 msgid "Option value cannot be empty"
 msgstr "옵션 값은 비워 둘 수 없습니다"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
+msgid "Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Optionally upload a dedicated .p12/.pfx certificate for documents in this organisation. When not set, documents inherit the global instance certificate."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
 msgstr "옵션"
@@ -8993,6 +9192,10 @@ msgstr "조직"
 #: packages/lib/server-only/organisation/delete-organisation-email.ts
 msgid "Organisation \"{organisationName}\" has been deleted"
 msgstr "조직 \"{organisationName}\"이(가) 삭제되었습니다"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Organisation (Database)"
+msgstr ""
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Admin"
@@ -9088,6 +9291,10 @@ msgstr "조직 역할"
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "Organisation Role"
 msgstr "조직 역할"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Organisation sealing certificate"
+msgstr ""
 
 #: apps/remix/app/components/general/settings-scope-breadcrumb.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar.tsx
@@ -9671,6 +9878,10 @@ msgstr "문서를 승인하기 전에 검토해 주세요."
 msgid "Please review the document before signing."
 msgstr "서명 전에 문서를 검토해 주세요."
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Please select a .p12 or .pfx certificate file."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Please select a PDF file"
 msgstr "PDF 파일을 선택해 주세요."
@@ -9876,6 +10087,10 @@ msgstr "제공자가 성공적으로 업데이트되었습니다"
 #: packages/ui/components/template/template-type-select.tsx
 msgid "Public"
 msgstr "공개"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Public metadata audit log. Encrypted private keys are cleared when a certificate is replaced or removed."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
@@ -10357,6 +10572,10 @@ msgstr "알림: 귀하의 문서를 {recipientActionVerb}해 주세요."
 msgid "Reminders"
 msgstr "알림"
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removal failed"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
@@ -10382,6 +10601,11 @@ msgstr "알림"
 #: packages/ui/primitives/document-flow/field-item.tsx
 msgid "Remove"
 msgstr "제거"
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Remove certificate"
+msgstr ""
 
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
@@ -10424,6 +10648,10 @@ msgstr "수신자 제거"
 msgid "Remove Recipient"
 msgstr ""
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Remove signing certificate"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/team-email-delete-dialog.tsx
 msgid "Remove team email"
 msgstr "팀 이메일 제거"
@@ -10436,6 +10664,22 @@ msgstr "팀 구성원 제거"
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 msgid "Remove Team Member"
 msgstr "팀 구성원 제거"
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this global certificate clears its encrypted private key from the database. No fallback file is configured, so document sealing will be unavailable until a new certificate is uploaded."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this global certificate clears its encrypted private key from the database. Sealing will fall back to the server file or environment variable."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this organisation certificate clears its encrypted private key from the database. New documents will automatically fall back to the global instance certificate."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Removing this organisation certificate clears its encrypted private key from the database. No global fallback certificate is configured, so document sealing will fail until another certificate is set."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
@@ -10457,6 +10701,10 @@ msgstr "템플릿 이름 변경"
 msgid "Repeat Password"
 msgstr "비밀번호 재입력"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Replace certificate"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 msgid "Replace failed"
 msgstr "교체에 실패했습니다"
@@ -10469,6 +10717,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
 msgid "Replace PDF"
 msgstr "PDF 교체"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Replace signing certificate"
+msgstr ""
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "Reply to email"
@@ -10668,6 +10920,10 @@ msgstr "제한된 액세스"
 msgid "Retention of Documents"
 msgstr "문서 보존"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Retired"
+msgstr ""
+
 #: apps/remix/app/components/tables/admin-document-jobs-table.tsx
 msgid "Retried"
 msgstr "재시도 횟수"
@@ -10821,6 +11077,10 @@ msgstr "봉인 작업이 트리거되었습니다"
 
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
 msgid "Sealed at"
+msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
+msgid "Sealing certificate"
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
@@ -10986,6 +11246,10 @@ msgstr ""
 #: packages/ui/primitives/document-flow/types.ts
 msgid "Select"
 msgstr "선택"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Select a .p12 or .pfx certificate file."
+msgstr ""
 
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 msgid "Select a destination for this folder."
@@ -11201,6 +11465,12 @@ msgstr "선택된 수신자"
 msgid "Selected templates will be permanently deleted"
 msgstr "선택한 템플릿은 영구적으로 삭제됩니다"
 
+#. placeholder {0}: selectedFile.name
+#. placeholder {1}: Math.ceil(selectedFile.size / 1024)
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Selected: {0} ({1} KB)"
+msgstr ""
+
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "Selector"
 msgstr "셀렉터"
@@ -11336,6 +11606,14 @@ msgstr ""
 
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Separate branding per team"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Serial number"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Server file / Env"
 msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
@@ -11706,6 +11984,11 @@ msgctxt "Signed document (adjective)"
 msgid "Signed"
 msgstr "서명됨"
 
+#. placeholder {0}: result.durationMs
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signed a test PDF in {0} ms."
+msgstr ""
+
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Signed in"
 msgstr ""
@@ -11742,13 +12025,33 @@ msgstr "서명 중"
 msgid "Signing algorithm is not supported"
 msgstr "서명 알고리즘이 지원되지 않습니다."
 
+#: apps/remix/app/components/general/unified-settings-sidebar.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 msgid "Signing Certificate"
 msgstr "서명 인증서"
 
+#. placeholder {0}: displayedCertificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate expires soon ({0} day(s) remaining)"
+msgstr ""
+
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "Signing certificate is invalid"
 msgstr "서명 인증서가 유효하지 않습니다."
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate removed"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate saved"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Signing certificate saved with warnings"
+msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
@@ -12071,6 +12374,7 @@ msgstr ""
 msgid "Stats"
 msgstr "통계"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 #: apps/remix/app/components/tables/admin-document-jobs-table.tsx
@@ -12135,8 +12439,13 @@ msgid "Style"
 msgstr ""
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Subject"
 msgstr "제목"
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Subject / Label"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
@@ -12661,6 +12970,31 @@ msgstr "테스트 이메일을 보냈습니다."
 msgid "Test failed."
 msgstr "테스트에 실패했습니다."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signature completed with errors"
+msgstr ""
+
+#. placeholder {0}: testResult.durationMs
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signature succeeded ({0} ms)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing failed"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing reported issues"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Test signing succeeded"
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
 msgid "Test Webhook"
 msgstr "테스트 웹후크"
@@ -12765,6 +13099,15 @@ msgstr "수신자가 서명 필드를 서명할 때 필요한 인증 방식입�
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "The authentication methods required for recipients to view the document."
 msgstr "수신자가 문서를 열람할 때 필요한 인증 방식입니다."
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The certificate chain could not be completed via AIA. Sealing still works, but external validators may report an incomplete chain until the intermediate CAs are bundled into the .p12/.pfx file."
+msgstr ""
+
+#. placeholder {0}: i18n.date(displayedCertificate.validTo, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The certificate expired on {0}. Document sealing will fail until a valid certificate is uploaded."
+msgstr ""
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
@@ -12930,6 +13273,10 @@ msgstr "찾고 있는 이메일 도메인은 삭제되었거나 이름이 변경
 msgid "The email or password provided is incorrect."
 msgstr "입력하신 이메일 또는 비밀번호가 올바르지 않습니다."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "The encrypted private key has been cleared from the database."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "The events that will trigger a webhook to be sent to your URL."
@@ -13056,6 +13403,10 @@ msgstr "@ 기호 앞부분(예: support@{0}에서 \"support\")"
 msgid "The preselected values will be ignored unless they meet the validation criteria."
 msgstr "사전 선택된 값이 검증 기준을 충족하지 않으면 무시됩니다."
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "The primary certificate does not match the private key (inverted chain order). Re-export the .p12/.pfx with the signing certificate first."
+msgstr ""
+
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "The profile link has been copied to your clipboard"
 msgstr "프로필 링크가 클립보드에 복사되었습니다"
@@ -13103,6 +13454,10 @@ msgstr "수신자가 문서를 완료하기 위해 서명해야 합니다."
 #: packages/ui/components/recipient/recipient-role-select.tsx
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "수신자가 문서를 완료하기 위해 열람해야 합니다."
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "The selected file is empty."
+msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "The SES identity has been deleted and recreated with the same keys. DNS records remain unchanged."
@@ -13332,6 +13687,19 @@ msgstr "이 작업은 되돌릴 수 있지만, 계정 설정 및 콘텐츠가 �
 msgid "This can take a minute or two depending on the size of your document."
 msgstr "문서 크기에 따라 1~2분 정도 소요될 수 있습니다."
 
+#. placeholder {0}: i18n.date(displayedCertificate.validFrom, { dateStyle: 'long' })
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "This certificate becomes valid on {0}. Check the certificate dates or server clock."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "This certificate has already expired and cannot be uploaded."
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "This certificate is not yet valid. Check the start date or server clock."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "This claim is locked and cannot be deleted."
 msgstr "이 클레임은 잠겨 있어 삭제할 수 없습니다."
@@ -13554,6 +13922,11 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "This image is larger than {APP_CONTENT_IMAGE_UPLOAD_SIZE_LIMIT} MB."
+msgstr ""
+
+#. placeholder {0}: data.transport
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "This instance is configured to use the \"{0}\" signing transport. Local .p12/.pfx certificate uploads are disabled."
 msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -13919,6 +14292,10 @@ msgstr "토큰이 만료되었습니다. 다시 시도해 주세요."
 msgid "Token Not Found"
 msgstr "토큰을 찾을 수 없습니다"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Too many recipients"
 msgstr "수신자가 너무 많습니다"
@@ -14086,6 +14463,10 @@ msgstr "이런! 토큰이 없는 것 같습니다"
 msgid "Unable to change the language at this time. Please try again later."
 msgstr "현재 언어를 변경할 수 없습니다. 나중에 다시 시도해 주세요."
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Unable to copy fingerprint"
+msgstr ""
+
 #: apps/remix/app/components/forms/2fa/recovery-code-list.tsx
 msgid "Unable to copy recovery code"
 msgstr "복구 코드를 복사할 수 없습니다"
@@ -14139,6 +14520,10 @@ msgstr "현재 이메일 인증을 제거할 수 없습니다. 다시 시도해 
 msgid "Unable to remove team email at this time. Please try again."
 msgstr "현재 팀 이메일을 제거할 수 없습니다. 다시 시도해 주세요."
 
+#: apps/remix/app/components/dialogs/signing-certificate-delete-dialog.tsx
+msgid "Unable to remove the signing certificate right now."
+msgstr ""
+
 #: apps/remix/app/components/tables/organisation-member-invites-table.tsx
 msgid "Unable to resend invitation. Please try again."
 msgstr "초대를 다시 보낼 수 없습니다. 다시 시도해 주세요."
@@ -14156,6 +14541,10 @@ msgstr "비밀번호를 재설정할 수 없습니다"
 msgid "Unable to setup two-factor authentication"
 msgstr "2단계 인증을 설정할 수 없습니다"
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Unable to sign a test PDF with the active certificate."
+msgstr ""
+
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 msgid "Unable to sign document"
@@ -14172,6 +14561,10 @@ msgstr "서명 플로우를 시작할 수 없습니다."
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Unable to upload image"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Unable to validate or save this certificate. Verify the file format and try again."
 msgstr ""
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-2fa.tsx
@@ -14204,6 +14597,7 @@ msgstr "실행 취소"
 msgid "Ungroup"
 msgstr ""
 
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
@@ -14467,6 +14861,14 @@ msgstr "템플릿의 기본 문서 대신 사용할 사용자 지정 문서를 �
 msgid "Upload a custom document to use its file name."
 msgstr ""
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload a PKCS#12 (.p12 or .pfx) certificate for {scopeLabel}. The file and passphrase are encrypted before storage and validated with a test PDF signature before activation."
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Upload a valid .p12 or .pfx certificate to enable cryptographic PDF sealing."
+msgstr ""
+
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Upload and Process"
 msgstr "업로드 및 처리"
@@ -14474,6 +14876,10 @@ msgstr "업로드 및 처리"
 #: apps/remix/app/components/forms/avatar-image.tsx
 msgid "Upload Avatar"
 msgstr "아바타 업로드"
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload certificate"
+msgstr ""
 
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Upload CSV"
@@ -14520,6 +14926,10 @@ msgstr "서명 업로드"
 msgid "Upload Signature"
 msgstr "서명 업로드"
 
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Upload signing certificate"
+msgstr ""
+
 #: apps/remix/app/components/general/envelope/envelope-drop-zone-wrapper.tsx
 #: packages/ui/primitives/document-upload-button.tsx
 msgid "Upload Template"
@@ -14534,6 +14944,8 @@ msgid "Upload your brand logo (max 5MB, JPG, PNG, or WebP)"
 msgstr "브랜드 로고를 업로드하세요(최대 5MB, JPG, PNG 또는 WebP)"
 
 #: apps/remix/app/components/general/document/document-page-view-information.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 msgid "Uploaded by"
 msgstr "업로드한 사람"
@@ -14557,6 +14969,10 @@ msgstr "업로드 중"
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "Uploading Image"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Uploading signing certificates via the UI is disabled in this environment."
 msgstr ""
 
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
@@ -14671,8 +15087,30 @@ msgstr "사용자 이름"
 msgid "Users"
 msgstr "사용자"
 
+#. placeholder {0}: certificate.daysUntilExpiry
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid ({0} days left)"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid from"
+msgstr ""
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Valid until"
+msgstr ""
+
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
 msgid "VALIDAR/ITI official report"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Validate & replace"
+msgstr ""
+
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
+msgid "Validate & save"
 msgstr ""
 
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
@@ -14687,6 +15125,7 @@ msgid "Validation"
 msgstr "검증"
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
+#: apps/remix/app/components/dialogs/signing-certificate-upload-dialog.tsx
 msgid "Validation failed"
 msgstr "검증 실패"
 
@@ -14714,6 +15153,10 @@ msgstr "인증 이메일 전송됨"
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "Verification email sent successfully."
 msgstr "인증 이메일이 성공적으로 전송되었습니다."
+
+#: apps/remix/app/components/general/signing-certificate-manager.tsx
+msgid "Verified and activated immediately for new documents."
+msgstr ""
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Verify & Complete"
