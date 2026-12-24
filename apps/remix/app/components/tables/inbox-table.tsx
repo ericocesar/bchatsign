@@ -29,7 +29,11 @@ import { StackAvatarsWithTooltip } from '../general/stack-avatars-with-tooltip';
 
 type DocumentsTableRow = TFindInboxResponse['data'][number];
 
-export const InboxTable = () => {
+export type InboxTableProps = {
+  fitContainer?: boolean;
+};
+
+export const InboxTable = ({ fitContainer = false }: InboxTableProps) => {
   const { _, i18n } = useLingui();
 
   const team = useOptionalCurrentTeam();
@@ -113,7 +117,7 @@ export const InboxTable = () => {
   };
 
   return (
-    <div className="relative">
+    <div className={fitContainer ? 'relative flex min-h-0 flex-1 flex-col overflow-hidden' : 'relative'}>
       <DataTable
         columns={columns}
         data={results.data}
@@ -121,6 +125,8 @@ export const InboxTable = () => {
         currentPage={results.currentPage}
         totalPages={results.totalPages}
         onPaginationChange={onPaginationChange}
+        fitContainer={fitContainer}
+        className={fitContainer ? 'rounded-none border-0' : undefined}
         columnVisibility={{
           sender: team !== undefined,
         }}

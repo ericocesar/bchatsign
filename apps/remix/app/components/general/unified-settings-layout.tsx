@@ -180,7 +180,7 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
 
   return (
     <div className="flex flex-col md:min-h-0 md:flex-1 md:flex-row">
-      <aside className="hover-scrollbar w-full shrink-0 border-b bg-background md:w-80 md:overflow-y-auto md:border-r md:border-b-0">
+      <aside className="hover-scrollbar w-full shrink-0 border-b bg-card/50 md:w-64 md:overflow-y-auto md:border-r md:border-b-0">
         <div className="flex h-full flex-col">
           <div className="hidden md:block">
             <UnifiedSettingsSidebar
@@ -200,8 +200,8 @@ export const UnifiedSettingsLayout = ({ activeScope, preferredTeamUrl = null }: 
         </div>
       </aside>
 
-      <main ref={contentPaneRef} className="relative flex-1 px-4 md:overflow-y-auto md:px-12 lg:px-16">
-        <div className="mx-auto w-full max-w-3xl py-6 md:py-8" data-testid="unified-settings-content">
+      <main ref={contentPaneRef} className="hover-scrollbar relative flex-1 px-4 md:overflow-y-auto md:px-6">
+        <div className="w-full py-4 md:py-5" data-testid="unified-settings-content">
           <SettingsScopeBreadcrumb scope={activeScope} scopeName={scopeName} crumbs={crumbs} />
           <Outlet />
         </div>

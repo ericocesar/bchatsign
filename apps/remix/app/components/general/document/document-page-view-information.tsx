@@ -1,6 +1,7 @@
 import { useIsMounted } from '@bchatsign/lib/client-only/hooks/use-is-mounted';
 import type { TEnvelope } from '@bchatsign/lib/types/envelope';
 import { mapSecondaryIdToDocumentId } from '@bchatsign/lib/utils/envelope';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -10,12 +11,19 @@ import { useMemo } from 'react';
 export type DocumentPageViewInformationProps = {
   userId: number;
   envelope: TEnvelope;
+  defaultOpen?: boolean;
 };
 
-export const DocumentPageViewInformation = ({ envelope, userId }: DocumentPageViewInformationProps) => {
+export const DocumentPageViewInformation = ({
+  envelope,
+  userId,
+  defaultOpen = true,
+}: DocumentPageViewInformationProps) => {
   const isMounted = useIsMounted();
 
   const { _, i18n } = useLingui();
+
+  const documentId = mapSecondaryIdToDocumentId(envelope.secondaryId);
 
   const documentInformation = useMemo(() => {
     return [
@@ -37,26 +45,27 @@ export const DocumentPageViewInformation = ({ envelope, userId }: DocumentPageVi
       },
       {
         description: msg`Document ID (Legacy)`,
-        value: mapSecondaryIdToDocumentId(envelope.secondaryId),
+        value: documentId,
       },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMounted, envelope, userId]);
 
   return (
-    <section className="flex flex-col rounded-xl border border-border bg-widget text-foreground dark:bg-background">
-      <h1 className="px-4 py-3 font-medium">
-        <Trans>Information</Trans>
-      </h1>
-
-      <ul className="divide-y border-t">
+    <CollapsibleCard
+      title={<Trans>Information</Trans>}
+      collapsedSummary={`ID #${documentId}`}
+      defaultOpen={defaultOpen}
+      testId="document-info-card"
+    >
+      <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {documentInformation.map((item, i) => (
-          <li key={i} className="flex items-center justify-between px-4 py-2.5 text-sm last:border-b">
-            <span className="text-muted-foreground">{_(item.description)}</span>
-            <span>{item.value}</span>
-          </li>
+          <div key={i} className="rounded-lg border border-border/70 bg-background/70 px-2.5 py-2">
+            <dt className="text-[10.5px] text-muted-foreground">{_(item.description)}</dt>
+            <dd className="mt-0.5 truncate font-medium text-foreground text-xs tabular-nums">{item.value}</dd>
+          </div>
         ))}
-      </ul>
-    </section>
+      </dl>
+    </CollapsibleCard>
   );
 };

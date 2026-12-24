@@ -1,3 +1,5 @@
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { PageToolbar, PageWorkspace, PageWorkspaceBody } from '@bchatsign/ui/primitives/page-workspace';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { InboxIcon } from 'lucide-react';
@@ -15,29 +17,34 @@ export function meta() {
 
 export default function InboxPage() {
   return (
-    <div className="mx-auto w-full max-w-screen-xl px-4 md:px-8">
-      <div className="mb-8">
-        <h1 className="flex flex-row items-center gap-2 font-bold text-3xl">
-          <InboxIcon className="h-8 w-8 text-muted-foreground" />
+    <PageWorkspace>
+      <PageToolbar
+        leading={<InboxIcon className="h-4 w-4 text-primary" />}
+        title={<Trans>Personal Inbox</Trans>}
+        subtitle={<Trans>Any documents that you have been invited to will appear here</Trans>}
+        actions={
+          <>
+            <div className="w-44 md:w-52">
+              <DocumentSearch />
+            </div>
 
-          <Trans>Personal Inbox</Trans>
-        </h1>
-        <p className="mt-1 text-muted-foreground">
-          <Trans>Any documents that you have been invited to will appear here</Trans>
-        </p>
+            <DocumentsTableStatusFilter statuses={INBOX_SELECTABLE_STATUSES} />
+          </>
+        }
+      />
 
-        <OrganisationInvitations className="mt-4" />
-      </div>
+      <PageWorkspaceBody>
+        <OrganisationInvitations />
 
-      <div className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-4">
-        <div className="w-56">
-          <DocumentSearch />
-        </div>
-
-        <DocumentsTableStatusFilter statuses={INBOX_SELECTABLE_STATUSES} />
-      </div>
-
-      <InboxTable />
-    </div>
+        <CollapsibleCard
+          title={<Trans>Inbox documents</Trans>}
+          fillWhenOpen
+          contentClassName="p-0"
+          testId="inbox-table-card"
+        >
+          <InboxTable fitContainer />
+        </CollapsibleCard>
+      </PageWorkspaceBody>
+    </PageWorkspace>
   );
 }

@@ -7,6 +7,7 @@ import { CopyTextButton } from '@bchatsign/ui/components/common/copy-text-button
 import { SignatureIcon } from '@bchatsign/ui/icons/signature';
 import { AvatarWithText } from '@bchatsign/ui/primitives/avatar';
 import { Badge } from '@bchatsign/ui/primitives/badge';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { PopoverHover } from '@bchatsign/ui/primitives/popover';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@bchatsign/ui/primitives/tooltip';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
@@ -33,9 +34,14 @@ import { match } from 'ts-pattern';
 export type DocumentPageViewRecipientsProps = {
   envelope: TEnvelope;
   documentRootPath: string;
+  defaultOpen?: boolean;
 };
 
-export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: DocumentPageViewRecipientsProps) => {
+export const DocumentPageViewRecipients = ({
+  envelope,
+  documentRootPath,
+  defaultOpen = true,
+}: DocumentPageViewRecipientsProps) => {
   const { _, i18n } = useLingui();
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -57,25 +63,29 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
     }
   }, [searchParams, setSearchParams]);
 
-  return (
-    <section className="flex flex-col rounded-xl border border-border bg-widget dark:bg-background">
-      <div className="flex flex-row items-center justify-between px-4 py-3">
-        <h1 className="font-medium text-foreground">
-          <Trans>Recipients</Trans>
-        </h1>
+  const signedCount = recipients.filter((recipient) => recipient.signingStatus === SigningStatus.SIGNED).length;
 
-        {!isDocumentCompleted(envelope.status) && (
+  return (
+    <CollapsibleCard
+      title={<Trans>Recipients</Trans>}
+      badge={`${signedCount}/${recipients.length}`}
+      collapsedSummary={`${signedCount}/${recipients.length}`}
+      defaultOpen={defaultOpen}
+      contentClassName="p-0"
+      headerActions={
+        !isDocumentCompleted(envelope.status) ? (
           <Link
             to={`${documentRootPath}/${envelope.id}/edit?step=signers`}
             title={_(msg`Modify recipients`)}
-            className="flex flex-row items-center justify-between"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border/70 bg-background/80 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
           >
-            {recipients.length === 0 ? <PlusIcon className="ml-2 h-4 w-4" /> : <PenIcon className="ml-2 h-3 w-3" />}
+            {recipients.length === 0 ? <PlusIcon className="h-3.5 w-3.5" /> : <PenIcon className="h-3 w-3" />}
           </Link>
-        )}
-      </div>
-
-      <ul className="divide-y border-t text-muted-foreground">
+        ) : undefined
+      }
+      testId="document-recipients-card"
+    >
+      <ul className="divide-y divide-border/70 text-muted-foreground">
         {recipients.length === 0 && (
           <li className="flex flex-col items-center justify-center py-6 text-sm">
             <Trans>No recipients</Trans>
@@ -83,7 +93,7 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
         )}
 
         {recipients.map((recipient, i) => (
-          <li key={recipient.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
+          <li key={recipient.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
             <AvatarWithText
               avatarFallback={recipient.email.slice(0, 1).toUpperCase()}
               primaryText={<p className="text-muted-foreground text-sm">{recipient.email}</p>}
@@ -225,6 +235,6 @@ export const DocumentPageViewRecipients = ({ envelope, documentRootPath }: Docum
           </li>
         ))}
       </ul>
-    </section>
+    </CollapsibleCard>
   );
 };

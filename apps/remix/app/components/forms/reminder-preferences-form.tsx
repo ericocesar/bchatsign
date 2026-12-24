@@ -5,7 +5,9 @@ import {
 import { type TEnvelopeReminderSettings, ZEnvelopeReminderSettings } from '@bchatsign/lib/constants/envelope-reminder';
 import { ExpirationPeriodPicker } from '@bchatsign/ui/components/document/expiration-period-picker';
 import { ReminderSettingsPicker } from '@bchatsign/ui/components/document/reminder-settings-picker';
-import { Form, FormControl, FormDescription, FormField, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { Form, FormControl, FormField, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip, FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { TeamGlobalSettings } from '@prisma/client';
@@ -59,68 +61,86 @@ export const ReminderPreferencesForm = ({ settings, canInherit, onFormSubmit }: 
   return (
     <Form {...form}>
       <form onSubmit={handleFormSubmit}>
-        <fieldset className="flex h-full flex-col gap-y-6" disabled={form.formState.isSubmitting}>
-          <FormField
-            control={form.control}
-            name="envelopeExpirationPeriod"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Envelope Expiration</Trans>}
-                testId="envelope-expiration-period"
-              >
-                <FormControl>
-                  <ExpirationPeriodPicker
-                    value={field.value}
-                    onChange={field.onChange}
-                    inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
-                  />
-                </FormControl>
+        <fieldset className="flex h-full flex-col gap-3" disabled={form.formState.isSubmitting}>
+          <FormGrid cols={2} className="items-start">
+            <CollapsibleCard
+              title={<Trans>Default Envelope Expiration</Trans>}
+              storageKey={canInherit ? 'bchatsign-team-expiration-open' : 'bchatsign-org-expiration-open'}
+            >
+              <FormField
+                control={form.control}
+                name="envelopeExpirationPeriod"
+                render={({ field }) => (
+                  <InheritableField
+                    className="flex-1"
+                    canInherit={canInherit}
+                    isInherited={field.value === null}
+                    label={
+                      <FieldLabelWithTooltip
+                        label={<Trans>Default Envelope Expiration</Trans>}
+                        tooltip={
+                          <Trans>
+                            Controls how long recipients have to complete signing before the document expires. After
+                            expiration, recipients can no longer sign the document.
+                          </Trans>
+                        }
+                      />
+                    }
+                    testId="envelope-expiration-period"
+                  >
+                    <FormControl>
+                      <ExpirationPeriodPicker
+                        value={field.value}
+                        onChange={field.onChange}
+                        inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
+                      />
+                    </FormControl>
 
-                <FormDescription>
-                  <Trans>
-                    Controls how long recipients have to complete signing before the document expires. After expiration,
-                    recipients can no longer sign the document.
-                  </Trans>
-                </FormDescription>
+                    <FormMessage />
+                  </InheritableField>
+                )}
+              />
+            </CollapsibleCard>
 
-                <FormMessage />
-              </InheritableField>
-            )}
-          />
+            <CollapsibleCard
+              title={<Trans>Default Signing Reminders</Trans>}
+              storageKey={canInherit ? 'bchatsign-team-reminders-open' : 'bchatsign-org-reminders-open'}
+            >
+              <FormField
+                control={form.control}
+                name="reminderSettings"
+                render={({ field }) => (
+                  <InheritableField
+                    className="flex-1"
+                    canInherit={canInherit}
+                    isInherited={field.value === null}
+                    label={
+                      <FieldLabelWithTooltip
+                        label={<Trans>Default Signing Reminders</Trans>}
+                        tooltip={
+                          <Trans>
+                            Controls when and how often reminder emails are sent to recipients who have not yet
+                            completed signing.
+                          </Trans>
+                        }
+                      />
+                    }
+                    testId="reminder-settings"
+                  >
+                    <FormControl>
+                      <ReminderSettingsPicker
+                        value={field.value}
+                        onChange={field.onChange}
+                        inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
+                      />
+                    </FormControl>
 
-          <FormField
-            control={form.control}
-            name="reminderSettings"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Signing Reminders</Trans>}
-                testId="reminder-settings"
-              >
-                <FormControl>
-                  <ReminderSettingsPicker
-                    value={field.value}
-                    onChange={field.onChange}
-                    inheritLabel={canInherit ? t`Inherit from organisation` : undefined}
-                  />
-                </FormControl>
-
-                <FormDescription>
-                  <Trans>
-                    Controls when and how often reminder emails are sent to recipients who have not yet completed
-                    signing.
-                  </Trans>
-                </FormDescription>
-
-                <FormMessage />
-              </InheritableField>
-            )}
-          />
+                    <FormMessage />
+                  </InheritableField>
+                )}
+              />
+            </CollapsibleCard>
+          </FormGrid>
 
           <FormStickySaveBar
             isDirty={form.formState.isDirty}

@@ -34,6 +34,7 @@ type TemplatesTableProps = {
   enableSelection?: boolean;
   rowSelection?: RowSelectionState;
   onRowSelectionChange?: (selection: RowSelectionState) => void;
+  fitContainer?: boolean;
 };
 
 type TemplatesTableRow = TFindTemplatesResponse['data'][number];
@@ -47,6 +48,7 @@ export const TemplatesTable = ({
   enableSelection,
   rowSelection,
   onRowSelectionChange,
+  fitContainer = false,
 }: TemplatesTableProps) => {
   const { _, i18n } = useLingui();
   const { remaining } = useLimits();
@@ -242,9 +244,9 @@ export const TemplatesTable = ({
   };
 
   return (
-    <div className="relative">
+    <div className={fitContainer ? 'relative flex min-h-0 flex-1 flex-col overflow-hidden' : 'relative'}>
       {remaining.documents === 0 && (
-        <Alert variant="warning" className="mb-4">
+        <Alert variant="warning" className={fitContainer ? 'm-3 mb-2 shrink-0' : 'mb-4'}>
           <AlertTriangle className="h-4 w-4" />
           <AlertTitle>
             <Trans>Document Limit Exceeded!</Trans>
@@ -267,6 +269,8 @@ export const TemplatesTable = ({
         currentPage={results.currentPage}
         totalPages={results.totalPages}
         onPaginationChange={onPaginationChange}
+        fitContainer={fitContainer}
+        className={fitContainer ? 'rounded-none border-0' : undefined}
         enableRowSelection={enableSelection}
         rowSelection={rowSelection}
         onRowSelectionChange={onRowSelectionChange}

@@ -3,6 +3,7 @@ import { formatDocumentAuditLogAction } from '@bchatsign/lib/utils/document-audi
 import { trpc } from '@bchatsign/trpc/react';
 import { AnimateGenericFadeInOut } from '@bchatsign/ui/components/animate/animate-generic-fade-in-out';
 import { cn } from '@bchatsign/ui/lib/utils';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
@@ -14,9 +15,14 @@ import { match } from 'ts-pattern';
 export type DocumentPageViewRecentActivityProps = {
   documentId: number;
   userId: number;
+  defaultOpen?: boolean;
 };
 
-export const DocumentPageViewRecentActivity = ({ documentId, userId }: DocumentPageViewRecentActivityProps) => {
+export const DocumentPageViewRecentActivity = ({
+  documentId,
+  userId,
+  defaultOpen = true,
+}: DocumentPageViewRecentActivityProps) => {
   const { _, i18n } = useLingui();
 
   const { data, isLoading, isLoadingError, refetch, hasNextPage, fetchNextPage, isFetchingNextPage } =
@@ -36,23 +42,22 @@ export const DocumentPageViewRecentActivity = ({ documentId, userId }: DocumentP
   const documentAuditLogs = useMemo(() => (data?.pages ?? []).flatMap((page) => page.data), [data]);
 
   return (
-    <section className="flex flex-col rounded-xl border border-border bg-widget dark:bg-background">
-      <div className="flex flex-row items-center justify-between border-b px-4 py-3">
-        <h1 className="font-medium text-foreground">
-          <Trans>Recent activity</Trans>
-        </h1>
-
-        {/* Can add dropdown menu here for additional options. */}
-      </div>
-
+    <CollapsibleCard
+      title={<Trans>Recent activity</Trans>}
+      badge={documentAuditLogs.length > 0 ? `${documentAuditLogs.length}` : undefined}
+      collapsedSummary={documentAuditLogs.length > 0 ? `${documentAuditLogs.length}` : undefined}
+      defaultOpen={defaultOpen}
+      contentClassName="p-0"
+      testId="document-activity-card"
+    >
       {isLoading && (
-        <div className="flex h-full items-center justify-center py-16">
-          <Loader className="h-6 w-6 animate-spin text-muted-foreground" />
+        <div className="flex h-full items-center justify-center py-10">
+          <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
         </div>
       )}
 
       {isLoadingError && (
-        <div className="flex h-full flex-col items-center justify-center py-16">
+        <div className="flex h-full flex-col items-center justify-center py-10">
           <p className="text-foreground/80 text-sm">
             <Trans>Unable to load document history</Trans>
           </p>
@@ -67,7 +72,7 @@ export const DocumentPageViewRecentActivity = ({ documentId, userId }: DocumentP
 
       <AnimateGenericFadeInOut>
         {data && (
-          <ul role="list" className="space-y-6 p-4">
+          <ul role="list" className="hover-scrollbar max-h-64 space-y-4 overflow-y-auto p-3">
             {hasNextPage && (
               <li className="relative flex gap-x-4">
                 <div className="absolute top-0 -bottom-6 left-0 flex w-6 justify-center">
@@ -148,6 +153,6 @@ export const DocumentPageViewRecentActivity = ({ documentId, userId }: DocumentP
           </ul>
         )}
       </AnimateGenericFadeInOut>
-    </section>
+    </CollapsibleCard>
   );
 };

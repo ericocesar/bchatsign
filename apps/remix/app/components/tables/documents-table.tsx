@@ -33,6 +33,7 @@ export type DocumentsTableProps = {
   enableSelection?: boolean;
   rowSelection?: RowSelectionState;
   onRowSelectionChange?: (selection: RowSelectionState) => void;
+  fitContainer?: boolean;
 };
 
 type DocumentsTableRow = TFindDocumentsResponse['data'][number];
@@ -45,6 +46,7 @@ export const DocumentsTable = ({
   enableSelection,
   rowSelection,
   onRowSelectionChange,
+  fitContainer = false,
 }: DocumentsTableProps) => {
   const { _, i18n } = useLingui();
 
@@ -144,7 +146,7 @@ export const DocumentsTable = ({
   };
 
   return (
-    <div className="relative">
+    <div className={fitContainer ? 'relative flex min-h-0 flex-1 flex-col overflow-hidden' : 'relative'}>
       <DataTable
         columns={columns}
         data={results.data}
@@ -152,6 +154,8 @@ export const DocumentsTable = ({
         currentPage={results.currentPage}
         totalPages={results.totalPages}
         onPaginationChange={onPaginationChange}
+        fitContainer={fitContainer}
+        className={fitContainer ? 'rounded-none border-0' : undefined}
         columnVisibility={{
           sender: team !== undefined,
         }}

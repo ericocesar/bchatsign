@@ -42,7 +42,7 @@ export const links: Route.LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
   {
     rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap',
+    href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
   },
   { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
 ];

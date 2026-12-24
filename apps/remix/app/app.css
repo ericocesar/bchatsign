@@ -64,7 +64,9 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter";
+    --font-sans: "Geist", "Inter", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Geist", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --font-signature: "Caveat";
     --font-noto: "Noto Sans", "Noto Sans Korean", "Noto Sans Japanese", "Noto Sans Chinese";
   }

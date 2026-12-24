@@ -14,7 +14,7 @@ import type { TCreateEnvelopeItemsPayload } from '@bchatsign/trpc/server/envelop
 import type { TReplaceEnvelopeItemPdfPayload } from '@bchatsign/trpc/server/envelope-router/replace-envelope-item-pdf.types';
 import { buildDropzoneRejectionDescription } from '@bchatsign/ui/lib/handle-dropzone-rejection';
 import { Button } from '@bchatsign/ui/primitives/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@bchatsign/ui/primitives/card';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { DocumentDropzone } from '@bchatsign/ui/primitives/document-dropzone';
 import { useToast } from '@bchatsign/ui/primitives/use-toast';
 import type { DropResult } from '@hello-pangea/dnd';
@@ -484,28 +484,27 @@ export const EnvelopeEditorUploadPage = () => {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-8">
+    <div className="flex h-full min-h-0 w-full flex-col gap-3 p-3 md:p-4">
       <input {...getReplaceInputProps()} />
 
-      <EnvelopeEditorInvalidDirectTemplateAlert className="max-w-none" />
+      <EnvelopeEditorInvalidDirectTemplateAlert className="max-w-none shrink-0" />
 
-      <Card backdropBlur={false} className="border">
-        <CardHeader className="pb-3">
-          <CardTitle>
-            <Trans>Documents</Trans>
-          </CardTitle>
-          <CardDescription>
-            <Trans>Add and configure multiple documents</Trans>
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent>
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <CollapsibleCard
+          title={<Trans>Documents</Trans>}
+          description={<Trans>Add and configure multiple documents</Trans>}
+          badge={localFiles.length > 0 ? `${localFiles.length}` : undefined}
+          collapsedSummary={`${localFiles.length}`}
+          fillWhenOpen
+          contentClassName="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden"
+          testId="envelope-editor-documents-card"
+        >
           {uploadConfig?.allowUpload && (
             <DocumentDropzone
               data-testid="envelope-item-dropzone"
               onDrop={onFileDrop}
               allowMultiple
-              className="pt-6 pb-4"
+              className="shrink-0 pt-5 pb-4"
               disabled={dropzoneDisabledMessage !== null}
               disabledMessage={dropzoneDisabledMessage || undefined}
               disabledHeading={msg`Upload disabled`}
@@ -514,8 +513,7 @@ export const EnvelopeEditorUploadPage = () => {
             />
           )}
 
-          {/* Uploaded Files List */}
-          <div className="mt-4">
+          <div className="hover-scrollbar min-h-0 flex-1 overflow-y-auto">
             <DragDropContext nonce={cspNonce} onDragEnd={onDragEnd}>
               <Droppable droppableId="files">
                 {(provided) => (
@@ -543,18 +541,18 @@ export const EnvelopeEditorUploadPage = () => {
                             ref={provided.innerRef}
                             {...provided.draggableProps}
                             style={provided.draggableProps.style}
-                            className={`flex items-center justify-between rounded-lg bg-accent/50 p-3 transition-shadow ${
+                            className={`flex items-center justify-between rounded-lg border border-border/70 bg-accent/40 p-2.5 transition-shadow ${
                               snapshot.isDragging ? 'shadow-md' : ''
                             }`}
                           >
-                            <div className="flex min-w-0 items-center space-x-3">
+                            <div className="flex min-w-0 items-center space-x-2.5">
                               {uploadConfig?.allowConfigureOrder && (
                                 <div
                                   {...provided.dragHandleProps}
                                   data-testid={`envelope-item-drag-handle-${localFile.id}`}
                                   className="cursor-grab active:cursor-grabbing"
                                 >
-                                  <GripVerticalIcon className="h-5 w-5 flex-shrink-0 opacity-40" />
+                                  <GripVerticalIcon className="h-4 w-4 flex-shrink-0 opacity-40" />
                                 </div>
                               )}
 
@@ -574,7 +572,7 @@ export const EnvelopeEditorUploadPage = () => {
                                     }}
                                   />
                                 ) : (
-                                  <p className="font-medium text-sm">{localFile.title}</p>
+                                  <p className="truncate font-medium text-sm">{localFile.title}</p>
                                 )}
 
                                 <div className="text-muted-foreground text-xs">
@@ -586,15 +584,15 @@ export const EnvelopeEditorUploadPage = () => {
                                 </div>
                               </div>
                             </div>
-                            <div className="flex shrink-0 items-center space-x-2">
+                            <div className="flex shrink-0 items-center space-x-1">
                               {localFile.isUploading && (
-                                <div className="flex h-6 w-10 items-center justify-center">
+                                <div className="flex h-6 w-8 items-center justify-center">
                                   <Loader2Icon className="h-4 w-4 animate-spin text-muted-foreground" />
                                 </div>
                               )}
 
                               {localFile.isError && (
-                                <div className="flex h-6 w-10 items-center justify-center">
+                                <div className="flex h-6 w-8 items-center justify-center">
                                   <FileWarningIcon className="h-4 w-4 text-destructive" />
                                 </div>
                               )}
@@ -662,19 +660,20 @@ export const EnvelopeEditorUploadPage = () => {
               </Droppable>
             </DragDropContext>
           </div>
-        </CardContent>
-      </Card>
+        </CollapsibleCard>
 
-      {/* Recipients Section */}
-      <EnvelopeEditorRecipientForm />
+        <div className="hover-scrollbar flex min-h-0 flex-col gap-3 overflow-y-auto">
+          <EnvelopeEditorRecipientForm />
 
-      {editorConfig.general.allowAddFieldsStep && (
-        <div className="flex justify-end">
-          <Button type="button" onClick={() => void navigateToStep('addFields')}>
-            <Trans>Add Fields</Trans>
-          </Button>
+          {editorConfig.general.allowAddFieldsStep && (
+            <div className="flex shrink-0 justify-end">
+              <Button type="button" onClick={() => void navigateToStep('addFields')}>
+                <Trans>Add Fields</Trans>
+              </Button>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

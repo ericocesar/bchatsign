@@ -7,7 +7,9 @@ import { EnvelopeType, OrganisationType } from '@bchatsign/prisma/generated/type
 import { trpc } from '@bchatsign/trpc/react';
 import { Avatar, AvatarFallback, AvatarImage } from '@bchatsign/ui/primitives/avatar';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import type { RowSelectionState } from '@bchatsign/ui/primitives/data-table';
+import { PageToolbar, PageWorkspace, PageWorkspaceBody } from '@bchatsign/ui/primitives/page-workspace';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Bird, XIcon } from 'lucide-react';
@@ -17,7 +19,9 @@ import { useParams } from 'react-router';
 
 import { EnvelopesBulkDeleteDialog } from '~/components/dialogs/envelopes-bulk-delete-dialog';
 import { EnvelopesBulkMoveDialog } from '~/components/dialogs/envelopes-bulk-move-dialog';
+import { FolderCreateDialog } from '~/components/dialogs/folder-create-dialog';
 import { EnvelopeDropZoneWrapper } from '~/components/general/envelope/envelope-drop-zone-wrapper';
+import { EnvelopeUploadButton } from '~/components/general/envelope/envelope-upload-button';
 import { FolderGrid } from '~/components/general/folder/folder-grid';
 import { TemplateSearch } from '~/components/general/template/template-search';
 import { EnvelopesTableBulkActionBar } from '~/components/tables/envelopes-table-bulk-action-bar';
@@ -106,50 +110,71 @@ export default function TemplatesPage() {
   const activeQuery = isOrgView ? orgTemplatesQuery : teamTemplatesQuery;
 
   return (
-    <EnvelopeDropZoneWrapper type={EnvelopeType.TEMPLATE}>
-      <div className="mx-auto max-w-screen-xl px-4 md:px-8">
-        {!isOrgView && <FolderGrid type={FolderType.TEMPLATE} parentId={folderId ?? null} />}
-
-        <div className="mt-8">
-          <div className="flex flex-row items-center">
-            <Avatar className="mr-3 h-12 w-12 border-2 border-white border-solid dark:border-border">
+    <EnvelopeDropZoneWrapper type={EnvelopeType.TEMPLATE} className="flex min-h-0 flex-1 flex-col">
+      <PageWorkspace>
+        <PageToolbar
+          leading={
+            <Avatar className="h-7 w-7 border border-border">
               {team.avatarImageId && <AvatarImage src={formatAvatarUrl(team.avatarImageId)} />}
-              <AvatarFallback className="text-muted-foreground text-xs">{team.name.slice(0, 1)}</AvatarFallback>
+              <AvatarFallback className="text-[11px] text-muted-foreground">{team.name.slice(0, 1)}</AvatarFallback>
             </Avatar>
+          }
+          title={<Trans>Templates</Trans>}
+          subtitle={team.name}
+          actions={
+            <>
+              <div className="w-44 md:w-52">
+                <TemplateSearch />
+              </div>
 
-            <h1 className="truncate font-semibold text-2xl md:text-3xl">
-              <Trans>Templates</Trans>
-            </h1>
-          </div>
+              {showOrgFilter && <TemplatesTableViewFilter />}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-4">
-            <div className="w-56">
-              <TemplateSearch />
-            </div>
+              {!isOrgView && <TemplatesTableOwnerFilter teamId={team.id} />}
 
-            {showOrgFilter && <TemplatesTableViewFilter />}
+              {hasActiveFilters && (
+                <Button variant="ghost" size="sm" className="h-8 px-2 text-muted-foreground" onClick={onResetFilters}>
+                  <Trans>Reset</Trans>
+                  <XIcon className="ml-1 h-3.5 w-3.5" />
+                </Button>
+              )}
 
-            {!isOrgView && <TemplatesTableOwnerFilter teamId={team.id} />}
+              {!isOrgView && <FolderCreateDialog type={FolderType.TEMPLATE} />}
 
-            {hasActiveFilters && (
-              <Button variant="ghost" className="px-2 text-muted-foreground lg:px-3" onClick={onResetFilters}>
-                <Trans>Reset</Trans>
-                <XIcon className="ml-1 h-4 w-4" />
-              </Button>
-            )}
-          </div>
+              {!isOrgView && <EnvelopeUploadButton type={EnvelopeType.TEMPLATE} folderId={folderId || undefined} />}
+            </>
+          }
+        />
 
-          <div className="mt-8">
+        <PageWorkspaceBody>
+          {!isOrgView && (
+            <FolderGrid
+              type={FolderType.TEMPLATE}
+              parentId={folderId ?? null}
+              collapsible
+              defaultOpen={false}
+              hideTopBar
+              storageKey={`bchatsign-tpl-folders-open-${team.id}`}
+            />
+          )}
+
+          <CollapsibleCard
+            title={<Trans>Templates</Trans>}
+            badge={activeQuery.data ? `${activeQuery.data.count}` : undefined}
+            collapsedSummary={activeQuery.data ? `${activeQuery.data.count}` : undefined}
+            fillWhenOpen
+            contentClassName="p-0"
+            testId="templates-table-card"
+          >
             {activeQuery.data && activeQuery.data.count === 0 && !isSearchingOrFiltering ? (
-              <div className="flex h-96 flex-col items-center justify-center gap-y-4 text-muted-foreground/60">
-                <Bird className="h-12 w-12" strokeWidth={1.5} />
+              <div className="flex h-full min-h-64 flex-col items-center justify-center gap-y-3 p-6 text-muted-foreground/70">
+                <Bird className="h-10 w-10" strokeWidth={1.5} />
 
                 <div className="text-center">
-                  <h3 className="font-semibold text-lg">
+                  <h3 className="font-semibold text-base">
                     <Trans>We're all empty</Trans>
                   </h3>
 
-                  <p className="mt-2 max-w-[50ch]">
+                  <p className="mt-1 max-w-[50ch] text-sm">
                     {isOrgView ? (
                       <Trans>No organisation templates are shared with your team yet.</Trans>
                     ) : (
@@ -168,10 +193,11 @@ export default function TemplatesPage() {
                 enableSelection={!isOrgView}
                 rowSelection={isOrgView ? {} : rowSelection}
                 onRowSelectionChange={isOrgView ? undefined : setRowSelection}
+                fitContainer
               />
             )}
-          </div>
-        </div>
+          </CollapsibleCard>
+        </PageWorkspaceBody>
 
         {!isOrgView && (
           <>
@@ -200,7 +226,7 @@ export default function TemplatesPage() {
             />
           </>
         )}
-      </div>
+      </PageWorkspace>
     </EnvelopeDropZoneWrapper>
   );
 }

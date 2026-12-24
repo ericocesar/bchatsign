@@ -27,15 +27,13 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
           } as React.CSSProperties
         }
         className={cn(
-          'group relative rounded-lg border-2 bg-background text-foreground',
+          'group relative rounded-xl border border-border/80 bg-card text-card-foreground shadow-soft-sm transition-colors',
           {
             'backdrop-blur-[2px]': backdropBlur,
-            'gradient-border-mask before:pointer-events-none before:absolute before:-inset-[2px] before:rounded-lg before:p-[2px] before:[background:linear-gradient(var(--card-gradient-degrees),theme(colors.primary.DEFAULT/50%)_5%,theme(colors.border/80%)_30%)]':
+            'gradient-border-mask before:pointer-events-none before:absolute before:-inset-px before:rounded-xl before:p-px before:[background:linear-gradient(var(--card-gradient-degrees),theme(colors.primary.DEFAULT/40%)_5%,theme(colors.border/80%)_35%)]':
               gradient,
-            'dark:gradient-border-mask before:pointer-events-none before:absolute before:-inset-[2px] before:rounded-lg before:p-[2px] before:[background:linear-gradient(var(--card-gradient-degrees),theme(colors.primary.DEFAULT/70%)_5%,theme(colors.border/80%)_30%)]':
+            'dark:gradient-border-mask before:pointer-events-none before:absolute before:-inset-px before:rounded-xl before:p-px before:[background:linear-gradient(var(--card-gradient-degrees),theme(colors.primary.DEFAULT/55%)_5%,theme(colors.border/80%)_35%)]':
               gradient,
-            'shadow-[0_0_0_4px_theme(colors.gray.100/70%),0_0_0_1px_theme(colors.gray.100/70%),0_0_0_0.5px_var(colors.primary.DEFAULT/70%)]': true,
-            'dark:shadow-[0]': true,
           },
           className,
         )}

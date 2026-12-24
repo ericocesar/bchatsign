@@ -15,8 +15,10 @@ import { DocumentVisibility } from '@bchatsign/prisma/generated/types';
 import { DocumentSignatureSettingsTooltip } from '@bchatsign/ui/components/document/document-signature-settings-tooltip';
 import { RecipientRoleSelect } from '@bchatsign/ui/components/recipient/recipient-role-select';
 import { AvatarWithText } from '@bchatsign/ui/primitives/avatar';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import { Combobox } from '@bchatsign/ui/primitives/combobox';
 import { Form, FormControl, FormDescription, FormField, FormMessage } from '@bchatsign/ui/primitives/form/form';
+import { FieldLabelWithTooltip, FormGrid } from '@bchatsign/ui/primitives/form/form-grid';
 import { MultiSelectCombobox } from '@bchatsign/ui/primitives/multi-select-combobox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@bchatsign/ui/primitives/select';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -147,263 +149,402 @@ export const DocumentPreferencesForm = ({ settings, onFormSubmit, canInherit }: 
   return (
     <Form {...form}>
       <form onSubmit={handleFormSubmit}>
-        <fieldset className="flex h-full flex-col gap-y-6" disabled={form.formState.isSubmitting}>
-          {!isPersonalLayoutMode && (
+        <fieldset className="flex h-full flex-col gap-3" disabled={form.formState.isSubmitting}>
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            <CollapsibleCard
+              title={<Trans>Regionalization &amp; Visibility</Trans>}
+              storageKey={canInherit ? 'bchatsign-team-doc-region-open' : 'bchatsign-org-doc-region-open'}
+              testId="doc-pref-region-card"
+            >
+              <FormGrid cols={2}>
+                {!isPersonalLayoutMode && (
+                  <FormField
+                    control={form.control}
+                    name="documentVisibility"
+                    render={({ field }) => (
+                      <InheritableField
+                        className="flex-1"
+                        canInherit={canInherit}
+                        isInherited={field.value === null}
+                        label={
+                          <FieldLabelWithTooltip
+                            label={<Trans>Default Document Visibility</Trans>}
+                            tooltip={<Trans>Controls the default visibility of an uploaded document.</Trans>}
+                          />
+                        }
+                        testId="document-visibility"
+                      >
+                        <FormControl>
+                          <Select
+                            {...field}
+                            value={field.value === null ? '-1' : field.value}
+                            onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
+                          >
+                            <SelectTrigger
+                              className="bg-background text-muted-foreground"
+                              data-testid="document-visibility-trigger"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+
+                            <SelectContent>
+                              <SelectItem value={DocumentVisibility.EVERYONE}>
+                                <Trans>Everyone can access and view the document</Trans>
+                              </SelectItem>
+                              <SelectItem value={DocumentVisibility.MANAGER_AND_ABOVE}>
+                                <Trans>Only managers and above can access and view the document</Trans>
+                              </SelectItem>
+                              <SelectItem value={DocumentVisibility.ADMIN}>
+                                <Trans>Only admins can access and view the document</Trans>
+                              </SelectItem>
+
+                              {canInherit && (
+                                <SelectItem value={'-1'}>
+                                  <Trans>Inherit from organisation</Trans>
+                                </SelectItem>
+                              )}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                      </InheritableField>
+                    )}
+                  />
+                )}
+
+                <FormField
+                  control={form.control}
+                  name="documentLanguage"
+                  render={({ field }) => (
+                    <InheritableField
+                      className="flex-1"
+                      canInherit={canInherit}
+                      isInherited={field.value === null}
+                      label={
+                        <FieldLabelWithTooltip
+                          label={<Trans>Default Document Language</Trans>}
+                          tooltip={
+                            <Trans>
+                              Controls the default language of an uploaded document. This will be used as the language
+                              in email communications with the recipients.
+                            </Trans>
+                          }
+                        />
+                      }
+                      testId="document-language"
+                    >
+                      <FormControl>
+                        <Select
+                          {...field}
+                          value={field.value === null ? '-1' : field.value}
+                          onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
+                        >
+                          <SelectTrigger
+                            className="bg-background text-muted-foreground"
+                            data-testid="document-language-trigger"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+
+                          <SelectContent>
+                            {Object.entries(SUPPORTED_LANGUAGES).map(([code, language]) => (
+                              <SelectItem key={code} value={code}>
+                                {_(language.full)}
+                              </SelectItem>
+                            ))}
+
+                            <SelectItem value={'-1'}>
+                              <Trans>Inherit from organisation</Trans>
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </FormControl>
+                    </InheritableField>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="documentDateFormat"
+                  render={({ field }) => (
+                    <InheritableField
+                      canInherit={canInherit}
+                      isInherited={field.value === null}
+                      label={<Trans>Default Date Format</Trans>}
+                      testId="document-date-format"
+                    >
+                      <FormControl>
+                        <Select
+                          value={field.value === null ? '-1' : field.value}
+                          onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
+                        >
+                          <SelectTrigger data-testid="document-date-format-trigger">
+                            <SelectValue />
+                          </SelectTrigger>
+
+                          <SelectContent>
+                            {DATE_FORMATS.map((format) => (
+                              <SelectItem key={format.key} value={format.value}>
+                                {format.label}
+                              </SelectItem>
+                            ))}
+
+                            {canInherit && (
+                              <SelectItem value={'-1'}>
+                                <Trans>Inherit from organisation</Trans>
+                              </SelectItem>
+                            )}
+                          </SelectContent>
+                        </Select>
+                      </FormControl>
+
+                      <FormMessage />
+                    </InheritableField>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="documentTimezone"
+                  render={({ field }) => (
+                    <InheritableField
+                      canInherit={canInherit}
+                      isInherited={field.value === null}
+                      label={<Trans>Default Time Zone</Trans>}
+                      testId="document-timezone"
+                    >
+                      <FormControl>
+                        <Combobox
+                          triggerPlaceholder={canInherit ? t`Inherit from organisation` : t`Local timezone`}
+                          placeholder={t`Select a time zone`}
+                          options={TIME_ZONES}
+                          value={field.value}
+                          onChange={(value) => field.onChange(value)}
+                          testId="document-timezone-trigger"
+                        />
+                      </FormControl>
+
+                      <FormMessage />
+                    </InheritableField>
+                  )}
+                />
+              </FormGrid>
+            </CollapsibleCard>
+
+            <CollapsibleCard
+              title={<Trans>Signature, API &amp; AI</Trans>}
+              storageKey={canInherit ? 'bchatsign-team-doc-sig-open' : 'bchatsign-org-doc-sig-open'}
+              testId="doc-pref-signature-card"
+            >
+              <FormGrid cols={2}>
+                <FormField
+                  control={form.control}
+                  name="signatureTypes"
+                  render={({ field }) => (
+                    <InheritableField
+                      className="flex-1 md:col-span-2"
+                      canInherit={canInherit}
+                      isInherited={canInherit && (field.value === null || field.value.length === 0)}
+                      label={
+                        <FieldLabelWithTooltip
+                          label={
+                            <span className="flex flex-row items-center">
+                              <Trans>Default Signature Settings</Trans>
+                              <DocumentSignatureSettingsTooltip />
+                            </span>
+                          }
+                          tooltip={
+                            <Trans>Controls which signatures are allowed to be used when signing a document.</Trans>
+                          }
+                        />
+                      }
+                      testId="signature-types"
+                    >
+                      <FormControl>
+                        <MultiSelectCombobox
+                          options={Object.values(DOCUMENT_SIGNATURE_TYPES).map((option) => ({
+                            label: _(option.label),
+                            value: option.value,
+                          }))}
+                          selectedValues={field.value}
+                          onChange={field.onChange}
+                          className="w-full bg-background"
+                          enableSearch={false}
+                          emptySelectionPlaceholder={
+                            canInherit ? t`Inherit from organisation` : t`Select signature types`
+                          }
+                          testId="signature-types-trigger"
+                        />
+                      </FormControl>
+
+                      {form.formState.errors.signatureTypes && <FormMessage />}
+                    </InheritableField>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="delegateDocumentOwnership"
+                  render={({ field }) => (
+                    <InheritableField
+                      className="flex-1"
+                      canInherit={canInherit}
+                      isInherited={field.value === null}
+                      label={
+                        <FieldLabelWithTooltip
+                          label={<Trans>Delegate Document Ownership</Trans>}
+                          tooltip={
+                            <Trans>Enable team API tokens to delegate document ownership to another team member.</Trans>
+                          }
+                        />
+                      }
+                      testId="delegate-document-ownership"
+                    >
+                      <Select
+                        {...field}
+                        value={field.value === null ? '-1' : field.value.toString()}
+                        onValueChange={(value) =>
+                          field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+                        }
+                      >
+                        <SelectTrigger className="bg-background text-muted-foreground">
+                          <SelectValue />
+                        </SelectTrigger>
+
+                        <SelectContent>
+                          <SelectItem value="true">
+                            <Trans>Yes</Trans>
+                          </SelectItem>
+
+                          <SelectItem value="false">
+                            <Trans>No</Trans>
+                          </SelectItem>
+
+                          {canInherit && (
+                            <SelectItem value={'-1'}>
+                              <Trans>Inherit from organisation</Trans>
+                            </SelectItem>
+                          )}
+                        </SelectContent>
+                      </Select>
+                    </InheritableField>
+                  )}
+                />
+
+                {isAiFeaturesConfigured && (
+                  <FormField
+                    control={form.control}
+                    name="aiFeaturesEnabled"
+                    render={({ field }) => (
+                      <InheritableField
+                        className="flex-1"
+                        canInherit={canInherit}
+                        isInherited={field.value === null}
+                        label={
+                          <FieldLabelWithTooltip
+                            label={<Trans>AI Features</Trans>}
+                            tooltip={
+                              <Trans>
+                                Enable AI-powered features such as automatic recipient detection. When enabled, document
+                                content will be sent to AI providers. We only use providers that do not retain data for
+                                training and prefer European regions where available.
+                              </Trans>
+                            }
+                          />
+                        }
+                        testId="ai-features-enabled"
+                      >
+                        <FormControl>
+                          <Select
+                            {...field}
+                            value={field.value === null ? '-1' : field.value.toString()}
+                            onValueChange={(value) =>
+                              field.onChange(value === 'true' ? true : value === 'false' ? false : null)
+                            }
+                          >
+                            <SelectTrigger className="bg-background text-muted-foreground">
+                              <SelectValue />
+                            </SelectTrigger>
+
+                            <SelectContent>
+                              <SelectItem value="true">
+                                <Trans>Enabled</Trans>
+                              </SelectItem>
+
+                              <SelectItem value="false">
+                                <Trans>Disabled</Trans>
+                              </SelectItem>
+
+                              {canInherit && (
+                                <SelectItem value={'-1'}>
+                                  <Trans>Inherit from organisation</Trans>
+                                </SelectItem>
+                              )}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                      </InheritableField>
+                    )}
+                  />
+                )}
+              </FormGrid>
+            </CollapsibleCard>
+          </div>
+
+          <CollapsibleCard
+            title={<Trans>Default Recipients</Trans>}
+            storageKey={canInherit ? 'bchatsign-team-doc-recipients-open' : 'bchatsign-org-doc-recipients-open'}
+            testId="doc-pref-recipients-card"
+          >
             <FormField
               control={form.control}
-              name="documentVisibility"
-              render={({ field }) => (
-                <InheritableField
-                  className="flex-1"
-                  canInherit={canInherit}
-                  isInherited={field.value === null}
-                  label={<Trans>Default Document Visibility</Trans>}
-                  testId="document-visibility"
-                >
-                  <FormControl>
-                    <Select
-                      {...field}
-                      value={field.value === null ? '-1' : field.value}
-                      onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
-                    >
-                      <SelectTrigger
-                        className="bg-background text-muted-foreground"
-                        data-testid="document-visibility-trigger"
-                      >
-                        <SelectValue />
-                      </SelectTrigger>
+              name="defaultRecipients"
+              render={({ field }) => {
+                const recipients = field.value ?? [];
 
-                      <SelectContent>
-                        <SelectItem value={DocumentVisibility.EVERYONE}>
-                          <Trans>Everyone can access and view the document</Trans>
-                        </SelectItem>
-                        <SelectItem value={DocumentVisibility.MANAGER_AND_ABOVE}>
-                          <Trans>Only managers and above can access and view the document</Trans>
-                        </SelectItem>
-                        <SelectItem value={DocumentVisibility.ADMIN}>
-                          <Trans>Only admins can access and view the document</Trans>
-                        </SelectItem>
-
-                        {canInherit && (
-                          <SelectItem value={'-1'}>
-                            <Trans>Inherit from organisation</Trans>
-                          </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
-                  </FormControl>
-
-                  <FormDescription>
-                    <Trans>Controls the default visibility of an uploaded document.</Trans>
-                  </FormDescription>
-                </InheritableField>
-              )}
-            />
-          )}
-
-          <FormField
-            control={form.control}
-            name="documentLanguage"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Document Language</Trans>}
-                testId="document-language"
-              >
-                <FormControl>
-                  <Select
-                    {...field}
-                    value={field.value === null ? '-1' : field.value}
-                    onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
+                return (
+                  <InheritableField
+                    className="flex-1"
+                    canInherit={canInherit}
+                    isInherited={field.value === null}
+                    label={<Trans>Default Recipients</Trans>}
+                    testId="default-recipients"
                   >
-                    <SelectTrigger
-                      className="bg-background text-muted-foreground"
-                      data-testid="document-language-trigger"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-
-                    <SelectContent>
-                      {Object.entries(SUPPORTED_LANGUAGES).map(([code, language]) => (
-                        <SelectItem key={code} value={code}>
-                          {_(language.full)}
-                        </SelectItem>
-                      ))}
-
-                      <SelectItem value={'-1'}>
-                        <Trans>Inherit from organisation</Trans>
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormControl>
-
-                <FormDescription>
-                  <Trans>
-                    Controls the default language of an uploaded document. This will be used as the language in email
-                    communications with the recipients.
-                  </Trans>
-                </FormDescription>
-              </InheritableField>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="documentDateFormat"
-            render={({ field }) => (
-              <InheritableField
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Date Format</Trans>}
-                testId="document-date-format"
-              >
-                <FormControl>
-                  <Select
-                    value={field.value === null ? '-1' : field.value}
-                    onValueChange={(value) => field.onChange(value === '-1' ? null : value)}
-                  >
-                    <SelectTrigger data-testid="document-date-format-trigger">
-                      <SelectValue />
-                    </SelectTrigger>
-
-                    <SelectContent>
-                      {DATE_FORMATS.map((format) => (
-                        <SelectItem key={format.key} value={format.value}>
-                          {format.label}
-                        </SelectItem>
-                      ))}
-
+                    <FormGrid cols={canInherit ? 2 : 1}>
                       {canInherit && (
-                        <SelectItem value={'-1'}>
-                          <Trans>Inherit from organisation</Trans>
-                        </SelectItem>
+                        <Select
+                          value={field.value === null ? '-1' : '0'}
+                          onValueChange={(value) => field.onChange(value === '-1' ? null : [])}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value={'-1'}>
+                              <Trans>Inherit from organisation</Trans>
+                            </SelectItem>
+                            <SelectItem value={'0'}>
+                              <Trans>Override organisation settings</Trans>
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
                       )}
-                    </SelectContent>
-                  </Select>
-                </FormControl>
 
-                <FormMessage />
-              </InheritableField>
-            )}
-          />
+                      {(field.value !== null || !canInherit) && (
+                        <DefaultRecipientsMultiSelectCombobox
+                          listValues={recipients}
+                          onChange={field.onChange}
+                          organisationId={!canInherit ? currentOrganisation.id : undefined}
+                          teamId={canInherit ? optionalTeam?.id : undefined}
+                        />
+                      )}
+                    </FormGrid>
 
-          <FormField
-            control={form.control}
-            name="documentTimezone"
-            render={({ field }) => (
-              <InheritableField
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Default Time Zone</Trans>}
-                testId="document-timezone"
-              >
-                <FormControl>
-                  <Combobox
-                    triggerPlaceholder={canInherit ? t`Inherit from organisation` : t`Local timezone`}
-                    placeholder={t`Select a time zone`}
-                    options={TIME_ZONES}
-                    value={field.value}
-                    onChange={(value) => field.onChange(value)}
-                    testId="document-timezone-trigger"
-                  />
-                </FormControl>
-
-                <FormMessage />
-              </InheritableField>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="signatureTypes"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={canInherit && (field.value === null || field.value.length === 0)}
-                label={
-                  <span className="flex flex-row items-center">
-                    <Trans>Default Signature Settings</Trans>
-                    <DocumentSignatureSettingsTooltip />
-                  </span>
-                }
-                testId="signature-types"
-              >
-                <FormControl>
-                  <MultiSelectCombobox
-                    options={Object.values(DOCUMENT_SIGNATURE_TYPES).map((option) => ({
-                      label: _(option.label),
-                      value: option.value,
-                    }))}
-                    selectedValues={field.value}
-                    onChange={field.onChange}
-                    className="w-full bg-background"
-                    enableSearch={false}
-                    emptySelectionPlaceholder={canInherit ? t`Inherit from organisation` : t`Select signature types`}
-                    testId="signature-types-trigger"
-                  />
-                </FormControl>
-
-                {form.formState.errors.signatureTypes ? (
-                  <FormMessage />
-                ) : (
-                  <FormDescription>
-                    <Trans>Controls which signatures are allowed to be used when signing a document.</Trans>
-                  </FormDescription>
-                )}
-              </InheritableField>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="defaultRecipients"
-            render={({ field }) => {
-              const recipients = field.value ?? [];
-
-              return (
-                <InheritableField
-                  className="flex-1"
-                  canInherit={canInherit}
-                  isInherited={field.value === null}
-                  label={<Trans>Default Recipients</Trans>}
-                  testId="default-recipients"
-                >
-                  {canInherit && (
-                    <Select
-                      value={field.value === null ? '-1' : '0'}
-                      onValueChange={(value) => field.onChange(value === '-1' ? null : [])}
-                    >
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value={'-1'}>
-                          <Trans>Inherit from organisation</Trans>
-                        </SelectItem>
-                        <SelectItem value={'0'}>
-                          <Trans>Override organisation settings</Trans>
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  )}
-
-                  {(field.value !== null || !canInherit) && (
-                    <div className="space-y-4">
-                      <DefaultRecipientsMultiSelectCombobox
-                        listValues={recipients}
-                        onChange={field.onChange}
-                        organisationId={!canInherit ? currentOrganisation.id : undefined}
-                        teamId={canInherit ? optionalTeam?.id : undefined}
-                      />
-
-                      {recipients.map((recipient, index) => {
-                        return (
+                    {(field.value !== null || !canInherit) && recipients.length > 0 && (
+                      <div className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
+                        {recipients.map((recipient, index) => (
                           <div
                             key={recipient.email}
-                            className="flex items-center justify-between gap-3 rounded-lg border p-3"
+                            className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-background/60 p-2.5"
                           >
                             <AvatarWithText
                               avatarFallback={recipientAbbreviation(recipient)}
@@ -415,9 +556,9 @@ export const DocumentPreferencesForm = ({ settings, onFormSubmit, canInherit }: 
                                   <span className="text-muted-foreground text-xs">{recipient.email}</span>
                                 ) : undefined
                               }
-                              className="flex-1"
+                              className="min-w-0 flex-1"
                             />
-                            <div className="flex items-center gap-2">
+                            <div className="flex shrink-0 items-center gap-2">
                               <RecipientRoleSelect
                                 value={recipient.role}
                                 onValueChange={(role: RecipientRole) => {
@@ -430,116 +571,18 @@ export const DocumentPreferencesForm = ({ settings, onFormSubmit, canInherit }: 
                               />
                             </div>
                           </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  <FormDescription>
-                    <Trans>Recipients that will be automatically added to new documents.</Trans>
-                  </FormDescription>
-                </InheritableField>
-              );
-            }}
-          />
-
-          <FormField
-            control={form.control}
-            name="delegateDocumentOwnership"
-            render={({ field }) => (
-              <InheritableField
-                className="flex-1"
-                canInherit={canInherit}
-                isInherited={field.value === null}
-                label={<Trans>Delegate Document Ownership</Trans>}
-                testId="delegate-document-ownership"
-              >
-                <Select
-                  {...field}
-                  value={field.value === null ? '-1' : field.value.toString()}
-                  onValueChange={(value) => field.onChange(value === 'true' ? true : value === 'false' ? false : null)}
-                >
-                  <SelectTrigger className="bg-background text-muted-foreground">
-                    <SelectValue />
-                  </SelectTrigger>
-
-                  <SelectContent>
-                    <SelectItem value="true">
-                      <Trans>Yes</Trans>
-                    </SelectItem>
-
-                    <SelectItem value="false">
-                      <Trans>No</Trans>
-                    </SelectItem>
-
-                    {canInherit && (
-                      <SelectItem value={'-1'}>
-                        <Trans>Inherit from organisation</Trans>
-                      </SelectItem>
+                        ))}
+                      </div>
                     )}
-                  </SelectContent>
-                </Select>
 
-                <FormDescription>
-                  <Trans>Enable team API tokens to delegate document ownership to another team member.</Trans>
-                </FormDescription>
-              </InheritableField>
-            )}
-          />
-
-          {isAiFeaturesConfigured && (
-            <FormField
-              control={form.control}
-              name="aiFeaturesEnabled"
-              render={({ field }) => (
-                <InheritableField
-                  className="flex-1"
-                  canInherit={canInherit}
-                  isInherited={field.value === null}
-                  label={<Trans>AI Features</Trans>}
-                  testId="ai-features-enabled"
-                >
-                  <FormControl>
-                    <Select
-                      {...field}
-                      value={field.value === null ? '-1' : field.value.toString()}
-                      onValueChange={(value) =>
-                        field.onChange(value === 'true' ? true : value === 'false' ? false : null)
-                      }
-                    >
-                      <SelectTrigger className="bg-background text-muted-foreground">
-                        <SelectValue />
-                      </SelectTrigger>
-
-                      <SelectContent>
-                        <SelectItem value="true">
-                          <Trans>Enabled</Trans>
-                        </SelectItem>
-
-                        <SelectItem value="false">
-                          <Trans>Disabled</Trans>
-                        </SelectItem>
-
-                        {canInherit && (
-                          <SelectItem value={'-1'}>
-                            <Trans>Inherit from organisation</Trans>
-                          </SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
-                  </FormControl>
-
-                  <FormDescription>
-                    <Trans>
-                      Enable AI-powered features such as automatic recipient detection. When enabled, document content
-                      will be sent to AI providers. We only use providers that do not retain data for training and
-                      prefer European regions where available.
-                    </Trans>
-                  </FormDescription>
-                </InheritableField>
-              )}
+                    <FormDescription className="text-xs">
+                      <Trans>Recipients that will be automatically added to new documents.</Trans>
+                    </FormDescription>
+                  </InheritableField>
+                );
+              }}
             />
-          )}
+          </CollapsibleCard>
 
           <FormStickySaveBar
             isDirty={form.formState.isDirty}

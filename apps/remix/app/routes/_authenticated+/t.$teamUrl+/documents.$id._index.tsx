@@ -11,14 +11,15 @@ import {
   DocumentReadOnlyFields,
   mapFieldsWithRecipients,
 } from '@bchatsign/ui/components/document/document-read-only-fields';
-import { cn } from '@bchatsign/ui/lib/utils';
 import { Badge } from '@bchatsign/ui/primitives/badge';
 import { Button } from '@bchatsign/ui/primitives/button';
-import { Card, CardContent } from '@bchatsign/ui/primitives/card';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { PageToolbar, PageWorkspace, PageWorkspaceBody } from '@bchatsign/ui/primitives/page-workspace';
 import { Spinner } from '@bchatsign/ui/primitives/spinner';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { ChevronLeft, Users2 } from 'lucide-react';
+import { ChevronLeftIcon, UsersIcon } from 'lucide-react';
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { match } from 'ts-pattern';
 
@@ -47,6 +48,7 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
   const { user } = useSession();
 
   const team = useCurrentTeam();
+  const pdfScrollRef = useRef<HTMLDivElement>(null);
 
   const {
     data: envelope,
@@ -73,7 +75,7 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
 
   if (isLoadingEnvelope) {
     return (
-      <div className="flex w-screen flex-col items-center justify-center gap-2 py-64 text-foreground">
+      <div className="flex h-full min-h-96 w-full flex-col items-center justify-center gap-2 text-foreground">
         <Spinner />
         <Trans>Loading</Trans>
       </div>
@@ -107,29 +109,29 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
   const isMultiEnvelopeItem = envelope.envelopeItems.length > 1 && envelope.internalVersion === 2;
 
   return (
-    <div className="mx-auto -mt-4 w-full max-w-screen-xl px-4 md:px-8">
+    <PageWorkspace>
       {envelope.status === DocumentStatus.PENDING && (
         <DocumentRecipientLinkCopyDialog recipients={envelope.recipients} />
       )}
 
-      <Link to={documentRootPath} className="flex items-center text-bchatsign-700 hover:opacity-80">
-        <ChevronLeft className="mr-2 inline-block h-5 w-5" />
-        <Trans>Documents</Trans>
-      </Link>
-
-      <div className="flex flex-row justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="mt-4 block font-semibold text-2xl md:text-3xl" title={envelope.title}>
-            {envelope.title}
-          </h1>
-
-          <div className="mt-2.5 flex items-center gap-x-6">
-            <DocumentStatusComponent inheritColor status={envelope.status} className="text-muted-foreground" />
+      <PageToolbar
+        leading={
+          <Link
+            to={documentRootPath}
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-border/70 bg-background px-2 font-medium text-muted-foreground text-xs transition-colors hover:bg-muted/70 hover:text-foreground"
+          >
+            <ChevronLeftIcon className="h-3.5 w-3.5" />
+            <Trans>Documents</Trans>
+          </Link>
+        }
+        title={envelope.title}
+        actions={
+          <>
+            <DocumentStatusComponent inheritColor status={envelope.status} className="text-muted-foreground text-xs" />
 
             {envelope.recipients.length > 0 && (
-              <div className="flex items-center text-muted-foreground">
-                <Users2 className="mr-2 h-5 w-5" />
-
+              <div className="hidden items-center gap-1.5 text-muted-foreground text-xs sm:flex">
+                <UsersIcon className="h-3.5 w-3.5" />
                 <StackAvatarsWithTooltip
                   recipients={envelope.recipients}
                   documentStatus={envelope.status}
@@ -147,81 +149,78 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
                 <Trans>Document deleted</Trans>
               </Badge>
             )}
-          </div>
-        </div>
-      </div>
 
-      <div className="mt-6 grid w-full grid-cols-12 gap-8">
-        {envelope.internalVersion === 2 ? (
-          <div className="relative col-span-12 lg:col-span-6 xl:col-span-7">
-            <EnvelopeRenderProvider
-              version="current"
-              envelope={envelope}
-              envelopeItems={envelope.envelopeItems}
-              token={undefined}
-              fields={envelope.fields}
-              contents={envelope.contents}
-              signatures={fieldSignatures}
-              recipients={envelope.recipients}
-              overrideSettings={{
-                showRecipientSigningStatus: true,
-                showRecipientTooltip: true,
-              }}
-            >
-              {isMultiEnvelopeItem && <EnvelopeRendererFileSelector fields={envelope.fields} className="mb-4 p-0" />}
+            <DocumentPageViewDropdown envelope={envelope} />
+          </>
+        }
+      />
 
-              <Card className="rounded-xl before:rounded-xl" gradient>
-                <CardContent className="p-2">
+      <PageWorkspaceBody>
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,1fr)] xl:grid-cols-[minmax(0,1.65fr)_minmax(380px,1fr)]">
+          <div className="flex min-h-[420px] flex-col overflow-hidden rounded-xl border border-border/80 bg-muted/35 lg:min-h-0">
+            {envelope.internalVersion === 2 ? (
+              <EnvelopeRenderProvider
+                version="current"
+                envelope={envelope}
+                envelopeItems={envelope.envelopeItems}
+                token={undefined}
+                fields={envelope.fields}
+                contents={envelope.contents}
+                signatures={fieldSignatures}
+                recipients={envelope.recipients}
+                overrideSettings={{
+                  showRecipientSigningStatus: true,
+                  showRecipientTooltip: true,
+                }}
+              >
+                {isMultiEnvelopeItem && (
+                  <div className="shrink-0 border-border/70 border-b bg-card/70 px-3 py-1.5">
+                    <EnvelopeRendererFileSelector fields={envelope.fields} className="p-0" />
+                  </div>
+                )}
+
+                <div ref={pdfScrollRef} className="hover-scrollbar min-h-0 flex-1 overflow-y-auto p-3">
                   <EnvelopePdfViewer
                     customPageRenderer={EnvelopeGenericPageRenderer}
-                    scrollParentRef="window"
+                    scrollParentRef={pdfScrollRef}
                     errorMessage={PDF_VIEWER_ERROR_MESSAGES.preview}
                   />
-                </CardContent>
-              </Card>
-            </EnvelopeRenderProvider>
-          </div>
-        ) : (
-          <Card className="relative col-span-12 rounded-xl before:rounded-xl lg:col-span-6 xl:col-span-7" gradient>
-            <CardContent className="p-2">
-              {envelope.status !== DocumentStatus.COMPLETED && (
-                <DocumentReadOnlyFields
-                  fields={mapFieldsWithRecipients(envelope.fields, envelope.recipients)}
-                  documentMeta={envelope.documentMeta || undefined}
-                  showRecipientTooltip={true}
-                  showRecipientColors={true}
-                  recipientIds={envelope.recipients.map((recipient) => recipient.id)}
+                </div>
+              </EnvelopeRenderProvider>
+            ) : (
+              <div ref={pdfScrollRef} className="hover-scrollbar relative min-h-0 flex-1 overflow-y-auto p-3">
+                {envelope.status !== DocumentStatus.COMPLETED && (
+                  <DocumentReadOnlyFields
+                    fields={mapFieldsWithRecipients(envelope.fields, envelope.recipients)}
+                    documentMeta={envelope.documentMeta || undefined}
+                    showRecipientTooltip={true}
+                    showRecipientColors={true}
+                    recipientIds={envelope.recipients.map((recipient) => recipient.id)}
+                  />
+                )}
+
+                <PDFViewerLazy
+                  data={getDocumentDataUrlForPdfViewer({
+                    envelopeId: envelope.id,
+                    envelopeItemId: envelope.envelopeItems[0]?.id,
+                    documentDataId: envelope.envelopeItems[0]?.documentDataId,
+                    version: 'current',
+                    token: undefined,
+                    presignToken: undefined,
+                  })}
+                  key={envelope.envelopeItems[0]?.id}
+                  scrollParentRef={pdfScrollRef}
                 />
-              )}
-
-              <PDFViewerLazy
-                data={getDocumentDataUrlForPdfViewer({
-                  envelopeId: envelope.id,
-                  envelopeItemId: envelope.envelopeItems[0]?.id,
-                  documentDataId: envelope.envelopeItems[0]?.documentDataId,
-                  version: 'current',
-                  token: undefined,
-                  presignToken: undefined,
-                })}
-                key={envelope.envelopeItems[0]?.id}
-                scrollParentRef="window"
-              />
-            </CardContent>
-          </Card>
-        )}
-
-        <div className={cn('col-span-12 lg:col-span-6 xl:col-span-5', isMultiEnvelopeItem && 'mt-20')}>
-          <div className="space-y-6">
-            <section className="flex flex-col rounded-xl border border-border bg-widget pt-6 pb-4">
-              <div className="flex flex-row items-center justify-between px-4">
-                <h3 className="font-semibold text-2xl text-foreground">
-                  {t(FRIENDLY_STATUS_MAP[envelope.status].labelExtended)}
-                </h3>
-
-                <DocumentPageViewDropdown envelope={envelope} />
               </div>
+            )}
+          </div>
 
-              <p className="mt-2 px-4 text-muted-foreground text-sm">
+          <div className="hover-scrollbar flex min-h-0 flex-col gap-3 lg:overflow-y-auto">
+            <CollapsibleCard
+              title={t(FRIENDLY_STATUS_MAP[envelope.status].labelExtended)}
+              testId="document-status-card"
+            >
+              <p className="text-muted-foreground text-xs">
                 {match(envelope.status)
                   .with(DocumentStatus.COMPLETED, () => <Trans>This document has been signed by all recipients</Trans>)
                   .with(DocumentStatus.REJECTED, () => <Trans>This document has been rejected by a recipient</Trans>)
@@ -245,25 +244,23 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
                   .exhaustive()}
               </p>
 
-              <div className="mt-4 border-t px-4 pt-4">
+              <div className="mt-3 border-border/70 border-t pt-3">
                 <DocumentPageViewButton envelope={envelope} />
               </div>
-            </section>
+            </CollapsibleCard>
 
-            {/* Document information section. */}
             <DocumentPageViewInformation envelope={envelope} userId={user.id} />
 
-            {/* Recipients section. */}
             <DocumentPageViewRecipients envelope={envelope} documentRootPath={documentRootPath} />
 
-            {/* Recent activity section. */}
             <DocumentPageViewRecentActivity
               documentId={mapSecondaryIdToDocumentId(envelope.secondaryId)}
               userId={user.id}
+              defaultOpen={false}
             />
           </div>
         </div>
-      </div>
-    </div>
+      </PageWorkspaceBody>
+    </PageWorkspace>
   );
 }

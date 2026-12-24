@@ -8,7 +8,9 @@ import { trpc } from '@bchatsign/trpc/react';
 import type { TFindDocumentsInternalResponse } from '@bchatsign/trpc/server/document-router/find-documents-internal.types';
 import { Avatar, AvatarFallback, AvatarImage } from '@bchatsign/ui/primitives/avatar';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
 import type { RowSelectionState } from '@bchatsign/ui/primitives/data-table';
+import { PageToolbar, PageWorkspace, PageWorkspaceBody } from '@bchatsign/ui/primitives/page-workspace';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import type { DocumentStatus as PrismaDocumentStatus } from '@prisma/client';
@@ -24,8 +26,10 @@ import {
   EnvelopesBulkDownloadDialog,
 } from '~/components/dialogs/envelopes-bulk-download-dialog';
 import { EnvelopesBulkMoveDialog } from '~/components/dialogs/envelopes-bulk-move-dialog';
+import { FolderCreateDialog } from '~/components/dialogs/folder-create-dialog';
 import { DocumentSearch } from '~/components/general/document/document-search';
 import { EnvelopeDropZoneWrapper } from '~/components/general/envelope/envelope-drop-zone-wrapper';
+import { EnvelopeUploadButton } from '~/components/general/envelope/envelope-upload-button';
 import { FolderGrid } from '~/components/general/folder/folder-grid';
 import { DocumentsTable } from '~/components/tables/documents-table';
 import { DocumentsTableEmptyState } from '~/components/tables/documents-table-empty-state';
@@ -178,44 +182,65 @@ export default function DocumentsPage() {
   }, [data?.stats]);
 
   return (
-    <EnvelopeDropZoneWrapper type={EnvelopeType.DOCUMENT}>
-      <div className="mx-auto w-full max-w-screen-xl px-4 md:px-8">
-        <FolderGrid type={FolderType.DOCUMENT} parentId={folderId ?? null} />
+    <EnvelopeDropZoneWrapper type={EnvelopeType.DOCUMENT} className="flex min-h-0 flex-1 flex-col">
+      <PageWorkspace>
+        <PageToolbar
+          leading={
+            <Avatar className="h-7 w-7 border border-border">
+              {team.avatarImageId && <AvatarImage src={formatAvatarUrl(team.avatarImageId)} />}
+              <AvatarFallback className="text-[11px] text-muted-foreground">{team.name.slice(0, 1)}</AvatarFallback>
+            </Avatar>
+          }
+          title={<Trans>Documents</Trans>}
+          subtitle={team.name}
+          actions={
+            <>
+              <div className="w-44 md:w-52">
+                <DocumentSearch />
+              </div>
 
-        <div className="mt-8 flex flex-row items-center">
-          <Avatar className="mr-3 h-12 w-12 border-2 border-white border-solid dark:border-border">
-            {team.avatarImageId && <AvatarImage src={formatAvatarUrl(team.avatarImageId)} />}
-            <AvatarFallback className="text-muted-foreground text-xs">{team.name.slice(0, 1)}</AvatarFallback>
-          </Avatar>
+              <DocumentsTableStatusFilter stats={stats} />
 
-          <h2 className="font-semibold text-4xl">
-            <Trans>Documents</Trans>
-          </h2>
-        </div>
+              {team && <DocumentsTableSenderFilter teamId={team.id} />}
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-4">
-          <div className="w-56">
-            <DocumentSearch />
-          </div>
+              <DocumentsTablePeriodFilter />
 
-          <DocumentsTableStatusFilter stats={stats} />
+              {hasActiveFilters && (
+                <Button variant="ghost" size="sm" className="h-8 px-2 text-muted-foreground" onClick={onResetFilters}>
+                  <Trans>Reset</Trans>
+                  <XIcon className="ml-1 h-3.5 w-3.5" />
+                </Button>
+              )}
 
-          {team && <DocumentsTableSenderFilter teamId={team.id} />}
+              <FolderCreateDialog type={FolderType.DOCUMENT} />
 
-          <DocumentsTablePeriodFilter />
+              <EnvelopeUploadButton type={EnvelopeType.DOCUMENT} folderId={folderId || undefined} />
+            </>
+          }
+        />
 
-          {hasActiveFilters && (
-            <Button variant="ghost" className="px-2 text-muted-foreground lg:px-3" onClick={onResetFilters}>
-              <Trans>Reset</Trans>
-              <XIcon className="ml-1 h-4 w-4" />
-            </Button>
-          )}
-        </div>
+        <PageWorkspaceBody>
+          <FolderGrid
+            type={FolderType.DOCUMENT}
+            parentId={folderId ?? null}
+            collapsible
+            defaultOpen={false}
+            hideTopBar
+            storageKey={`bchatsign-doc-folders-open-${team.id}`}
+          />
 
-        <div className="mt-8">
-          <div>
+          <CollapsibleCard
+            title={<Trans>Documents</Trans>}
+            badge={data ? `${data.count}` : undefined}
+            collapsedSummary={data ? `${data.count}` : undefined}
+            fillWhenOpen
+            contentClassName="p-0"
+            testId="documents-table-card"
+          >
             {data && data.count === 0 ? (
-              <DocumentsTableEmptyState status={findDocumentSearchParams.status ?? ExtendedDocumentStatus.ALL} />
+              <div className="p-6">
+                <DocumentsTableEmptyState status={findDocumentSearchParams.status ?? ExtendedDocumentStatus.ALL} />
+              </div>
             ) : (
               <DocumentsTable
                 data={data}
@@ -228,10 +253,11 @@ export default function DocumentsPage() {
                 enableSelection
                 rowSelection={rowSelection}
                 onRowSelectionChange={setRowSelection}
+                fitContainer
               />
             )}
-          </div>
-        </div>
+          </CollapsibleCard>
+        </PageWorkspaceBody>
 
         {documentToMove && (
           <EnvelopesBulkMoveDialog
@@ -299,7 +325,7 @@ export default function DocumentsPage() {
           onOpenChange={setIsBulkCancelDialogOpen}
           onSuccess={() => setRowSelection({})}
         />
-      </div>
+      </PageWorkspace>
     </EnvelopeDropZoneWrapper>
   );
 }

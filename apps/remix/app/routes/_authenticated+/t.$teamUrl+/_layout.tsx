@@ -91,7 +91,10 @@ export default function Layout() {
   // Note: We use a key to force a re-render if the team context changes.
   // This is required otherwise you would see the wrong page content.
   return (
-    <div key={team.url} className={cn({ 'md:flex md:min-h-0 md:flex-1 md:flex-col': layoutMode === 'settings' })}>
+    <div
+      key={team.url}
+      className={cn('flex min-h-0 flex-1 flex-col', layoutMode === 'settings' && 'md:overflow-hidden')}
+    >
       <TrpcProvider headers={trpcHeaders}>
         <LimitsProvider initialValue={limits} teamId={team.id}>
           <Outlet />

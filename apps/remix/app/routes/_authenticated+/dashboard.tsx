@@ -4,13 +4,23 @@ import { DocumentStatus } from '@bchatsign/prisma/generated/types';
 import { ExtendedDocumentStatus } from '@bchatsign/prisma/types/extended-document-status';
 import { trpc } from '@bchatsign/trpc/react';
 import type { TFindDocumentsInternalResponse } from '@bchatsign/trpc/server/document-router/find-documents-internal.types';
+import { cn } from '@bchatsign/ui/lib/utils';
 import { Button } from '@bchatsign/ui/primitives/button';
+import { CollapsibleCard } from '@bchatsign/ui/primitives/collapsible-card';
+import { PageToolbar, PageWorkspace, PageWorkspaceBody } from '@bchatsign/ui/primitives/page-workspace';
 import { Skeleton } from '@bchatsign/ui/primitives/skeleton';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { motion } from 'framer-motion';
-import { Building2Icon, Clock3Icon, FileTextIcon, LayoutTemplateIcon, MoreVertical, ShieldCheck } from 'lucide-react';
-import { useMemo } from 'react';
+import {
+  ArrowUpRightIcon,
+  Building2Icon,
+  Clock3Icon,
+  FileTextIcon,
+  LayoutTemplateIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { OrganisationInvitations } from '~/components/general/organisations/organisation-invitations';
@@ -21,14 +31,7 @@ export function meta() {
   return appMetaTags(msg`Dashboard`);
 }
 
-const glassCardClass =
-  'relative overflow-hidden rounded-[26px] border border-white/40 bg-white/30 shadow-[0_18px_50px_rgba(15,23,42,0.10)] backdrop-blur-[22px] backdrop-saturate-150';
-
-const fadeUp = {
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.35 },
-};
+type RecentDocumentItem = TFindDocumentsInternalResponse['data'][number];
 
 export default function DashboardPage() {
   const { t: _ } = useLingui();
@@ -36,6 +39,7 @@ export default function DashboardPage() {
   const { user, organisations } = useSession();
   const currentTeam = useOptionalCurrentTeam();
   const params = useParams();
+  const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
 
   const teamId = useMemo(() => {
     if (currentTeam?.id) {
@@ -73,201 +77,263 @@ export default function DashboardPage() {
     },
   );
 
-  const { data: recentDocumentsData } = trpc.document.findDocumentsInternal.useQuery(
-    { perPage: 5, status: ExtendedDocumentStatus.ALL, page: 1, teamId },
+  const { data: recentDocumentsData, isLoading: isLoadingRecent } = trpc.document.findDocumentsInternal.useQuery(
+    { perPage: 12, status: ExtendedDocumentStatus.ALL, page: 1, teamId },
     {
       enabled: teamId !== null && teamId > 0,
       ...SKIP_QUERY_BATCH_META,
     },
   );
 
+  const recentDocuments = recentDocumentsData?.data ?? [];
+
+  const selectedDocument = useMemo(() => {
+    if (!recentDocuments.length) {
+      return null;
+    }
+
+    return recentDocuments.find((doc) => doc.envelopeId === selectedDocId) ?? recentDocuments[0];
+  }, [recentDocuments, selectedDocId]);
+
   const greeting = (() => {
     if (!user?.name) {
       return _(msg`Welcome back`);
     }
+
     const first = user.name.split(' ')[0];
+
     return first ? `${_(msg`Welcome back`)}, ${first}` : _(msg`Welcome back`);
   })();
 
-  return (
-    <div className="mx-auto w-full max-w-screen-2xl px-4 md:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col py-4 md:py-5">
-        <OrganisationInvitations className="mb-3" />
+  const draftCount = isLoading || !stats ? '—' : stats.documents.draft.toLocaleString('pt-BR');
+  const pendingCount = isLoading || !stats ? '—' : stats.documents.pending.toLocaleString('pt-BR');
+  const completedCount = isLoading || !stats ? '—' : stats.documents.completed.toLocaleString('pt-BR');
 
-        {organisations.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-border/80 border-dashed bg-card/40 px-6 py-20 text-center">
+  return (
+    <PageWorkspace>
+      <PageToolbar
+        title={_(msg`Dashboard`)}
+        subtitle={greeting}
+        actions={
+          <>
+            <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 text-xs">
+              <Link to={templatesHref}>
+                <LayoutTemplateIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <Trans>Templates</Trans>
+              </Link>
+            </Button>
+            <Button asChild size="sm" className="h-8 gap-1.5 text-xs">
+              <Link to={documentsHref}>
+                <FileTextIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <Trans>Open documents</Trans>
+              </Link>
+            </Button>
+          </>
+        }
+      />
+
+      <PageWorkspaceBody>
+        <OrganisationInvitations />
+
+        {organisations.length === 0 ? (
+          <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-border/80 border-dashed bg-card px-6 py-16 text-center">
             <div className="icon-tile icon-tile-brand mb-3 h-12 w-12">
               <Building2Icon className="h-5 w-5" strokeWidth={1.75} />
             </div>
-            <div className="flex flex-col items-center gap-0.5">
-              <p className="font-semibold text-base">
-                <Trans>No organisations found</Trans>
-              </p>
-              <p className="max-w-sm text-muted-foreground text-sm">
-                <Trans>Create an organisation to start signing and managing documents.</Trans>
-              </p>
-            </div>
-            <Button asChild className="mt-4 h-9 rounded-lg">
+            <p className="font-display font-semibold text-base">
+              <Trans>No organisations found</Trans>
+            </p>
+            <p className="mt-1 max-w-sm text-muted-foreground text-sm">
+              <Trans>Create an organisation to start signing and managing documents.</Trans>
+            </p>
+            <Button asChild size="sm" className="mt-4">
               <Link to="/settings/organisations?action=add-organisation">
                 <Trans>Create organisation</Trans>
               </Link>
             </Button>
           </div>
-        )}
-
-        {teamId !== null && (
-          <div className="relative overflow-hidden rounded-[34px] border border-white/45 bg-white/22 p-4 shadow-[0_28px_80px_rgba(15,23,42,0.14)] backdrop-blur-[28px] backdrop-saturate-150 md:p-5">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.9),rgba(248,250,252,0.72)_35%,rgba(226,232,240,0.56)_62%,rgba(148,163,184,0.18)_100%)] opacity-60" />
-            <div className="relative z-10">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <p className="text-muted-foreground text-sm">{greeting}.</p>
-                <div className="flex items-center gap-2">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-8 rounded-lg border-border/70 bg-card/60 font-medium text-[12px]"
-                  >
-                    <Link to={templatesHref}>
-                      <LayoutTemplateIcon className="mr-1.5 h-3 w-3" strokeWidth={1.75} />
-                      <Trans>Templates</Trans>
-                    </Link>
-                  </Button>
-                  <Button asChild className="h-8 rounded-lg font-medium text-[12px] shadow-soft-sm">
-                    <Link to={documentsHref}>
-                      <FileTextIcon className="mr-1.5 h-3 w-3" strokeWidth={1.75} />
-                      <Trans>Open documents</Trans>
-                    </Link>
-                  </Button>
+        ) : (
+          teamId !== null && (
+            <>
+              <CollapsibleCard
+                title={<Trans>Status summary</Trans>}
+                collapsedSummary={`${_(msg`Drafts`)}: ${draftCount} • ${_(msg`Pending`)}: ${pendingCount} • ${_(msg`Completed`)}: ${completedCount}`}
+                storageKey="bchatsign-dashboard-kpis-open"
+                testId="dashboard-kpis-card"
+              >
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <StatTile
+                    title={_(msg`Rascunhos`)}
+                    value={draftCount}
+                    tone="neutral"
+                    icon={FileTextIcon}
+                    isLoading={isLoading}
+                  />
+                  <StatTile
+                    title={_(msg`Pendentes`)}
+                    value={pendingCount}
+                    tone="warning"
+                    icon={Clock3Icon}
+                    isLoading={isLoading}
+                  />
+                  <StatTile
+                    title={_(msg`Concluídos`)}
+                    value={completedCount}
+                    tone="success"
+                    icon={ShieldCheckIcon}
+                    isLoading={isLoading}
+                  />
                 </div>
-              </div>
-              <div className="grid grid-cols-1 gap-3 xl:grid-cols-3">
-                <GlassStatCard
-                  title={_(msg`Rascunhos`)}
-                  value={isLoading || !stats ? '—' : stats.documents.draft.toLocaleString('pt-BR')}
-                  accentClass="border-l-slate-400"
-                  iconWrapClass="bg-slate-200/80 text-slate-600"
-                  icon={FileTextIcon}
-                  isLoading={isLoading}
-                />
-                <GlassStatCard
-                  title={_(msg`Pendentes`)}
-                  value={isLoading || !stats ? '—' : stats.documents.pending.toLocaleString('pt-BR')}
-                  accentClass="border-l-amber-500"
-                  iconWrapClass="bg-amber-100/80 text-amber-500"
-                  icon={Clock3Icon}
-                  isLoading={isLoading}
-                />
-                <GlassStatCard
-                  title={_(msg`Concluídos`)}
-                  value={isLoading || !stats ? '—' : stats.documents.completed.toLocaleString('pt-BR')}
-                  accentClass="border-l-green-600"
-                  iconWrapClass="bg-green-100/80 text-green-600"
-                  icon={ShieldCheck}
-                  isLoading={isLoading}
-                />
-              </div>
+              </CollapsibleCard>
 
-              <div className="mt-3">
-                <GlassCard className="p-4">
-                  <div className="mb-4 flex items-center justify-between gap-4">
-                    <h2 className="font-semibold text-slate-900 text-xl tracking-[-0.03em]">
-                      <Trans>Documentos Recentes</Trans>
-                    </h2>
+              <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
+                <CollapsibleCard
+                  title={<Trans>Documentos Recentes</Trans>}
+                  badge={recentDocuments.length > 0 ? `${recentDocuments.length}` : undefined}
+                  collapsedSummary={`${recentDocuments.length} ${_(msg`documents`)}`}
+                  fillWhenOpen
+                  contentClassName="p-0"
+                  headerActions={
                     <Link
                       to={documentsHref}
-                      className="font-semibold text-blue-600 text-sm transition hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/60"
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-primary text-xs transition-colors hover:bg-[hsl(var(--brand-soft))]"
                     >
                       <Trans>Ver todos</Trans>
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
                     </Link>
-                  </div>
-                  <RecentDocumentsTable documents={recentDocumentsData?.data ?? []} documentsHref={documentsHref} />
-                </GlassCard>
+                  }
+                  testId="dashboard-recent-card"
+                >
+                  <RecentDocumentsList
+                    documents={recentDocuments}
+                    documentsHref={documentsHref}
+                    isLoading={isLoadingRecent}
+                    selectedDocId={selectedDocument?.envelopeId ?? null}
+                    onSelectDocument={(id) => setSelectedDocId(id)}
+                  />
+                </CollapsibleCard>
+
+                <div className="flex min-h-0 flex-col gap-3">
+                  <CollapsibleCard
+                    title={<Trans>Quick inspector</Trans>}
+                    collapsedSummary={selectedDocument ? selectedDocument.title : _(msg`No document selected`)}
+                    fillWhenOpen
+                    testId="dashboard-inspector-card"
+                  >
+                    <DocumentQuickInspector document={selectedDocument} documentsHref={documentsHref} />
+                  </CollapsibleCard>
+
+                  <CollapsibleCard
+                    title={<Trans>Workspace tips</Trans>}
+                    defaultOpen={false}
+                    collapsedSummary="⌘K • Drag & drop PDF"
+                    storageKey="bchatsign-dashboard-tips-open"
+                    testId="dashboard-tips-card"
+                  >
+                    <div className="grid grid-cols-1 gap-2 text-muted-foreground text-xs">
+                      <div className="flex items-center justify-between rounded-md border border-border/70 bg-background px-2.5 py-1.5">
+                        <span>
+                          <Trans>Quick search &amp; actions</Trans>
+                        </span>
+                        <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+                      </div>
+                      <div className="rounded-md border border-border/70 bg-background px-2.5 py-1.5">
+                        <Trans>Drop PDF files anywhere on Documents or Templates to start a new envelope.</Trans>
+                      </div>
+                    </div>
+                  </CollapsibleCard>
+                </div>
               </div>
-            </div>
-          </div>
+            </>
+          )
         )}
-      </div>
-    </div>
+      </PageWorkspaceBody>
+    </PageWorkspace>
   );
 }
 
-function GlassCard({ className = '', children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <motion.section {...fadeUp} className={`${glassCardClass} ${className}`}>
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.58),transparent_42%)] opacity-60" />
-      <div className="relative z-10 h-full">{children}</div>
-    </motion.section>
-  );
-}
-
-function GlassStatCard({
+const StatTile = ({
   title,
   value,
-  accentClass,
-  iconWrapClass,
+  tone,
   icon: Icon,
   isLoading,
 }: {
   title: string;
   value: string;
-  accentClass: string;
-  iconWrapClass: string;
+  tone: 'neutral' | 'warning' | 'success';
   icon: typeof FileTextIcon;
   isLoading: boolean;
-}) {
-  return (
-    <GlassCard className={`border-l-[3px] p-3 ${accentClass}`}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${iconWrapClass}`}>
-            <Icon className="h-4 w-4" strokeWidth={2} />
-          </div>
-          <p className="font-medium text-slate-700 text-sm">{title}</p>
-        </div>
-        {isLoading ? (
-          <Skeleton className="h-8 w-20" />
-        ) : (
-          <div className="font-semibold text-4xl text-slate-900 leading-none tracking-[-0.03em]">{value}</div>
-        )}
-      </div>
-    </GlassCard>
-  );
-}
+}) => {
+  const toneClasses = {
+    neutral: {
+      border: 'border-l-border',
+      icon: 'icon-tile-neutral',
+      value: 'text-foreground',
+    },
+    warning: {
+      border: 'border-l-[hsl(var(--warning))]',
+      icon: 'icon-tile-warning',
+      value: 'text-[hsl(var(--warning))]',
+    },
+    success: {
+      border: 'border-l-[hsl(var(--success))]',
+      icon: 'icon-tile-success',
+      value: 'text-[hsl(var(--success))]',
+    },
+  };
 
-function StatusBadge({
-  tone,
-  children,
-}: {
-  tone: 'warning' | 'info' | 'success' | 'danger';
-  children: React.ReactNode;
-}) {
-  const styles = {
-    warning: 'bg-amber-100/90 text-amber-600',
-    info: 'bg-blue-100/90 text-blue-600',
-    success: 'bg-green-100/90 text-green-700',
-    danger: 'bg-red-100/90 text-red-600',
+  const styles = toneClasses[tone];
+
+  return (
+    <div
+      className={cn(
+        'flex items-center justify-between gap-3 rounded-lg border border-border/75 border-l-[3px] bg-background/80 px-3 py-2',
+        styles.border,
+      )}
+    >
+      <div className="flex items-center gap-2.5">
+        <div className={cn('icon-tile h-8 w-8 rounded-lg', styles.icon)}>
+          <Icon className="h-4 w-4" strokeWidth={1.75} />
+        </div>
+        <span className="font-medium text-muted-foreground text-xs">{title}</span>
+      </div>
+
+      {isLoading ? (
+        <Skeleton className="h-6 w-12" />
+      ) : (
+        <span className={cn('font-display font-semibold text-2xl leading-none tabular-nums', styles.value)}>
+          {value}
+        </span>
+      )}
+    </div>
+  );
+};
+
+const StatusPill = ({ status }: { status: DocumentStatus | string }) => {
+  const toneClassMap: Record<string, string> = {
+    [DocumentStatus.DRAFT]: 'status-chip-neutral',
+    [DocumentStatus.PENDING]: 'status-chip-warning',
+    [DocumentStatus.COMPLETED]: 'status-chip-success',
+    [DocumentStatus.REJECTED]: 'bg-[hsl(var(--danger-soft))] text-destructive ring-destructive/20',
+  };
+
+  const labelMap: Record<string, string> = {
+    [DocumentStatus.DRAFT]: 'Rascunho',
+    [DocumentStatus.PENDING]: 'Pendente',
+    [DocumentStatus.COMPLETED]: 'Concluído',
+    [DocumentStatus.REJECTED]: 'Rejeitado',
   };
 
   return (
-    <span className={`inline-flex rounded-full px-3 py-1 font-semibold text-xs ${styles[tone]}`}>• {children}</span>
+    <span className={cn('status-chip whitespace-nowrap', toneClassMap[status] ?? 'status-chip-info')}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      {labelMap[status] ?? status}
+    </span>
   );
-}
-
-const statusToneMap: Record<string, 'warning' | 'info' | 'success' | 'danger'> = {
-  [DocumentStatus.DRAFT]: 'warning',
-  [DocumentStatus.PENDING]: 'info',
-  [DocumentStatus.COMPLETED]: 'success',
-  [DocumentStatus.REJECTED]: 'danger',
 };
 
-const statusLabelMap: Record<string, string> = {
-  [DocumentStatus.DRAFT]: 'Rascunho',
-  [DocumentStatus.PENDING]: 'Pendente',
-  [DocumentStatus.COMPLETED]: 'Concluído',
-  [DocumentStatus.REJECTED]: 'Rejeitado',
-};
-
-function formatDocumentDate(date: Date | string) {
+const formatDocumentDate = (date: Date | string) => {
   const d = new Date(date);
   const now = new Date();
   const diff = now.getTime() - d.getTime();
@@ -282,18 +348,24 @@ function formatDocumentDate(date: Date | string) {
   }
 
   return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-}
+};
 
-function RecentDocumentsTable({
+const RecentDocumentsList = ({
   documents,
   documentsHref,
+  isLoading,
+  selectedDocId,
+  onSelectDocument,
 }: {
-  documents: TFindDocumentsInternalResponse['data'];
+  documents: RecentDocumentItem[];
   documentsHref: string;
-}) {
+  isLoading: boolean;
+  selectedDocId: string | null;
+  onSelectDocument: (envelopeId: string) => void;
+}) => {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-slate-200/70 bg-white/25">
-      <div className="grid grid-cols-[minmax(0,1.9fr)_110px_95px_48px] gap-3 border-slate-200/70 border-b px-5 py-3 font-semibold text-[11px] text-slate-500 uppercase tracking-[0.12em]">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="grid shrink-0 grid-cols-[minmax(0,1.8fr)_110px_108px_44px] items-center gap-3 border-border/70 border-b bg-muted/40 px-3 py-2 font-semibold text-[11px] text-muted-foreground uppercase tracking-wider">
         <div>
           <Trans>Nome do documento</Trans>
         </div>
@@ -303,48 +375,151 @@ function RecentDocumentsTable({
         <div>
           <Trans>Data</Trans>
         </div>
-        <div className="text-center">
-          <Trans>Ações</Trans>
+        <div className="text-right">
+          <Trans>Abrir</Trans>
         </div>
       </div>
-      <div>
-        {documents.length === 0 ? (
-          <div className="px-5 py-6 text-center text-slate-500 text-sm">
+
+      <div className="hover-scrollbar min-h-0 flex-1 overflow-y-auto divide-y divide-border/60">
+        {isLoading ? (
+          Array.from({ length: 5 }).map((_, index) => (
+            <div
+              key={index}
+              className="grid grid-cols-[minmax(0,1.8fr)_110px_108px_44px] items-center gap-3 px-3 py-2.5"
+            >
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-5 w-20 rounded-full" />
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="ml-auto h-6 w-6 rounded" />
+            </div>
+          ))
+        ) : documents.length === 0 ? (
+          <div className="flex h-full min-h-36 items-center justify-center px-4 py-8 text-center text-muted-foreground text-sm">
             <Trans>Nenhum documento encontrado</Trans>
           </div>
         ) : (
-          documents.map((doc, index) => (
-            <div
-              key={doc.id}
-              className={`grid grid-cols-[minmax(0,1.9fr)_110px_95px_48px] items-center gap-3 px-5 py-3 ${
-                index !== documents.length - 1 ? 'border-slate-200/60 border-b' : ''
-              }`}
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-100/85 text-blue-600">
-                  <FileTextIcon className="h-4 w-4" strokeWidth={2} />
+          documents.map((doc) => {
+            const isSelected = doc.envelopeId === selectedDocId;
+
+            return (
+              <div
+                key={doc.envelopeId}
+                onClick={() => onSelectDocument(doc.envelopeId)}
+                className={cn(
+                  'grid cursor-pointer grid-cols-[minmax(0,1.8fr)_110px_108px_44px] items-center gap-3 px-3 py-2 transition-colors hover:bg-muted/50',
+                  isSelected && 'bg-[hsl(var(--brand-soft)/0.55)]',
+                )}
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="icon-tile icon-tile-info h-7 w-7 shrink-0 rounded-md">
+                    <FileTextIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </div>
+                  <span className="truncate font-medium text-[13px] text-foreground">{doc.title}</span>
                 </div>
-                <span className="truncate font-medium text-slate-800 text-sm">{doc.title}</span>
+
+                <div>
+                  <StatusPill status={doc.status} />
+                </div>
+
+                <div className="font-mono text-muted-foreground text-xs tabular-nums">
+                  {formatDocumentDate(doc.createdAt)}
+                </div>
+
+                <div className="flex justify-end">
+                  <Link
+                    to={`${documentsHref}/${doc.envelopeId}`}
+                    aria-label={`Abrir ${doc.title}`}
+                    onClick={(event) => event.stopPropagation()}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-primary"
+                  >
+                    <ArrowUpRightIcon className="h-4 w-4" strokeWidth={1.75} />
+                  </Link>
+                </div>
               </div>
-              <div>
-                <StatusBadge tone={statusToneMap[doc.status] ?? 'info'}>
-                  {statusLabelMap[doc.status] ?? doc.status}
-                </StatusBadge>
-              </div>
-              <div className="text-slate-500 text-sm">{formatDocumentDate(doc.createdAt)}</div>
-              <div className="flex justify-center">
-                <Link
-                  to={`${documentsHref}/${doc.id}`}
-                  aria-label={`Abrir ${doc.title}`}
-                  className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white/45 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/60"
-                >
-                  <MoreVertical className="h-4 w-4" strokeWidth={2} />
-                </Link>
-              </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>
   );
-}
+};
+
+const DocumentQuickInspector = ({
+  document,
+  documentsHref,
+}: {
+  document: RecentDocumentItem | null;
+  documentsHref: string;
+}) => {
+  if (!document) {
+    return (
+      <div className="flex h-full min-h-32 flex-col items-center justify-center gap-1.5 text-center text-muted-foreground text-xs">
+        <FileTextIcon className="h-5 w-5 opacity-60" />
+        <Trans>Select a document to preview its summary.</Trans>
+      </div>
+    );
+  }
+
+  const signedCount = document.recipients.filter((recipient) => recipient.signingStatus === 'SIGNED').length;
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="space-y-1">
+        <p className="line-clamp-2 font-display font-semibold text-foreground text-sm leading-snug">{document.title}</p>
+        <div className="flex items-center gap-2">
+          <StatusPill status={document.status} />
+          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+            {formatDocumentDate(document.createdAt)}
+          </span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-lg border border-border/70 bg-background px-2.5 py-2">
+          <p className="text-[10.5px] text-muted-foreground">
+            <Trans>Recipients</Trans>
+          </p>
+          <p className="mt-0.5 flex items-center gap-1 font-mono font-semibold text-foreground text-xs tabular-nums">
+            <UsersIcon className="h-3.5 w-3.5 text-muted-foreground" />
+            {signedCount}/{document.recipients.length}
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-border/70 bg-background px-2.5 py-2">
+          <p className="text-[10.5px] text-muted-foreground">
+            <Trans>Sender</Trans>
+          </p>
+          <p className="mt-0.5 truncate font-medium text-foreground text-xs">
+            {document.user.name ?? document.user.email}
+          </p>
+        </div>
+      </div>
+
+      <div className="hover-scrollbar min-h-0 flex-1 space-y-1.5 overflow-y-auto">
+        {document.recipients.map((recipient) => (
+          <div
+            key={recipient.id}
+            className="flex items-center justify-between gap-2 rounded-md border border-border/60 bg-background/70 px-2.5 py-1.5 text-xs"
+          >
+            <span className="truncate font-medium text-foreground">{recipient.name || recipient.email}</span>
+            <span
+              className={cn(
+                'shrink-0 font-mono text-[10.5px] font-medium',
+                recipient.signingStatus === 'SIGNED' ? 'text-[hsl(var(--success))]' : 'text-muted-foreground',
+              )}
+            >
+              {recipient.signingStatus === 'SIGNED' ? <Trans>Signed</Trans> : <Trans>Pending</Trans>}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <Button asChild size="sm" className="mt-auto w-full gap-1.5">
+        <Link to={`${documentsHref}/${document.envelopeId}`}>
+          <Trans>Open document</Trans>
+          <ArrowUpRightIcon className="h-3.5 w-3.5" />
+        </Link>
+      </Button>
+    </div>
+  );
+};

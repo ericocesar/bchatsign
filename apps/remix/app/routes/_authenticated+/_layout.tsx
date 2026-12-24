@@ -118,23 +118,20 @@ export default function Layout({ loaderData, params, matches }: Route.ComponentP
         {banner && !hideHeader && <AppBanner banner={banner} />}
 
         {!hideHeader ? (
-          <div
-            className={cn('flex min-h-screen w-full flex-col', {
-              'md:h-dvh md:overflow-hidden': layoutMode === 'settings',
-            })}
-          >
-            <Header teamUrl={fallbackTeamUrl} fullWidth={layoutMode === 'settings'} />
+          <div className="flex min-h-dvh w-full flex-col md:h-dvh md:overflow-hidden">
+            <Header teamUrl={fallbackTeamUrl} fullWidth />
 
             <main
-              className={cn('flex-1 pb-10 md:pb-16', {
-                'md:flex md:min-h-0 md:flex-1 md:flex-col': layoutMode === 'settings',
-              })}
+              className={cn(
+                'hover-scrollbar flex min-h-0 flex-1 flex-col',
+                layoutMode === 'settings' ? 'md:overflow-hidden' : 'overflow-y-auto',
+              )}
             >
               <Outlet />
             </main>
           </div>
         ) : (
-          <main>
+          <main className="h-dvh w-full overflow-hidden">
             <Outlet />
           </main>
         )}

@@ -519,7 +519,12 @@ export const EnvelopeEditor = () => {
         </div>
 
         {/* Main Content - Changes based on current step */}
-        <div className="flex-1 overflow-y-auto">
+        <div
+          className={cn(
+            'hover-scrollbar flex min-h-0 flex-1 flex-col',
+            pageToRender === 'upload' ? 'overflow-hidden' : 'overflow-y-auto',
+          )}
+        >
           {match({
             pageToRender,
             allowUploadAndRecipientStep,
