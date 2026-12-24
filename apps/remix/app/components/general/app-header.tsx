@@ -151,7 +151,7 @@ export const Header = ({ teamUrl, className, fullWidth = false, ...props }: Head
         <div className="ml-auto flex items-center gap-1">
           <Link
             to="/inbox"
-            aria-label="Inbox"
+            aria-label="Caixa de entrada"
             className={cn(
               'relative hidden h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground md:inline-flex',
               pathname === '/inbox' && 'bg-[hsl(var(--brand-soft))] text-[hsl(var(--primary))]',
@@ -182,7 +182,7 @@ export const Header = ({ teamUrl, className, fullWidth = false, ...props }: Head
 
           <button
             type="button"
-            aria-label="Sign out"
+            aria-label="Sair"
             className="hidden h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground md:inline-flex"
             onClick={() => void authClient.signOut()}
           >

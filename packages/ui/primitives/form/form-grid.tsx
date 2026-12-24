@@ -35,7 +35,7 @@ export const FieldLabelWithTooltip = ({ label, tooltip, className }: FieldLabelW
         <TooltipTrigger asChild>
           <button
             type="button"
-            aria-label="More information"
+            aria-label="Mais informações"
             className="inline-flex cursor-help text-muted-foreground transition-colors hover:text-foreground"
             onClick={(event) => event.preventDefault()}
           >

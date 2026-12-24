@@ -226,7 +226,7 @@ export default function DashboardPage() {
                   <CollapsibleCard
                     title={<Trans>Workspace tips</Trans>}
                     defaultOpen={false}
-                    collapsedSummary="⌘K • Drag & drop PDF"
+                    collapsedSummary="⌘K • Arrastar PDF"
                     storageKey="bchatsign-dashboard-tips-open"
                     testId="dashboard-tips-card"
                   >

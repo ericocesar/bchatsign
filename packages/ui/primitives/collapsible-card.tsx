@@ -141,7 +141,7 @@ export const CollapsibleCard = ({
               variant="ghost"
               size="sm"
               className="h-7 w-7 shrink-0 rounded-md border border-border/70 bg-background/80 p-0 text-muted-foreground transition-colors hover:border-primary/40 hover:bg-[hsl(var(--brand-soft))] hover:text-primary"
-              aria-label={toggleLabel ?? (isOpen ? 'Collapse section' : 'Expand section')}
+              aria-label={toggleLabel ?? (isOpen ? 'Recolher seção' : 'Expandir seção')}
               aria-expanded={isOpen}
               data-testid={testId ? `${testId}-toggle` : undefined}
             >

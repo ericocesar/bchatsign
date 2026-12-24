@@ -1253,6 +1253,10 @@ msgstr "Um e-mail de verificação será enviado para o e-mail fornecido."
 msgid "About uploaded file naming"
 msgstr "Sobre a nomenclatura do arquivo enviado"
 
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Abrir"
+msgstr "Abrir"
+
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 #: packages/email/templates/confirm-team-email.tsx
@@ -1360,10 +1364,6 @@ msgstr ""
 msgid "Acknowledgment"
 msgstr "Reconhecimento"
 
-#: apps/remix/app/routes/_authenticated+/dashboard.tsx
-msgid "Ações"
-msgstr ""
-
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
@@ -1408,11 +1408,11 @@ msgstr "Ações"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Activated"
-msgstr ""
+msgstr "Ativado"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Activated at"
-msgstr ""
+msgstr "Ativado em"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
@@ -1438,15 +1438,15 @@ msgstr "Sessões ativas"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Active Sessions"
-msgstr ""
+msgstr "Sessões ativas"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Active signing certificate has EXPIRED"
-msgstr ""
+msgstr "O certificado de assinatura ativo EXPIROU"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Active signing certificate is not yet valid"
-msgstr ""
+msgstr "O certificado de assinatura ativo ainda não é válido"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Active Subscriptions"
@@ -1645,11 +1645,11 @@ msgstr "Adicionar Destinatários"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
 msgid "Add recipients to your document"
-msgstr ""
+msgstr "Adicione destinatários ao seu documento"
 
 #: packages/ui/primitives/signature-pad/signature-pad-dialog.tsx
 msgid "Add signature"
-msgstr ""
+msgstr "Adicionar assinatura"
 
 #: apps/remix/app/components/embed/authoring/configure-document-recipients.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
@@ -1738,7 +1738,7 @@ msgstr "Apenas administradores"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Advanced — Custom CSS"
-msgstr ""
+msgstr "Avançado — CSS personalizado"
 
 #: packages/ui/primitives/document-flow/add-settings.tsx
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
@@ -1772,7 +1772,7 @@ msgstr ""
 #: apps/remix/app/components/dialogs/document-preferences-reset-dialog.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "AI features"
-msgstr ""
+msgstr "Recursos de IA"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "AI Features"
@@ -1791,7 +1791,7 @@ msgstr "Todos"
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "All claims"
-msgstr ""
+msgstr "Todos os planos"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "All documents"
@@ -1823,7 +1823,7 @@ msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
 msgid "all organisations (global default)"
-msgstr ""
+msgstr "todas as organizações (padrão global)"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "All recipients have signed. The document is being processed and you will receive an email copy shortly."
@@ -1836,7 +1836,7 @@ msgstr "Todos os destinatários serão notificados"
 
 #: apps/remix/app/components/general/app-nav-mobile.tsx
 msgid "All rights reserved."
-msgstr ""
+msgstr "Todos os direitos reservados."
 
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "All signatures have been voided."
@@ -1848,7 +1848,7 @@ msgstr "Todos os links de assinatura foram copiados para sua área de transferê
 
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 msgid "All Statuses"
-msgstr ""
+msgstr "Todos os status"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "All templates"
@@ -1869,7 +1869,7 @@ msgstr "Permitir que os destinatários do documento respondam diretamente a este
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Allow Personal Organisations"
-msgstr ""
+msgstr "Permitir organizações pessoais"
 
 #: apps/remix/app/components/embed/authoring/configure-document-recipients.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
@@ -2606,7 +2606,7 @@ msgstr "Voltar ao início"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Background"
-msgstr ""
+msgstr "Fundo"
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "Background Color"
@@ -2636,11 +2636,11 @@ msgstr "Banner Atualizado"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Base background colour."
-msgstr ""
+msgstr "Cor de fundo base."
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Base text colour."
-msgstr ""
+msgstr "Cor de texto base."
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgid "BchatSign License"
@@ -2678,7 +2678,7 @@ msgstr "Preto"
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Block signups from additional email domains on top of the bundled disposable email list. Subdomains are matched automatically (e.g. blocking \"bad.com\" also blocks \"foo.bad.com\")."
-msgstr ""
+msgstr "Bloqueia cadastros de domínios de e-mail adicionais além da lista padrão de e-mails descartáveis. Subdomínios são correspondidos automaticamente (ex.: bloquear \"bad.com\" também bloqueia \"foo.bad.com\")."
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Blocked"
@@ -2686,7 +2686,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Blocked Domains"
-msgstr ""
+msgstr "Domínios bloqueados"
 
 #: packages/ui/primitives/signature-pad/signature-pad-color-picker.tsx
 msgid "Blue"
@@ -2694,7 +2694,7 @@ msgstr "Azul"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Border"
-msgstr ""
+msgstr "Borda"
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
 msgid "Border color"
@@ -2710,11 +2710,11 @@ msgstr "Raio da borda"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Border Radius"
-msgstr ""
+msgstr "Raio da borda"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Border radius size in REM units (e.g. 0.5rem)."
-msgstr ""
+msgstr "Tamanho do arredondamento das bordas em unidades REM (ex.: 0.5rem)."
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -2727,7 +2727,7 @@ msgstr "Cor de destaque da marca"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Brand Colours"
-msgstr ""
+msgstr "Cores da marca"
 
 #: apps/remix/app/components/dialogs/branding-preferences-reset-dialog.tsx
 msgid "Brand colours, including background, foreground, primary, and border colours"
@@ -2755,15 +2755,20 @@ msgstr "Site da marca e detalhes da marca"
 msgid "Branding"
 msgstr "Marca"
 
+#: apps/remix/app/components/forms/branding-preferences-form.tsx
+msgid "Branding & Identity"
+msgstr "Marca e identidade"
+
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Branding company details"
-msgstr ""
+msgstr "Detalhes da empresa da marca"
 
 #: apps/remix/app/components/dialogs/branding-preferences-reset-dialog.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Branding logo"
-msgstr ""
+msgstr "Logo da marca"
 
+#: apps/remix/app/components/forms/branding-preferences-form.tsx
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Branding Logo"
 msgstr "Logo da Marca"
@@ -2788,7 +2793,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Branding URL"
-msgstr ""
+msgstr "URL da marca"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 #: apps/remix/app/components/tables/document-logs-table.tsx
@@ -3058,6 +3063,10 @@ msgstr "Centro"
 msgid "Certificado"
 msgstr ""
 
+#: apps/remix/app/components/forms/certificate-preferences-form.tsx
+msgid "Certificate & Audit Preferences"
+msgstr "Preferências de certificado e auditoria"
+
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Certificate chain"
 msgstr ""
@@ -3322,7 +3331,7 @@ msgstr "Cor"
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Comma-separated list of email domains to block from signing up."
-msgstr ""
+msgstr "Lista de domínios de e-mail separados por vírgula para bloquear no cadastro."
 
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 msgid "Communication"
@@ -3378,6 +3387,7 @@ msgstr "Preencha os campos para os seguintes signatários."
 #: apps/remix/app/components/tables/admin-document-jobs-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipients-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: packages/email/template-components/template-document-completed.tsx
 #: packages/email/template-components/template-document-recipient-signed.tsx
 #: packages/email/template-components/template-document-self-signed.tsx
@@ -3414,7 +3424,7 @@ msgstr "Taxa de conclusão"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Concluídos"
-msgstr ""
+msgstr "Concluídos"
 
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
@@ -3662,11 +3672,11 @@ msgstr "Continuar com SSO"
 
 #: apps/remix/app/components/forms/reminder-preferences-form.tsx
 msgid "Controls how long recipients have to complete signing before the document expires. After expiration, recipients can no longer sign the document."
-msgstr ""
+msgstr "Controla quanto tempo os destinatários têm para concluir a assinatura antes que o documento expire. Após a expiração, os destinatários não poderão mais assinar."
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "Controls the default email settings when new documents or templates are created. Updating these settings will not affect existing documents or templates."
-msgstr ""
+msgstr "Controla as configurações padrão de e-mail ao criar novos documentos ou modelos. Alterar essas configurações não afeta documentos ou modelos existentes."
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Controls the default language of an uploaded document. This will be used as the language in email communications with the recipients."
@@ -3683,7 +3693,7 @@ msgstr "Controla o idioma do documento, incluindo o idioma a ser usado para noti
 
 #: apps/remix/app/components/forms/reminder-preferences-form.tsx
 msgid "Controls when and how often reminder emails are sent to recipients who have not yet completed signing."
-msgstr ""
+msgstr "Controla quando e com que frequência os e-mails de lembrete são enviados aos destinatários que ainda não assinaram."
 
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 msgid "Controls whether the audit logs will be included in the document when it is downloaded. The audit logs can still be downloaded from the logs page separately."
@@ -4126,7 +4136,7 @@ msgstr "CSS personalizado"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Custom CSS is sanitised on save. Layout-breaking properties, remote URLs, and pseudo-elements are stripped automatically. Any rules dropped during sanitisation will be shown after you save."
-msgstr ""
+msgstr "O CSS personalizado é higienizado ao salvar. Propriedades que quebram o layout, URLs remotas e pseudoelementos são removidos automaticamente. Quaisquer regras removidas serão exibidas após salvar."
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Custom CSS must be less than 10,000 characters"
@@ -4162,15 +4172,16 @@ msgstr "Intervalo personalizado…"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Customise the colours used on your signing pages."
-msgstr ""
+msgstr "Personalize as cores usadas nas suas páginas de assinatura."
 
 #: apps/remix/app/components/general/analytics/analytics-documents-over-time-card.tsx
 msgid "Daily"
 msgstr "Diário"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.general.tsx
 msgid "Danger Zone"
-msgstr ""
+msgstr "Zona de perigo"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Dark Mode"
@@ -4178,6 +4189,7 @@ msgstr "Modo Escuro"
 
 #: apps/remix/app/components/general/app-header.tsx
 #: apps/remix/app/components/general/app-sidebar.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Dashboard"
 msgstr "Painel"
@@ -4188,7 +4200,7 @@ msgstr "Tracejada"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Data"
-msgstr ""
+msgstr "Data"
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-date-field.tsx
@@ -4208,7 +4220,7 @@ msgstr "Data de criação"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Date format"
-msgstr ""
+msgstr "Formato de data"
 
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -4245,7 +4257,7 @@ msgstr "Padrão (remetente do sistema)"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Default border colour."
-msgstr ""
+msgstr "Cor padrão das bordas."
 
 #: apps/remix/app/components/dialogs/document-preferences-reset-dialog.tsx
 msgid "Default date format"
@@ -4276,12 +4288,14 @@ msgid "Default Email"
 msgstr "E-mail Padrão"
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
+#: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "Default Email Settings"
 msgstr "Configurações de E-mail Padrão"
 
 #: apps/remix/app/components/forms/reminder-preferences-form.tsx
+#: apps/remix/app/components/forms/reminder-preferences-form.tsx
 msgid "Default Envelope Expiration"
-msgstr ""
+msgstr "Expiração padrão do envelope"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Default file"
@@ -4296,8 +4310,9 @@ msgid "Default recipients"
 msgstr "Destinatários padrão"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
+#: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Default Recipients"
-msgstr ""
+msgstr "Destinatários padrão"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Default settings applied to this organisation."
@@ -4316,8 +4331,9 @@ msgid "Default Signature Settings"
 msgstr "Configurações de Assinatura Padrão"
 
 #: apps/remix/app/components/forms/reminder-preferences-form.tsx
+#: apps/remix/app/components/forms/reminder-preferences-form.tsx
 msgid "Default Signing Reminders"
-msgstr ""
+msgstr "Lembretes padrão de assinatura"
 
 #: apps/remix/app/components/dialogs/document-preferences-reset-dialog.tsx
 msgid "Default time zone"
@@ -4341,11 +4357,11 @@ msgstr "Valor Padrão"
 #: apps/remix/app/components/dialogs/document-preferences-reset-dialog.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Delegate document ownership"
-msgstr ""
+msgstr "Delegar propriedade de documento"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Delegate Document Ownership"
-msgstr ""
+msgstr "Delegar propriedade de documento"
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "delete"
@@ -4467,6 +4483,7 @@ msgstr "Excluir Pasta"
 
 #: apps/remix/app/components/dialogs/admin-organisation-delete-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.general.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.general.tsx
 msgid "Delete organisation"
 msgstr "Excluir organização"
@@ -4703,7 +4720,10 @@ msgid "Disable Two Factor Authentication before deleting your account."
 msgstr "Desative a Autenticação de Dois Fatores antes de excluir sua conta."
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
+#: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
+#: apps/remix/app/components/general/admin-site-banner-section.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 msgid "Disabled"
@@ -4970,7 +4990,7 @@ msgstr "O documento está usando inserção de campo legada"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Document language"
-msgstr ""
+msgstr "Idioma do documento"
 
 #: apps/remix/app/components/tables/templates-table.tsx
 msgid "Document Limit Exceeded!"
@@ -5100,7 +5120,7 @@ msgstr "Distribuição de status dos documentos"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Document timezone"
-msgstr ""
+msgstr "Fuso horário do documento"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.logs.tsx
 msgid "Document title"
@@ -5183,7 +5203,11 @@ msgstr "Documentação"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Documentos Recentes"
-msgstr ""
+msgstr "Documentos Recentes"
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "documents"
+msgstr "documentos"
 
 #: apps/remix/app/components/brand-hero.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -5201,6 +5225,7 @@ msgstr ""
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
@@ -5301,7 +5326,7 @@ msgstr "Documentos Visualizados"
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Documents where all recipients have signed but the document has not been sealed. Documents stuck for more than 6 hours are no longer retried by the sweep job."
-msgstr ""
+msgstr "Documentos em que todos os destinatários assinaram, mas o documento ainda não foi selado. Documentos parados por mais de 6 horas deixam de ser reprocessados automaticamente."
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "Documents, emails and api values may not be accurate since they record the amount of times the action was attempted. Meaning these values may go over the actual quota, get rejected, and will still be recorded."
@@ -5427,6 +5452,10 @@ msgstr "Rascunho de documentos"
 msgid "Drafted Documents"
 msgstr "Documentos em Rascunho"
 
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Drafts"
+msgstr "Rascunhos"
+
 #: packages/ui/primitives/document-dropzone.tsx
 msgid "Drag & drop your document here."
 msgstr ""
@@ -5447,11 +5476,15 @@ msgstr "Desenhar"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Draw signature"
-msgstr ""
+msgstr "Assinatura desenhada"
 
 #: packages/ui/primitives/signature-pad/signature-pad-dialog.tsx
 msgid "Draw, type, or upload your signature."
 msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Drop PDF files anywhere on Documents or Templates to start a new envelope."
+msgstr "Arraste arquivos PDF para qualquer lugar em Documentos ou Modelos para iniciar um novo envelope."
 
 #: apps/remix/app/components/dialogs/envelope-item-edit-dialog.tsx
 msgid "Drop PDF here or click to select"
@@ -5669,11 +5702,11 @@ msgstr "E-mail já está em uso"
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Email Blocklist"
-msgstr ""
+msgstr "Lista de bloqueio de e-mail"
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Email Blocklist Updated"
-msgstr ""
+msgstr "Lista de bloqueio de e-mail atualizada"
 
 #: apps/remix/app/routes/_unauthenticated+/verify-email.$token.tsx
 msgid "Email Confirmed!"
@@ -5689,7 +5722,7 @@ msgstr "A distribuição de e-mails precisa estar ativada na aba de configuraç�
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Email document settings"
-msgstr ""
+msgstr "Configurações de e-mail do documento"
 
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "Email Domain"
@@ -5753,7 +5786,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Email reply-to"
-msgstr ""
+msgstr "Responder para (e-mail)"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgctxt "Audit log format"
@@ -5933,14 +5966,17 @@ msgstr "Ativar portal SSO"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Enable team API tokens to delegate document ownership to another team member."
-msgstr ""
+msgstr "Permitir que tokens de API da equipe deleguem a propriedade de documentos para outro membro da equipe."
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
+#: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
+#: apps/remix/app/components/general/admin-site-banner-section.tsx
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks.$id._index.tsx
 #: packages/ui/components/document/reminder-settings-picker.tsx
@@ -6358,7 +6394,7 @@ msgstr ""
 #. placeholder {0}: recipient.expiresAt ? i18n.date(recipient.expiresAt, DateTime.DATETIME_MED) : 'N/A'
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 msgid "Expires {0}"
-msgstr ""
+msgstr "Expira em {0}"
 
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Expires in"
@@ -6497,7 +6533,7 @@ msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Failed to trigger seal"
-msgstr ""
+msgstr "Falha ao iniciar selagem"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Failed to unlink account"
@@ -6674,7 +6710,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Focus ring colour."
-msgstr ""
+msgstr "Cor do anel de foco."
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "Folder"
@@ -6710,6 +6746,7 @@ msgstr "Configurações da pasta"
 msgid "Folder updated successfully"
 msgstr "Pasta atualizada com sucesso"
 
+#: apps/remix/app/components/general/folder/folder-grid.tsx
 #: apps/remix/app/components/general/folder/folder-grid.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.folders._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.folders._index.tsx
@@ -6749,7 +6786,7 @@ msgstr "Por exemplo, se a reivindicação tiver um novo sinalizador \"FLAG_1\" d
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Foreground"
-msgstr ""
+msgstr "Texto principal"
 
 #: apps/remix/app/routes/_unauthenticated+/check-email.tsx
 msgid "Forgot password"
@@ -6881,6 +6918,10 @@ msgstr "Global"
 msgid "Global (Database)"
 msgstr ""
 
+#: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
+msgid "Global Digital Certificate"
+msgstr "Certificado digital global"
+
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "Global recipient action authentication"
 msgstr "Autenticação de ação de destinatário global"
@@ -6888,6 +6929,10 @@ msgstr "Autenticação de ação de destinatário global"
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Global sealing certificate"
 msgstr ""
+
+#: apps/remix/app/components/general/admin-global-settings-section.tsx
+msgid "Global settings"
+msgstr "Configurações globais"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -6940,15 +6985,15 @@ msgstr "Ir para o documento"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "Go to first page"
-msgstr ""
+msgstr "Ir para a primeira página"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "Go to last page"
-msgstr ""
+msgstr "Ir para a última página"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "Go to next page"
-msgstr ""
+msgstr "Ir para a próxima página"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Go to owner"
@@ -6956,7 +7001,7 @@ msgstr "Ir para o proprietário"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "Go to previous page"
-msgstr ""
+msgstr "Ir para a página anterior"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "Go to team"
@@ -7258,10 +7303,6 @@ msgstr "Identificando campos de entrada"
 msgid "Identifying recipients"
 msgstr "Identificando destinatários"
 
-#: apps/remix/app/components/forms/email-preferences-form.tsx
-msgid "If a custom message has been provided while configuring the document, it replaces the default body text, but the heading still follows this setting."
-msgstr "Se uma mensagem personalizada tiver sido fornecida ao configurar o documento, ela substitui o texto padrão do corpo, mas o cabeçalho ainda segue esta configuração."
-
 #: packages/email/templates/reset-password.tsx
 msgid "If this was you, no action is needed. If it wasn't, reset your password immediately and <0>contact us</0>."
 msgstr "Se foi você, nenhuma ação é necessária. Se não foi, redefina sua senha imediatamente e <0>entre em contato conosco</0>."
@@ -7346,12 +7387,13 @@ msgid "Inbox"
 msgstr "Caixa de entrada"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
+#: apps/remix/app/routes/_authenticated+/inbox.tsx
 msgid "Inbox documents"
 msgstr "Documentos da caixa de entrada"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Include audit log"
-msgstr ""
+msgstr "Incluir trilha de auditoria"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Include contents"
@@ -7373,7 +7415,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Include sender details"
-msgstr ""
+msgstr "Incluir detalhes do remetente"
 
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "Include Sender Details"
@@ -7381,7 +7423,7 @@ msgstr "Incluir Detalhes do Remetente"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Include signing certificate"
-msgstr ""
+msgstr "Incluir certificado de assinatura"
 
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 msgid "Include the Audit Logs in the Document"
@@ -7442,7 +7484,7 @@ msgstr "Herdar membros da organização"
 #: apps/remix/app/components/forms/inheritable-field.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Inherited"
-msgstr ""
+msgstr "Herdado"
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Inherited global (Database)"
@@ -7780,7 +7822,7 @@ msgstr "Última Tentativa"
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Last Signed"
-msgstr ""
+msgstr "Última assinatura"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.logs.tsx
@@ -8138,7 +8180,7 @@ msgstr "Gerencie a assinatura de link direto para este modelo"
 
 #: apps/remix/app/routes/_authenticated+/admin+/signing-certificate.tsx
 msgid "Manage the global digital certificate used to seal completed PDF documents."
-msgstr ""
+msgstr "Gerencie o certificado digital global usado para selar documentos PDF concluídos."
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.groups.tsx
 msgid "Manage the groups assigned to this team."
@@ -8225,6 +8267,10 @@ msgstr "MAU (teve documento concluído)"
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "MAU (signed in)"
 msgstr "MAU (entrou)"
+
+#: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
+msgid "MAU & Signer conversion"
+msgstr "MAU e conversão de signatários"
 
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -8535,7 +8581,7 @@ msgstr "Precisa visualizar"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Nenhum documento encontrado"
-msgstr ""
+msgstr "Nenhum documento encontrado"
 
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table.tsx
@@ -8641,6 +8687,7 @@ msgid "No document found"
 msgstr "Nenhum documento encontrado"
 
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "No document selected"
 msgstr "Nenhum documento selecionado"
 
@@ -8693,6 +8740,10 @@ msgstr "Nenhum tipo de campo corresponde a esta descrição."
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 msgid "No fields were detected in your document."
 msgstr "Nenhum campo foi detectado em seu documento."
+
+#: apps/remix/app/components/general/folder/folder-grid.tsx
+msgid "No folders created yet."
+msgstr "Nenhuma pasta criada ainda."
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "No folders found"
@@ -8751,7 +8802,7 @@ msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 msgid "No organisation templates are shared with your team yet."
-msgstr ""
+msgstr "Nenhum modelo da organização foi compartilhado com sua equipe ainda."
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "No organisations found"
@@ -8886,7 +8937,7 @@ msgstr "Não se preocupe, acontece! Digite seu e-mail e enviaremos um link espec
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Nome do documento"
-msgstr ""
+msgstr "Nome do documento"
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
@@ -8926,7 +8977,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Not set"
-msgstr ""
+msgstr "Não definido"
 
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Not supported"
@@ -8992,7 +9043,7 @@ msgstr "dos documentos enviados foram concluídos"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Off"
-msgstr ""
+msgstr "Inativo"
 
 #: apps/remix/app/components/general/folder/folder-sort-dropdown.tsx
 msgid "Oldest first"
@@ -9000,7 +9051,7 @@ msgstr "Mais antigos primeiro"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "On"
-msgstr ""
+msgstr "Ativo"
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 msgid "On this page, you can create a new webhook."
@@ -9103,6 +9154,10 @@ msgid "Open"
 msgstr "Abrir"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Open document"
+msgstr "Abrir documento"
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Open documents"
 msgstr "Abrir documentos"
 
@@ -9126,6 +9181,10 @@ msgstr ""
 msgid "Opened"
 msgstr "Aberto"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
+msgid "OpenID Provider Credentials"
+msgstr "Credenciais do provedor OpenID"
+
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Opening..."
 msgstr ""
@@ -9144,7 +9203,7 @@ msgstr "O valor da opção não pode estar vazio"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
 msgid "Optionally provide a dedicated .p12/.pfx certificate to seal documents owned by this organisation."
-msgstr ""
+msgstr "Opcionalmente forneça um certificado .p12/.pfx dedicado para selar documentos pertencentes a esta organização."
 
 #: apps/remix/app/components/general/signing-certificate-manager.tsx
 msgid "Optionally upload a dedicated .p12/.pfx certificate for documents in this organisation. When not set, documents inherit the global instance certificate."
@@ -9204,6 +9263,10 @@ msgstr "URL do portal de autenticação da organização"
 msgid "Organisation created"
 msgstr "Organização criada"
 
+#: apps/remix/app/components/general/admin-global-settings-section.tsx
+msgid "Organisation defaults"
+msgstr "Padrões da organização"
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "Organisation group not found"
 msgstr "Grupo da organização não encontrado"
@@ -9228,6 +9291,10 @@ msgstr "A organização foi atualizada. Nenhum limite foi alterado, então nenhu
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Organisation ID"
 msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.general.tsx
+msgid "Organisation Identity"
+msgstr "Identidade da organização"
 
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-insights._index.tsx
@@ -9306,7 +9373,7 @@ msgstr "Portal SSO da Organização"
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "Organisation Stats"
-msgstr ""
+msgstr "Estatísticas da organização"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Organisation Teams"
@@ -9411,15 +9478,15 @@ msgstr "Proprietário"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Owner document completed"
-msgstr ""
+msgstr "Documento concluído (proprietário)"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Owner document created"
-msgstr ""
+msgstr "Documento criado (proprietário)"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Owner recipient expired"
-msgstr ""
+msgstr "Destinatário expirado (proprietário)"
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 msgid "Ownership transferred to {organisationMemberName}."
@@ -9568,7 +9635,7 @@ msgstr "Documento PDF"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Pendentes"
-msgstr ""
+msgstr "Pendentes"
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
@@ -9582,6 +9649,8 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.members.tsx
 #: packages/lib/constants/document.ts
 #: packages/ui/components/document/document-read-only-fields.tsx
@@ -9941,6 +10010,10 @@ msgstr ""
 msgid "Port"
 msgstr "Porta"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
+msgid "Portal Endpoints & Scopes"
+msgstr "Endpoints e escopos do portal"
+
 #: packages/lib/constants/i18n.ts
 msgid "Portuguese (Brazil)"
 msgstr ""
@@ -9978,7 +10051,6 @@ msgstr "Modelo CSV pré-formatado com dados de exemplo."
 msgid "Preferences"
 msgstr "Preferências"
 
-#: apps/remix/app/components/forms/email-preferences-form.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Preview"
 msgstr "Visualizar"
@@ -10008,11 +10080,11 @@ msgstr "Principal"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Primary action colour."
-msgstr ""
+msgstr "Cor de ação primária."
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Primary Foreground"
-msgstr ""
+msgstr "Texto primário"
 
 #: apps/remix/app/components/general/app-sidebar.tsx
 msgid "Primary navigation"
@@ -10123,6 +10195,14 @@ msgstr ""
 msgid "Quick Actions"
 msgstr "Ações Rápidas"
 
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Quick inspector"
+msgstr "Inspetor rápido"
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Quick search & actions"
+msgstr "Busca e ações rápidas"
+
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
 #: packages/lib/utils/fields.ts
@@ -10143,7 +10223,7 @@ msgstr "Valores de Radio"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Rascunhos"
-msgstr ""
+msgstr "Rascunhos"
 
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
@@ -10309,7 +10389,7 @@ msgstr "O destinatário rejeitou o documento externamente"
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Recipient removed"
-msgstr ""
+msgstr "Destinatário removido"
 
 #: packages/ui/components/document/document-email-checkboxes.tsx
 msgid "Recipient removed email"
@@ -10325,7 +10405,7 @@ msgstr "O destinatário solicitou uma assinatura remota"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Recipient signed"
-msgstr ""
+msgstr "Destinatário assinou"
 
 #: packages/ui/components/document/document-email-checkboxes.tsx
 msgid "Recipient signed email"
@@ -10337,7 +10417,7 @@ msgstr "O destinatário assinou o documento"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Recipient signing request"
-msgstr ""
+msgstr "Solicitação de assinatura ao destinatário"
 
 #: packages/ui/components/document/document-email-checkboxes.tsx
 msgid "Recipient signing request email"
@@ -10374,6 +10454,7 @@ msgstr "A autenticação do destinatário no provedor de assinatura falhou"
 #: apps/remix/app/components/general/template/template-page-view-recipients.tsx
 #: apps/remix/app/components/general/use-admin-search-categories.ts
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.logs.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/audit-log.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
@@ -10394,7 +10475,7 @@ msgstr "Métricas de destinatários"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Recipients that will be automatically added to new documents."
-msgstr ""
+msgstr "Destinatários que serão adicionados automaticamente a novos documentos."
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 msgid "Recipients will be able to sign the document once sent"
@@ -10469,6 +10550,10 @@ msgstr "Redirecionando para o seu provedor de identidade"
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Redirecting to your sign in provider..."
 msgstr "Redirecionando para o seu provedor de login..."
+
+#: apps/remix/app/components/forms/document-preferences-form.tsx
+msgid "Regionalization & Visibility"
+msgstr "Regionalização e visibilidade"
 
 #: apps/remix/app/components/forms/signup.tsx
 #: apps/remix/app/components/general/claim-account.tsx
@@ -10702,7 +10787,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 msgid "Replace failed"
-msgstr ""
+msgstr "Falha ao substituir"
 
 #: apps/remix/app/components/forms/editor/editor-content-image-settings.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -10787,7 +10872,7 @@ msgstr "Escopos obrigatórios"
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Reseal"
-msgstr ""
+msgstr "Selar novamente"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Reseal document"
@@ -10985,7 +11070,7 @@ msgstr "Direita"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Ring"
-msgstr ""
+msgstr "Contorno de foco"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 msgid "Rodapé"
@@ -11068,7 +11153,7 @@ msgstr "Salvar Modelo"
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Seal job triggered"
-msgstr ""
+msgstr "Tarefa de selagem iniciada"
 
 #: apps/remix/app/components/general/document/document-validation-panel.tsx
 msgid "Sealed at"
@@ -11076,7 +11161,7 @@ msgstr ""
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
 msgid "Sealing certificate"
-msgstr ""
+msgstr "Certificado de selagem"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Sealing job started"
@@ -11249,6 +11334,10 @@ msgstr ""
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 msgid "Select a destination for this folder."
 msgstr "Selecione um destino para esta pasta."
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Select a document to preview its summary."
+msgstr "Selecione um documento para visualizar o resumo."
 
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-field-action-buttons.tsx
 msgid "Select a field type"
@@ -11559,8 +11648,13 @@ msgstr "Enviar e-mail de teste"
 #: apps/remix/app/components/tables/documents-table-sender-filter.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
 #: apps/remix/app/components/tables/inbox-table.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Sender"
 msgstr "Remetente"
+
+#: apps/remix/app/components/forms/email-preferences-form.tsx
+msgid "Sender & Reply Address"
+msgstr "Remetente e endereço de resposta"
 
 #: apps/remix/app/components/embed/embed-sender-disabled.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-sender-disabled-page.tsx
@@ -11957,11 +12051,16 @@ msgstr "Configurações de Assinatura"
 msgid "Signature types"
 msgstr "Tipos de assinatura"
 
+#: apps/remix/app/components/forms/document-preferences-form.tsx
+msgid "Signature, API & AI"
+msgstr "Assinatura, API e IA"
+
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Signatures Collected"
 msgstr "Assinaturas Coletadas"
 
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/ui/components/document/document-read-only-fields.tsx
 #: packages/ui/components/document/envelope-recipient-field-tooltip.tsx
@@ -12262,7 +12361,7 @@ msgstr "Algo deu errado ao renderizar o documento, alguns campos podem estar fal
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 msgid "Something went wrong while replacing the PDF"
-msgstr ""
+msgstr "Algo deu errado ao substituir o PDF"
 
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "Something went wrong while sending the confirmation email."
@@ -12361,6 +12460,10 @@ msgstr ""
 msgid "SSO"
 msgstr "SSO"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
+msgid "SSO Status & Behaviour"
+msgstr "Status e comportamento do SSO"
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Starting sign in..."
 msgstr "Iniciando login..."
@@ -12393,6 +12496,10 @@ msgstr "Status"
 #: apps/remix/app/components/general/analytics/analytics-status-breakdown-card.tsx
 msgid "Status breakdown"
 msgstr "Distribuição de status"
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Status summary"
+msgstr "Resumo de status"
 
 #. placeholder {0}: currentStepData.order
 #. placeholder {1}: envelopeEditorSteps.length
@@ -12427,7 +12534,7 @@ msgstr "ID do Cliente Stripe"
 
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Stuck For"
-msgstr ""
+msgstr "Parado há"
 
 #: apps/remix/app/components/forms/editor/editor-content-generic-field-forms.tsx
 msgid "Style"
@@ -12687,6 +12794,10 @@ msgstr "E-mail da equipe"
 msgid "Team Email"
 msgstr "E-mail da Equipe"
 
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
+msgid "Team Email & Actions"
+msgstr "E-mail e ações da equipe"
+
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "Team email already verified!"
 msgstr "E-mail da equipe já verificado!"
@@ -12728,6 +12839,10 @@ msgstr "Grupos da Equipe"
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team ID"
 msgstr ""
+
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
+msgid "Team Identity"
+msgstr "Identidade da equipe"
 
 #: packages/lib/constants/teams-translations.ts
 msgid "Team Manager"
@@ -12772,6 +12887,10 @@ msgstr "Apenas Equipe"
 #: apps/remix/app/components/tables/templates-table.tsx
 msgid "Team only templates are not linked anywhere and are visible only to your team."
 msgstr "Modelos apenas para equipe não estão vinculados a lugar nenhum e são visíveis apenas para sua equipe."
+
+#: apps/remix/app/components/general/admin-global-settings-section.tsx
+msgid "Team overrides & inheritance"
+msgstr "Substituições e herança da equipe"
 
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team role"
@@ -12927,6 +13046,7 @@ msgstr "Uso dos modelos"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.folders._index.tsx
 msgid "Templates"
@@ -13044,7 +13164,7 @@ msgstr "Cor do Texto"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Text colour on primary buttons."
-msgstr ""
+msgstr "Cor do texto nos botões primários."
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Text is required"
@@ -13258,7 +13378,7 @@ msgstr "O endereço de e-mail que aparecerá no campo \"Responder para\" nos e-m
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "The email blocklist has been updated successfully."
-msgstr ""
+msgstr "A lista de bloqueio de e-mail foi atualizada com sucesso."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
 msgid "The email domain you are looking for may have been removed, renamed or may have never existed."
@@ -14444,7 +14564,7 @@ msgstr "Digite sua assinatura"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Typed signature"
-msgstr ""
+msgstr "Assinatura digitada"
 
 #: apps/remix/app/components/general/document-signing/document-signing-signature-field.tsx
 msgid "Typed signatures are not allowed. Please draw your signature."
@@ -14658,7 +14778,7 @@ msgstr "Alterações não salvas"
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/unsealed-documents._index.tsx
 msgid "Unsealed Documents"
-msgstr ""
+msgstr "Documentos não selados"
 
 #: apps/remix/app/components/dialogs/team-group-create-dialog.tsx
 msgid "Untitled Group"
@@ -14702,7 +14822,7 @@ msgstr "Atualizar Faturamento"
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "Update Blocklist"
-msgstr ""
+msgstr "Atualizar lista de bloqueio"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Claim"
@@ -14915,7 +15035,7 @@ msgstr "Enviar nova imagem"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Upload signature"
-msgstr ""
+msgstr "Upload de assinatura"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Upload Signature"
@@ -15135,7 +15255,7 @@ msgstr "Valor"
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Ver todos"
-msgstr ""
+msgstr "Ver todos"
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Verification Code Required"
@@ -15236,7 +15356,7 @@ msgstr "Visualizar todos os documentos enviados para sua conta"
 
 #: apps/remix/app/components/general/folder/folder-grid.tsx
 msgid "View all folders"
-msgstr ""
+msgstr "Ver todas as pastas"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "View all recent security activity related to your account."
@@ -15675,7 +15795,7 @@ msgstr "Encontramos um erro desconhecido ao tentar atualizar o banner. Por favor
 
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "We encountered an unknown error while attempting to update the email blocklist. Please try again later."
-msgstr ""
+msgstr "Ocorreu um erro desconhecido ao tentar atualizar a lista de bloqueio de e-mail. Tente novamente mais tarde."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 msgid "We encountered an unknown error while attempting to update the envelope. Please try again later."
@@ -16005,7 +16125,7 @@ msgstr "Quando ativado, os signatários podem escolher quem deve assinar em segu
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "When enabled, users signing in via SSO for the first time will also receive their own personal organisation."
-msgstr ""
+msgstr "Quando ativado, usuários que entrarem via SSO pela primeira vez também receberão uma organização pessoal."
 
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 msgid "When you click continue, you will be prompted to add the first available authenticator on your system."
@@ -16055,6 +16175,10 @@ msgstr "Funciona com qualquer provedor OIDC — Okta, Entra ID, Google e outros"
 #: apps/remix/app/components/general/app-sidebar.tsx
 msgid "Workspace"
 msgstr "Espaço de trabalho"
+
+#: apps/remix/app/routes/_authenticated+/dashboard.tsx
+msgid "Workspace tips"
+msgstr "Dicas do espaço de trabalho"
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "Write a description to display on your public profile"
