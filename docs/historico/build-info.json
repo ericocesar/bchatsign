@@ -1,9 +1,9 @@
 {
   "image": "ghcr.io/ericocesar/bchatsign",
-  "tag_sha": "sha-af5f1f2",
+  "tag_sha": "sha-6a81ca9",
   "tag_branch": "develop",
-  "digest": "sha256:3fb0281b88ccaa83c969f4ae6f39ec22ef18a4be8f92008efabd6dacc44184d8",
-  "git_sha": "af5f1f207fb0bc3cf9e64b6b4e9145dd1927e972",
+  "digest": "sha256:5ee4d0927206236dd79f6939e1fa34ec1b8a445d9db4c36cb6d95fb6f81b254e",
+  "git_sha": "6a81ca9c4bb6758e629b070e5afecb9221bc1010",
   "platform": "linux/amd64",
   "dockerfile": "docker/Dockerfile"
 }
